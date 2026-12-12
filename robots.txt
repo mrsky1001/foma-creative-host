@@ -1,0 +1,4 @@
+User-agent: *
+Crawl-delay: 5
+Host: foma-creative.com
+Sitemap: https://foma-creative.com/sitemap-index.xml

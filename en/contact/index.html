@@ -1,0 +1,928 @@
+<!DOCTYPE html><html lang="en"> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="/icons/logo.svg"><meta name="generator" content="Astro v5.16.6"><!-- Theme Color & Supported Schemes for browser UI --><meta name="color-scheme" content="light dark"><!-- Light mode theme color --><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><!-- Dark mode theme color - matches --bg-primary in dark theme --><meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)"><!-- Fallback theme color for manual theme switching (updated by JS) --><meta name="theme-color" id="meta-theme-color" content="#ffffff"><!-- iOS Safari Specific --><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="foma-creative-studio"><meta name="author" content="Никита и Анастасия Коляда"><meta name="content-language" content="en"><!-- Theme & Palette Detection Script (inline to prevent FOUC) --><script>
+  (function () {
+    const STORAGE_KEY = "__foma-creative-studio_theme";
+    const PALETTE_KEY = "__foma-creative-studio_palette";
+    const MIGRATION_KEY = "__foma_azure_default_v1";
+
+    // One-time migration: ensure all visitors start with the new Azure theme
+    try {
+      if (!localStorage.getItem(MIGRATION_KEY)) {
+        localStorage.setItem(MIGRATION_KEY, "1");
+        localStorage.setItem(PALETTE_KEY, "azure");
+      }
+    } catch (e) {}
+
+    const savedTheme = localStorage.getItem(STORAGE_KEY);
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    // Determine if dark theme should be applied:
+    // 1) Saved theme is dark ("1"), or 2) No saved theme and system prefers dark
+    const isDark = savedTheme === "1" || (savedTheme === null && prefersDark);
+
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    // Apply saved palette before render (default to azure)
+    const savedPalette = localStorage.getItem(PALETTE_KEY);
+    const VALID = ["azure", "default", "mono", "purple", "coral", "burgundy", "amber"];
+    if (savedPalette && VALID.includes(savedPalette)) {
+      document.documentElement.setAttribute("data-palette", savedPalette);
+    } else {
+      document.documentElement.setAttribute("data-palette", "azure");
+    }
+
+    // Palette-specific dark bg colors for meta-theme-color
+    const PALETTE_DARK_BG = {
+      azure: "#101010",
+      default: "#0f0f1a",
+      mono: "#0f0f1a",
+      purple: "#0E0E14",
+      coral: "#12121A",
+      burgundy: "#12121A",
+      amber: "#14140F",
+    };
+    const palette = (savedPalette && VALID.includes(savedPalette)) ? savedPalette : "azure";
+
+    // Update the fallback theme-color meta tag to match the current theme
+    // This ensures iOS Safari status bar matches when user manually toggles theme
+    const themeColorMeta = document.getElementById("meta-theme-color");
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute(
+        "content",
+        isDark ? PALETTE_DARK_BG[palette] || "#101010" : "#ffffff"
+      );
+    }
+  })();
+</script><!-- Alternate Language Links --><link rel="alternate" hreflang="ru" href="https://foma-creative.com/ru/contact/"><link rel="alternate" hreflang="en" href="https://foma-creative.com/en/contact/"><link rel="alternate" hreflang="es" href="https://foma-creative.com/es/contact/"><link rel="alternate" hreflang="x-default" href="https://foma-creative.com/ru/contact/"><!-- Font Preloads & Google Fonts --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Josefin+Sans:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"><link rel="preload" href="/fonts/NEXTARTBold.woff" as="font" type="font/woff" crossorigin><!-- External Stylesheets --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"><!-- Canonical URL --><link rel="canonical" href="https://foma-creative.com/en/contact/"><!-- Primary Meta Tags --><title>Send Message — FOMA Creative Studio</title><meta name="title" content="Send Message — FOMA Creative Studio"><meta name="description" content="FOMA Creative Studio Portfolio — Design, Photo, Video Editing, IT Development, 3D Modeling"><meta name="keywords" content="portfolio, foma creative, design, web development, motion, 3d modeling"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://foma-creative.com/en/contact/"><meta property="og:title" content="Send Message — FOMA Creative Studio"><meta property="og:description" content="FOMA Creative Studio Portfolio — Design, Photo, Video Editing, IT Development, 3D Modeling"><meta property="og:image" content="https://foma-creative.com/banner.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="foma-creative-studio"><meta property="og:locale" content="en_US"><!-- Twitter --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:url" content="https://foma-creative.com/en/contact/"><meta name="twitter:title" content="Send Message — FOMA Creative Studio"><meta name="twitter:description" content="FOMA Creative Studio Portfolio — Design, Photo, Video Editing, IT Development, 3D Modeling"><meta name="twitter:image" content="https://foma-creative.com/banner.png"><!-- Search Engine Verification --><meta name="yandex-verification" content="f011f6670b5d713b"><meta name="yandex-verification" content="6dbc8ec9a2829793"><meta name="google-site-verification" content="8k_q4IdH3yvxTEmykheLJl9hXggv7CZkyc1hN34dLi0"><!-- Analytics Scripts --><script type="text/javascript">(function(){const yandexMetrikaId = 99151134;
+const yandexRTBUrl = "https://yandex.ru/ads/system/context.js";
+const yandexMetrikaUrl = "https://mc.yandex.ru/metrika/tag.js";
+
+  (function () {
+    var CONSENT_KEY = "__foma_cookie_consent";
+    var initialized = false;
+
+    function loadScript(src) {
+      for (var j = 0; j < document.scripts.length; j++) {
+        if (document.scripts[j].src === src) return;
+      }
+      var k = document.createElement("script");
+      k.async = true;
+      k.src = src;
+      var a = document.getElementsByTagName("script")[0];
+      a.parentNode.insertBefore(k, a);
+    }
+
+    function initTracking() {
+      if (initialized) return;
+      initialized = true;
+
+      window.ym =
+        window.ym ||
+        function () {
+          (window.ym.a = window.ym.a || []).push(arguments);
+        };
+      window.ym.l = 1 * new Date();
+      loadScript(yandexMetrikaUrl);
+
+      window.ym(yandexMetrikaId, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: false,
+      });
+
+      window.yaContextCb = window.yaContextCb || [];
+      loadScript(yandexRTBUrl);
+    }
+
+    try {
+      if (localStorage.getItem(CONSENT_KEY) !== "declined") {
+        initTracking();
+      }
+    } catch {
+      initTracking();
+    }
+
+    window.addEventListener("foma:cookie-consent", function (e) {
+      if (e && e.detail && e.detail.accepted) {
+        initTracking();
+      }
+    });
+  })();
+})();</script><link rel="stylesheet" href="/_astro/index.BTbaLMTN.css">
+<link rel="stylesheet" href="/_astro/contact.CEW5tdgc.css">
+<link rel="stylesheet" href="/_astro/contact.XelZFCVG.css"></head> <body id="contactBody"> <div id="studioHeaderMount" data-studio-header-mode="page" data-locale="en">
+    <header class="studio-navbar">
+      <div class="studio-nav-inner">
+        <div class="studio-nav-left">
+          <a href="/en/" class="studio-nav-logo" aria-label="FOMA Creative Studio">
+            
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="13.25 13.25 96 96" height="33" fill="none" aria-label="FOMA Creative Studio" role="img" class="logo-svg">
+      <defs>
+        <linearGradient id="fomaRimGrad-nav-1984" x1="20" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+          <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+        </linearGradient>
+        <mask id="fomaMask-nav-1984" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+          <rect x="0" y="0" width="120" height="120" fill="#fff"></rect>
+          <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></path>
+          <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(5.5, 4.5)" fill="#000"></path>
+        </mask>
+      </defs>
+      <g class="foma-logo-rim" mask="url(#fomaMask-nav-1984)">
+        <path class="foma-logo-rim-ink" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="var(--logo-rim-ink, #18181B)"></path>
+        <path class="foma-logo-rim-fill" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="url(#fomaRimGrad-nav-1984)"></path>
+      </g>
+      <g class="logo-part">
+        <path class="logo-part-accent" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="url(#fomaRimGrad-nav-1984)"></path>
+        <path class="logo-part-front" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="var(--logo-fill, #FFFFFF)"></path>
+      </g>
+    </svg>
+          </a>
+          <a
+            href="/en/#portfolio-grid"
+            class="studio-nav-link studio-nav-desktop-only "
+            id="navPortfolioLink"
+          >Portfolio</a>
+          <a
+            href="/en/blog/"
+            class="studio-nav-link studio-nav-desktop-only "
+          >Blog</a>
+
+          <div class="studio-nav-dropdown studio-nav-desktop-only " id="servicesDropdown">
+            <button
+              type="button"
+              class="studio-nav-link"
+              aria-haspopup="true"
+              aria-expanded="false"
+              id="servicesTrigger"
+            >
+              <span>Services</span>
+              <i class="fa-solid fa-chevron-down studio-nav-dropdown__chevron" aria-hidden="true"></i>
+            </button>
+            <div class="studio-nav-dropdown__panel" role="menu" aria-label="Services">
+              <div class="nav-dropdown__grid">
+                
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="https://mrsky1001.github.io/foma-code-lab-public/"
+                      target="_blank" rel="noopener noreferrer"
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Code Lab</span>
+                        
+                      </div>
+                      <p class="nav-dropdown__tagline">Frontend IDE sandbox &amp; 10 modules</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="https://mrsky1001.github.io/foma-sentence-parser-public/"
+                      target="_blank" rel="noopener noreferrer"
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Sentence Parser</span>
+                        <span class="studio-status studio-status--beta">BETA</span>
+                      </div>
+                      <p class="nav-dropdown__tagline">5-layer visual English sentence tree</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="/en/?project=foma-quizlet#portfolio-grid"
+                      
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Quizlet</span>
+                        <span class="studio-status studio-status--beta">BETA</span>
+                      </div>
+                      <p class="nav-dropdown__tagline">Flashcards &amp; QR classroom quizzes</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="/en/?project=foma-study-helper#portfolio-grid"
+                      
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Study Helper</span>
+                        
+                      </div>
+                      <p class="nav-dropdown__tagline">Instructor workflow hub (B2B showcase)</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="/en/?project=youtube-key-lock#portfolio-grid"
+                      
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA MV3 Extensions</span>
+                        
+                      </div>
+                      <p class="nav-dropdown__tagline">YouTube Key Lock, Translator &amp; Dictionary</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="/en/?project=foma-grammar-trainer#portfolio-grid"
+                      
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Grammar Trainer</span>
+                        <span class="studio-status studio-status--planned">SOON</span>
+                      </div>
+                      <p class="nav-dropdown__tagline">Original interactive CEFR English course</p>
+                    </a>
+              </div>
+              <div class="nav-dropdown__footer">
+                <a href="/en/#portfolio-grid" class="pf-btn-detail" id="dropdownAllBtn">All services &amp; custom B2B</a>
+                <button type="button" class="pf-btn-order" id="dropdownOrderBtn">
+                  <span>Discuss project</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-nav-right">
+          <div class="studio-nav-right-tools studio-nav-desktop-only">
+            <a
+              href="/en/store/"
+              class="studio-icon-btn "
+              title="Store"
+              aria-label="Store"
+            >
+              <i class="fa-solid fa-store" aria-hidden="true"></i>
+            </a>
+            <a
+              href="https://t.me/foma_des"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="studio-icon-btn"
+              title="Telegram"
+              aria-label="Telegram"
+            >
+              <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+            </a>
+
+            <span class="studio-nav-divider">|</span>
+
+            <div class="studio-control-dropdown " id="langDropdown">
+              <button
+                type="button"
+                class="studio-outline-trigger"
+                id="langTrigger"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-label="Language"
+              >
+                <span>EN</span>
+                <i class="fa-solid fa-chevron-down studio-dropdown-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="studio-dropdown__panel" id="langDropdownPanel" role="menu">
+                
+                    <button
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked="false"
+                      class="studio-lang-option "
+                      data-lang="ru"
+                    >
+                      <span>Русский</span>
+                      <span class="studio-lang-option__code">RU</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked="true"
+                      class="studio-lang-option is-active"
+                      data-lang="en"
+                    >
+                      <span>English</span>
+                      <span class="studio-lang-option__code">EN</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked="false"
+                      class="studio-lang-option "
+                      data-lang="es"
+                    >
+                      <span>Español</span>
+                      <span class="studio-lang-option__code">ES</span>
+                    </button>
+              </div>
+            </div>
+
+            <div class="studio-control-dropdown " id="themeDropdown">
+              <button
+                type="button"
+                class="studio-outline-trigger"
+                id="themeTrigger"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-label="Theme & palette"
+                title="Theme & palette"
+              >
+                <span class="palette-dot"></span>
+                <i class="fa-solid fa-chevron-down studio-dropdown-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="studio-dropdown__panel studio-dropdown__panel--theme" id="themeDropdownPanel">
+                <span class="theme-dropdown__section-label">Appearance</span>
+                <div class="theme-mode-pills" role="group" aria-label="Color mode">
+                  <button type="button" class="studio-mode-btn is-active" data-set-theme="light">
+                    <i class="fa-regular fa-sun" aria-hidden="true"></i>
+                    <span>Light</span>
+                  </button>
+                  <button type="button" class="studio-mode-btn " data-set-theme="dark">
+                    <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                    <span>Dark</span>
+                  </button>
+                </div>
+                <span class="theme-dropdown__section-label">Palette</span>
+                <div class="theme-palette-list">
+                  
+                    <button
+                      type="button"
+                      class="palette-option is-active"
+                      data-set-palette="azure"
+                      aria-pressed="true"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #38bdf8, #0078d4)"></span>
+                      <span class="palette-option__name">Azure</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="purple"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #9b94e0, #7f77dd)"></span>
+                      <span class="palette-option__name">Purple</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="coral"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #f09070, #d85a30)"></span>
+                      <span class="palette-option__name">Coral</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="burgundy"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #ea2e75, #c43872)"></span>
+                      <span class="palette-option__name">Burgundy</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="cyber"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #fd74ff, #4b7ffc)"></span>
+                      <span class="palette-option__name">Cyber</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="amber"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #ef9f27, #97c459)"></span>
+                      <span class="palette-option__name">Amber</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="mono"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #52525b, #18181b)"></span>
+                      <span class="palette-option__name">Mono</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                </div>
+              </div>
+            </div>
+
+            <span class="studio-nav-divider">|</span>
+          </div>
+
+          <button type="button" class="studio-nav-order-btn" id="navOrderBtn">
+            <span>Order a project</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+
+          <button
+            type="button"
+            class="studio-mobile-btn"
+            id="mobileMenuBtn"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+            aria-label="Menu"
+          >
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="studio-drawer-backdrop " id="mobileBackdrop"></div>
+    <aside
+      class="studio-mobile-drawer "
+      id="mobileDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu"
+      aria-hidden="true"
+      inert
+    >
+      <div class="studio-drawer__header">
+        <a href="/en/" class="studio-drawer__brand" data-mobile-close>
+          
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="13.25 13.25 96 96" height="26" fill="none" aria-label="FOMA Creative Studio" role="img" class="logo-svg">
+      <defs>
+        <linearGradient id="fomaRimGrad-nav-1985" x1="20" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+          <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+        </linearGradient>
+        <mask id="fomaMask-nav-1985" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+          <rect x="0" y="0" width="120" height="120" fill="#fff"></rect>
+          <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></path>
+          <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(5.5, 4.5)" fill="#000"></path>
+        </mask>
+      </defs>
+      <g class="foma-logo-rim" mask="url(#fomaMask-nav-1985)">
+        <path class="foma-logo-rim-ink" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="var(--logo-rim-ink, #18181B)"></path>
+        <path class="foma-logo-rim-fill" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="url(#fomaRimGrad-nav-1985)"></path>
+      </g>
+      <g class="logo-part">
+        <path class="logo-part-accent" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="url(#fomaRimGrad-nav-1985)"></path>
+        <path class="logo-part-front" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="var(--logo-fill, #FFFFFF)"></path>
+      </g>
+    </svg>
+          <span>FOMA CREATIVE</span>
+        </a>
+        <button type="button" class="studio-drawer__close" id="mobileDrawerCloseBtn" aria-label="Close menu">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="studio-drawer__body">
+        <div class="studio-drawer__section">
+          <span class="studio-drawer__label">Sections</span>
+          <nav class="studio-drawer-nav" aria-label="Mobile site navigation">
+            
+              <a href="/en/#portfolio-grid" class="studio-drawer-link" >
+                <span class="studio-drawer-link__icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                <span class="studio-drawer-link__text">Portfolio</span>
+                <i class="fa-solid fa-chevron-right studio-drawer-link__arrow" aria-hidden="true"></i>
+              </a>
+              <a href="/en/blog/" class="studio-drawer-link" >
+                <span class="studio-drawer-link__icon"><i class="fa-solid fa-newspaper" aria-hidden="true"></i></span>
+                <span class="studio-drawer-link__text">Blog</span>
+                <i class="fa-solid fa-chevron-right studio-drawer-link__arrow" aria-hidden="true"></i>
+              </a>
+              <a href="/en/store/" class="studio-drawer-link" >
+                <span class="studio-drawer-link__icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+                <span class="studio-drawer-link__text">Store</span>
+                <i class="fa-solid fa-chevron-right studio-drawer-link__arrow" aria-hidden="true"></i>
+              </a>
+              <a href="/en/#contacts" class="studio-drawer-link" >
+                <span class="studio-drawer-link__icon"><i class="fa-solid fa-address-card" aria-hidden="true"></i></span>
+                <span class="studio-drawer-link__text">Contacts</span>
+                <i class="fa-solid fa-chevron-right studio-drawer-link__arrow" aria-hidden="true"></i>
+              </a>
+            <button
+              type="button"
+              class="studio-drawer-link studio-drawer-services-trigger"
+              id="mobileServicesTrigger"
+              aria-expanded="false"
+              aria-controls="mobileServicesPanel"
+            >
+              <span class="studio-drawer-link__icon"><i class="fa-solid fa-cubes" aria-hidden="true"></i></span>
+              <span class="studio-drawer-link__text">Services</span>
+              <i class="fa-solid fa-chevron-down studio-drawer-link__arrow studio-drawer-services__chevron" aria-hidden="true"></i>
+            </button>
+            <div
+              class="studio-drawer-services-panel "
+              id="mobileServicesPanel"
+              aria-hidden="true"
+              inert
+            >
+              <div class="studio-drawer-services-inner">
+                <div class="studio-drawer-services">
+                  
+                      <a
+                        class="studio-drawer-service"
+                        href="https://mrsky1001.github.io/foma-code-lab-public/"
+                        target="_blank" rel="noopener noreferrer"
+                      >
+                        <span class="studio-drawer-service__name">FOMA Code Lab</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square studio-drawer-service__ext" aria-hidden="true"></i>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="https://mrsky1001.github.io/foma-sentence-parser-public/"
+                        target="_blank" rel="noopener noreferrer"
+                      >
+                        <span class="studio-drawer-service__name">FOMA Sentence Parser</span>
+                        <span class="studio-status studio-status--beta">BETA</span>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="/en/?project=foma-quizlet#portfolio-grid"
+                        
+                      >
+                        <span class="studio-drawer-service__name">FOMA Quizlet</span>
+                        <span class="studio-status studio-status--beta">BETA</span>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="/en/?project=foma-study-helper#portfolio-grid"
+                        
+                      >
+                        <span class="studio-drawer-service__name">FOMA Study Helper</span>
+                        <i class="fa-solid fa-chevron-right studio-drawer-service__ext" aria-hidden="true"></i>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="/en/?project=youtube-key-lock#portfolio-grid"
+                        
+                      >
+                        <span class="studio-drawer-service__name">FOMA MV3 Extensions</span>
+                        <i class="fa-solid fa-chevron-right studio-drawer-service__ext" aria-hidden="true"></i>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="/en/?project=foma-grammar-trainer#portfolio-grid"
+                        
+                      >
+                        <span class="studio-drawer-service__name">FOMA Grammar Trainer</span>
+                        <span class="studio-status studio-status--planned">SOON</span>
+                      </a>
+                </div>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <div class="studio-drawer-settings">
+          <div class="studio-drawer-setting-row">
+            <span class="studio-drawer-setting-name">Language</span>
+            <div class="studio-drawer-segmented" role="group" aria-label="Language">
+              <button type="button" class="studio-drawer-seg-btn " data-lang="ru">RU</button><button type="button" class="studio-drawer-seg-btn is-active" data-lang="en">EN</button><button type="button" class="studio-drawer-seg-btn " data-lang="es">ES</button>
+            </div>
+          </div>
+
+          <div class="studio-drawer-setting-row">
+            <span class="studio-drawer-setting-name">Theme</span>
+            <div class="studio-drawer-segmented" role="group" aria-label="Theme">
+              <button type="button" class="studio-drawer-seg-btn is-active" data-set-theme="light">
+                <i class="fa-regular fa-sun" aria-hidden="true"></i>
+                <span>Light</span>
+              </button>
+              <button type="button" class="studio-drawer-seg-btn " data-set-theme="dark">
+                <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                <span>Dark</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-drawer-setting-row">
+            <span class="studio-drawer-setting-name">Palette</span>
+            <div class="studio-drawer-swatches" role="group" aria-label="Palette">
+              
+                <button
+                  type="button"
+                  class="studio-drawer-swatch is-active"
+                  style="background:linear-gradient(135deg, #38bdf8, #0078d4)"
+                  data-set-palette="azure"
+                  aria-label="Azure"
+                  title="Azure"
+                  aria-pressed="true"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #9b94e0, #7f77dd)"
+                  data-set-palette="purple"
+                  aria-label="Purple"
+                  title="Purple"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #f09070, #d85a30)"
+                  data-set-palette="coral"
+                  aria-label="Coral"
+                  title="Coral"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #ea2e75, #c43872)"
+                  data-set-palette="burgundy"
+                  aria-label="Burgundy"
+                  title="Burgundy"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #fd74ff, #4b7ffc)"
+                  data-set-palette="cyber"
+                  aria-label="Cyber"
+                  title="Cyber"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #ef9f27, #97c459)"
+                  data-set-palette="amber"
+                  aria-label="Amber"
+                  title="Amber"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #52525b, #18181b)"
+                  data-set-palette="mono"
+                  aria-label="Mono"
+                  title="Mono"
+                  aria-pressed="false"
+                ></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-drawer__footer">
+        <div class="studio-drawer__footer-icons">
+          <a href="/en/store/" class="studio-icon-btn " title="Store" aria-label="Store">
+            <i class="fa-solid fa-store" aria-hidden="true"></i>
+          </a>
+          <a href="https://t.me/foma_des" target="_blank" rel="noopener noreferrer" class="studio-icon-btn" title="Telegram" aria-label="Telegram">
+            <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+          </a>
+        </div>
+        <button type="button" class="studio-nav-order-btn studio-drawer-order-btn" id="mobileOrderBtn">
+          <span>Order a project</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+
+    <dialog id="orderDialog" closedby="any" aria-label="Request custom build">
+      <div class="dlg-body">
+        <div class="dlg-top dlg-top--brand">
+          <div class="dlg-wordmark dlg-wordmark--large" aria-hidden="true">
+    <span class="hero-wordmark__sr">FOMA</span>
+    
+        <span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--f" style="--i:0" data-letter-idx="0" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 93 98" fill="none" class="hero-wordmark__svg">
+            <defs>
+              <linearGradient id="heroRimGrad-hero-1986-F" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+                <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+              </linearGradient>
+              <path id="heroCore-hero-1986-F" d="M 14.00 25.50 Q 14.00 19.00 20.50 19.00 L 77.52 19.00 Q 85.00 19.00 83.60 26.35 L 82.01 34.72 Q 81.00 40.00 75.62 40.00 L 45.50 40.00 Q 42.00 40.00 42.00 43.50 L 42.00 46.50 Q 42.00 50.00 45.50 50.00 L 66.78 50.00 Q 74.00 50.00 72.25 57.00 L 70.23 65.08 Q 69.00 70.00 63.92 70.00 L 48.50 70.00 Q 42.00 70.00 42.00 76.50 L 42.00 87.50 Q 42.00 94.00 35.50 94.00 L 20.50 94.00 Q 14.00 94.00 14.00 87.50 Z" fill-rule="evenodd"></path>
+              <mask id="heroMask-hero-1986-F" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130">
+                <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect>
+                <use href="#heroCore-hero-1986-F" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use>
+                <use href="#heroCore-hero-1986-F" transform="translate(5.5, 4.5)" fill="#000"></use>
+              </mask>
+            </defs>
+            <g class="hero-wordmark__rim" mask="url(#heroMask-hero-1986-F)">
+              <use class="hero-wordmark__rim-ink" href="#heroCore-hero-1986-F" transform="translate(11.5, 9.5)"></use>
+              <use class="hero-wordmark__rim-fill" href="#heroCore-hero-1986-F" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-hero-1986-F)"></use>
+            </g>
+            <g class="hero-wordmark__face">
+              <use class="hero-wordmark__face-accent" href="#heroCore-hero-1986-F" fill="url(#heroRimGrad-hero-1986-F)"></use>
+              <use class="hero-wordmark__face-front" href="#heroCore-hero-1986-F"></use>
+            </g>
+          </svg>
+        </span>
+        <span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--o" style="--i:1" data-letter-idx="1" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 100 98" fill="none" class="hero-wordmark__svg">
+            <defs>
+              <linearGradient id="heroRimGrad-hero-1986-O" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+                <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+              </linearGradient>
+              <path id="heroCore-hero-1986-O" d="M 11.00 50.30 Q 11.00 18.30 43.00 18.30 L 56.00 18.30 Q 88.00 18.30 88.00 50.30 L 88.00 62.70 Q 88.00 94.70 56.00 94.70 L 43.00 94.70 Q 11.00 94.70 11.00 62.70 Z M 48.00 40.30 Q 34.50 40.30 34.50 53.80 L 34.50 59.20 Q 34.50 72.70 48.00 72.70 L 51.00 72.70 Q 64.50 72.70 64.50 59.20 L 64.50 53.80 Q 64.50 40.30 51.00 40.30 Z" fill-rule="evenodd"></path>
+              <mask id="heroMask-hero-1986-O" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130">
+                <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect>
+                <use href="#heroCore-hero-1986-O" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use>
+                <use href="#heroCore-hero-1986-O" transform="translate(5.5, 4.5)" fill="#000"></use>
+              </mask>
+            </defs>
+            <g class="hero-wordmark__rim" mask="url(#heroMask-hero-1986-O)">
+              <use class="hero-wordmark__rim-ink" href="#heroCore-hero-1986-O" transform="translate(11.5, 9.5)"></use>
+              <use class="hero-wordmark__rim-fill" href="#heroCore-hero-1986-O" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-hero-1986-O)"></use>
+            </g>
+            <g class="hero-wordmark__face">
+              <use class="hero-wordmark__face-accent" href="#heroCore-hero-1986-O" fill="url(#heroRimGrad-hero-1986-O)"></use>
+              <use class="hero-wordmark__face-front" href="#heroCore-hero-1986-O"></use>
+            </g>
+          </svg>
+        </span>
+        <span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--m" style="--i:2" data-letter-idx="2" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 116 98" fill="none" class="hero-wordmark__svg">
+            <defs>
+              <linearGradient id="heroRimGrad-hero-1986-M" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+                <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+              </linearGradient>
+              <path id="heroCore-hero-1986-M" d="M 10.00 25.50 Q 10.00 19.00 16.50 19.00 L 29.00 19.00 Q 34.00 19.00 36.80 23.14 L 55.60 50.93 Q 57.00 53.00 58.40 50.93 L 77.20 23.14 Q 80.00 19.00 85.00 19.00 L 97.50 19.00 Q 104.00 19.00 104.00 25.50 L 104.00 87.50 Q 104.00 94.00 97.50 94.00 L 87.50 94.00 Q 81.00 94.00 81.00 87.50 L 81.00 55.00 Q 81.00 52.00 79.39 54.53 L 64.92 77.21 Q 62.50 81.00 58.00 81.00 L 56.00 81.00 Q 51.50 81.00 49.08 77.21 L 34.61 54.53 Q 33.00 52.00 33.00 55.00 L 33.00 87.50 Q 33.00 94.00 26.50 94.00 L 16.50 94.00 Q 10.00 94.00 10.00 87.50 Z" fill-rule="evenodd"></path>
+              <mask id="heroMask-hero-1986-M" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130">
+                <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect>
+                <use href="#heroCore-hero-1986-M" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use>
+                <use href="#heroCore-hero-1986-M" transform="translate(5.5, 4.5)" fill="#000"></use>
+              </mask>
+            </defs>
+            <g class="hero-wordmark__rim" mask="url(#heroMask-hero-1986-M)">
+              <use class="hero-wordmark__rim-ink" href="#heroCore-hero-1986-M" transform="translate(11.5, 9.5)"></use>
+              <use class="hero-wordmark__rim-fill" href="#heroCore-hero-1986-M" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-hero-1986-M)"></use>
+            </g>
+            <g class="hero-wordmark__face">
+              <use class="hero-wordmark__face-accent" href="#heroCore-hero-1986-M" fill="url(#heroRimGrad-hero-1986-M)"></use>
+              <use class="hero-wordmark__face-front" href="#heroCore-hero-1986-M"></use>
+            </g>
+          </svg>
+        </span>
+        <span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--a" style="--i:3" data-letter-idx="3" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 112 98" fill="none" class="hero-wordmark__svg">
+            <defs>
+              <linearGradient id="heroRimGrad-hero-1986-A" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+                <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+              </linearGradient>
+              <path id="heroCore-hero-1986-A" d="M 35.59 25.04 Q 38.00 19.00 44.50 19.00 L 65.50 19.00 Q 72.00 19.00 74.41 25.04 L 99.59 87.96 Q 102.00 94.00 95.50 94.00 L 82.50 94.00 Q 77.00 94.00 75.34 88.76 L 72.05 78.34 Q 71.00 75.00 67.50 75.00 L 42.50 75.00 Q 39.00 75.00 37.95 78.34 L 34.66 88.76 Q 33.00 94.00 27.50 94.00 L 14.50 94.00 Q 8.00 94.00 10.41 87.96 Z M 50.43 38.30 Q 51.50 35.50 54.50 35.50 L 55.50 35.50 Q 58.50 35.50 59.57 38.30 L 65.43 53.70 Q 66.50 56.50 63.50 56.50 L 46.50 56.50 Q 43.50 56.50 44.57 53.70 Z" fill-rule="evenodd"></path>
+              <mask id="heroMask-hero-1986-A" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130">
+                <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect>
+                <use href="#heroCore-hero-1986-A" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use>
+                <use href="#heroCore-hero-1986-A" transform="translate(5.5, 4.5)" fill="#000"></use>
+              </mask>
+            </defs>
+            <g class="hero-wordmark__rim" mask="url(#heroMask-hero-1986-A)">
+              <use class="hero-wordmark__rim-ink" href="#heroCore-hero-1986-A" transform="translate(11.5, 9.5)"></use>
+              <use class="hero-wordmark__rim-fill" href="#heroCore-hero-1986-A" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-hero-1986-A)"></use>
+            </g>
+            <g class="hero-wordmark__face">
+              <use class="hero-wordmark__face-accent" href="#heroCore-hero-1986-A" fill="url(#heroRimGrad-hero-1986-A)"></use>
+              <use class="hero-wordmark__face-front" href="#heroCore-hero-1986-A"></use>
+            </g>
+          </svg>
+        </span></div>
+          <form method="dialog">
+            <button type="submit" class="dlg-close" aria-label="Close">✕</button>
+          </form>
+        </div>
+        <form class="order-form" id="orderForm" novalidate>
+          <p id="orderDialogDesc" style="margin:0;color:var(--text-muted);font-size:0.9rem;">Share your requirements — we will prepare scope, timeline, and budget options.</p>
+          <div class="form-field">
+            <label for="orderScopeInput" id="orderScopeLabel">Topic</label>
+            <input type="text" id="orderScopeInput" name="scope" />
+          </div>
+          <div class="form-field">
+            <label for="orderEmailInput">Reply Email or Telegram</label>
+            <input type="text" id="orderEmailInput" name="replyTo" required placeholder="name@company.com or @telegram" />
+          </div>
+          <div class="form-field">
+            <label for="orderBriefInput">Project brief</label>
+            <textarea id="orderBriefInput" name="brief" rows="4" required placeholder="Describe scope, timeline, and required features..."></textarea>
+          </div>
+          <div id="orderAlert" class="order-alert" hidden></div>
+          <button type="submit" class="order-submit-btn">
+            <span id="orderSubmitText">Send request</span>
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+          </button>
+        </form>
+      </div>
+    </dialog>
+  </div> <script type="module" src="/_astro/Header.astro_astro_type_script_index_0_lang.DbANvtFw.js"></script> <main id="baseContainer" class="parallax-container"> <div id="parallaxFront" class="parallax-front">   <div class="contact-page" data-astro-cid-h2b5pp6l> <main class="contact-page__container" data-astro-cid-h2b5pp6l> <div class="contact-page__card" data-astro-cid-h2b5pp6l> <!-- Header Info --> <div class="contact-page__card-header" data-astro-cid-h2b5pp6l> <div class="contact-page__icon-wrap" data-astro-cid-h2b5pp6l> <i class="fa-solid fa-paper-plane" data-astro-cid-h2b5pp6l></i> </div> <div data-astro-cid-h2b5pp6l> <h1 class="contact-page__card-title" data-astro-cid-h2b5pp6l>Send Message</h1> <p class="contact-page__card-subtitle" data-astro-cid-h2b5pp6l> <span data-astro-cid-h2b5pp6l>To:</span> <strong data-astro-cid-h2b5pp6l>foma.creative.studio@gmail.com</strong> </p> </div> </div> <!-- Motivational Intro Message --> <p class="contact-page__intro" data-astro-cid-h2b5pp6l>Have a project idea, collaboration proposal, or question? Drop us a message — we are always open to new exciting challenges!</p> <!-- 2-Field Form --> <form class="contact-page__form" id="contactPageForm" novalidate data-astro-cid-h2b5pp6l> <!-- Field 1: Reply Email --> <div class="contact-page__field" data-astro-cid-h2b5pp6l> <label for="contactReplyTo" class="contact-page__label" data-astro-cid-h2b5pp6l> <i class="fa-solid fa-at" data-astro-cid-h2b5pp6l></i> Your email <span class="contact-page__required" data-astro-cid-h2b5pp6l>*</span> </label> <input type="email" id="contactReplyTo" name="replyTo" class="contact-page__input" placeholder="name@example.com" required autocomplete="email" data-astro-cid-h2b5pp6l> </div> <!-- Field 2: Message Text --> <div class="contact-page__field" data-astro-cid-h2b5pp6l> <label for="contactMessage" class="contact-page__label" data-astro-cid-h2b5pp6l> <i class="fa-solid fa-comment-dots" data-astro-cid-h2b5pp6l></i> Message text <span class="contact-page__required" data-astro-cid-h2b5pp6l>*</span> </label> <textarea id="contactMessage" name="message" class="contact-page__textarea" rows="6" placeholder="Write your message..." required data-astro-cid-h2b5pp6l></textarea> </div> <!-- Feedback Alert --> <div id="contactPageAlert" class="contact-page__alert" style="display: none;" role="alert" data-error="Please enter a valid email and message text." data-success="Message sent successfully! We will get back to you shortly." data-astro-cid-h2b5pp6l></div> <p class="contact-page__consent" data-astro-cid-h2b5pp6l> By submitting this message, you agree to the  <a href="/en/privacy" class="contact-page__consent-link" data-astro-cid-h2b5pp6l> Privacy Policy </a> </p> <!-- Submit Button --> <div class="contact-page__actions" data-astro-cid-h2b5pp6l> <button type="submit" id="contactSubmitBtn" class="contact-page__submit-btn" data-astro-cid-h2b5pp6l> <i class="fa-solid fa-paper-plane" data-astro-cid-h2b5pp6l></i> <span id="contactSubmitText" data-default="Send Message" data-sending="Sending..." data-subject-prefix="Website message from " data-body-prefix="From: " data-astro-cid-h2b5pp6l>Send Message</span> </button> </div> </form> </div> </main> </div>  <footer id="footer"> <div class="logo"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="13.25 13.25 96 96" height="33" fill="none" aria-label="FOMA Creative Studio" role="img" class="logo-svg"> <defs> <linearGradient id="fomaRimGrad-9a835e0a" x1="20" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse"> <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop> <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop> </linearGradient> <linearGradient id="fomaHoverGrad-9a835e0a" x1="20" y1="19" x2="91" y2="94" gradientUnits="userSpaceOnUse"> <stop offset="0%" style="stop-color: var(--logo-hover-stop-1, var(--gradient-stop-1, #38BDF8))"></stop> <stop offset="50%" style="stop-color: var(--logo-hover-stop-2, var(--gradient-stop-1, #0EA5E9))"></stop> <stop offset="100%" style="stop-color: var(--logo-hover-stop-3, var(--gradient-stop-2, #0078D4))"></stop> </linearGradient> <mask id="fomaMask-9a835e0a" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"> <rect x="0" y="0" width="120" height="120" fill="#fff"></rect> <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></path> <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(5.5, 4.5)" fill="#000"></path> </mask> </defs> <g class="foma-logo-rim" mask="url(#fomaMask-9a835e0a)"> <path class="foma-logo-rim-ink" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="var(--logo-rim-ink, #18181B)"></path> <path class="foma-logo-rim-fill" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="url(#fomaRimGrad-9a835e0a)"></path> </g> <g class="logo-part logo-part--f"> <path class="logo-part-accent" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="url(#fomaRimGrad-9a835e0a)"></path> <path class="logo-part-front" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="var(--logo-fill, #FFFFFF)"></path> <path class="logo-part-front-hover" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="url(#fomaHoverGrad-9a835e0a)"></path> </g> </svg> </div> <nav class="nav"> <div class="nav-item"> <a href="/en" class="link">Home</a> </div> <div class="nav-item"> <a href="/en/store" class="link">Store</a> </div> <div class="nav-item"> <a href="/en/blog" class="link">Blog</a> </div> <div class="nav-item"> <a href="/en/#contacts" class="link">About</a> </div> <div class="nav-item"> <a href="/en/privacy" class="link">Privacy Policy</a> </div> </nav> <div class="rights"> 2026 — © All rights reserved. Copying any materials from this resource is prohibited. This can only be done with the written permission of the copyright holder or with a link to the source site. </div> </footer> </div> </main> <aside id="fomaCookieBanner" class="cookie-banner" role="region" aria-label="Privacy Policy" style="display: none;" data-astro-cid-q5ftkblm> <div class="cookie-banner__content" data-astro-cid-q5ftkblm> <p class="cookie-banner__text" data-astro-cid-q5ftkblm> We use cookies to ensure the proper functioning of our website. <a href="/en/privacy" class="cookie-banner__link" data-astro-cid-q5ftkblm>Privacy Policy</a> </p> <div class="cookie-banner__actions" data-astro-cid-q5ftkblm> <button type="button" id="cookieAcceptBtn" class="cookie-banner__btn cookie-banner__btn--primary" data-astro-cid-q5ftkblm> OK </button> </div> </div> </aside>  <script>
+  (function () {
+    var CONSENT_KEY = "__foma_cookie_consent";
+    var banner = document.getElementById("fomaCookieBanner");
+    var acceptBtn = document.getElementById("cookieAcceptBtn");
+
+    if (!banner) return;
+
+    try {
+      var saved = localStorage.getItem(CONSENT_KEY);
+      if (saved !== "accepted") {
+        banner.style.display = "flex";
+      }
+    } catch {
+      banner.style.display = "flex";
+    }
+
+    if (acceptBtn) {
+      acceptBtn.addEventListener("click", function () {
+        try {
+          localStorage.setItem(CONSENT_KEY, "accepted");
+        } catch {}
+        banner.style.display = "none";
+        window.dispatchEvent(new CustomEvent("foma:cookie-consent", { detail: { accepted: true } }));
+      });
+    }
+  })();
+</script> <script defer src="/scripts/lib/anime.min.js"></script> <!-- New physics-based particle engine --> <script defer src="/scripts/animations/particles-engine.js"></script> <script defer src="/scripts/events.js"></script> <script defer src="/scripts/animations/badges.js"></script> <script defer src="/scripts/animations/hero-text.js"></script> </body> </html>  <script>
+  (function () {
+    "use strict";
+
+    function initContactPageForm() {
+      var form = document.getElementById("contactPageForm");
+      var alertBox = document.getElementById("contactPageAlert");
+      var submitBtn = document.getElementById("contactSubmitBtn");
+      var submitText = document.getElementById("contactSubmitText");
+      var replyInput = document.getElementById("contactReplyTo");
+      var messageInput = document.getElementById("contactMessage");
+
+      if (!form) return;
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        var replyTo = replyInput ? replyInput.value.trim() : "";
+        var message = messageInput ? messageInput.value.trim() : "";
+
+        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!replyTo || !emailRegex.test(replyTo) || !message) {
+          if (alertBox) {
+            alertBox.textContent = alertBox.getAttribute("data-error") || "Error";
+            alertBox.className = "contact-page__alert contact-page__alert--error";
+            alertBox.style.display = "block";
+          }
+          return;
+        }
+
+        if (submitBtn) submitBtn.disabled = true;
+        if (submitText) submitText.textContent = submitText.getAttribute("data-sending") || "...";
+
+        setTimeout(function () {
+          if (submitBtn) submitBtn.disabled = false;
+          if (submitText)
+            submitText.textContent = submitText.getAttribute("data-default") || "Submit";
+
+          if (alertBox) {
+            alertBox.textContent = alertBox.getAttribute("data-success") || "Success";
+            alertBox.className = "contact-page__alert contact-page__alert--success";
+            alertBox.style.display = "block";
+          }
+
+          if (replyInput) replyInput.value = "";
+          if (messageInput) messageInput.value = "";
+
+          try {
+            var subjectPrefix =
+              (submitText && submitText.getAttribute("data-subject-prefix")) ||
+              "Website message from ";
+            var bodyPrefix =
+              (submitText && submitText.getAttribute("data-body-prefix")) || "From: ";
+            var mailtoUrl =
+              "mailto:foma.creative.studio@gmail.com" +
+              "?subject=" +
+              encodeURIComponent(subjectPrefix + replyTo) +
+              "&body=" +
+              encodeURIComponent(bodyPrefix + replyTo + "\n\n" + message);
+            var a = document.createElement("a");
+            a.href = mailtoUrl;
+            a.style.display = "none";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          } catch (err) {}
+        }, 600);
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initContactPageForm);
+    } else {
+      initContactPageForm();
+    }
+  })();
+</script>

@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="en"> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="/icons/logo.svg"><meta name="generator" content="Astro v5.16.6"><!-- Theme Color & Supported Schemes for browser UI --><meta name="color-scheme" content="light dark"><!-- Light mode theme color --><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><!-- Dark mode theme color - matches --bg-primary in dark theme --><meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)"><!-- Fallback theme color for manual theme switching (updated by JS) --><meta name="theme-color" id="meta-theme-color" content="#ffffff"><!-- iOS Safari Specific --><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="foma-creative-studio"><meta name="author" content="Никита и Анастасия Коляда"><meta name="content-language" content="en"><!-- Theme & Palette Detection Script (inline to prevent FOUC) --><script>
+  (function () {
+    const STORAGE_KEY = "__foma-creative-studio_theme";
+    const PALETTE_KEY = "__foma-creative-studio_palette";
+    const MIGRATION_KEY = "__foma_azure_default_v1";
+
+    // One-time migration: ensure all visitors start with the new Azure theme
+    try {
+      if (!localStorage.getItem(MIGRATION_KEY)) {
+        localStorage.setItem(MIGRATION_KEY, "1");
+        localStorage.setItem(PALETTE_KEY, "azure");
+      }
+    } catch (e) {}
+
+    const savedTheme = localStorage.getItem(STORAGE_KEY);
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    // Determine if dark theme should be applied:
+    // 1) Saved theme is dark ("1"), or 2) No saved theme and system prefers dark
+    const isDark = savedTheme === "1" || (savedTheme === null && prefersDark);
+
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    // Apply saved palette before render (default to azure)
+    const savedPalette = localStorage.getItem(PALETTE_KEY);
+    const VALID = ["azure", "default", "mono", "purple", "coral", "burgundy", "amber"];
+    if (savedPalette && VALID.includes(savedPalette)) {
+      document.documentElement.setAttribute("data-palette", savedPalette);
+    } else {
+      document.documentElement.setAttribute("data-palette", "azure");
+    }
+
+    // Palette-specific dark bg colors for meta-theme-color
+    const PALETTE_DARK_BG = {
+      azure: "#101010",
+      default: "#0f0f1a",
+      mono: "#0f0f1a",
+      purple: "#0E0E14",
+      coral: "#12121A",
+      burgundy: "#12121A",
+      amber: "#14140F",
+    };
+    const palette = (savedPalette && VALID.includes(savedPalette)) ? savedPalette : "azure";
+
+    // Update the fallback theme-color meta tag to match the current theme
+    // This ensures iOS Safari status bar matches when user manually toggles theme
+    const themeColorMeta = document.getElementById("meta-theme-color");
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute(
+        "content",
+        isDark ? PALETTE_DARK_BG[palette] || "#101010" : "#ffffff"
+      );
+    }
+  })();
+</script><!-- Alternate Language Links --><link rel="alternate" hreflang="ru" href="https://foma-creative.com/ru/"><link rel="alternate" hreflang="en" href="https://foma-creative.com/en/"><link rel="alternate" hreflang="es" href="https://foma-creative.com/es/"><link rel="alternate" hreflang="x-default" href="https://foma-creative.com/ru/"><!-- Font Preloads & Google Fonts --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Josefin+Sans:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"><link rel="preload" href="/fonts/NEXTARTBold.woff" as="font" type="font/woff" crossorigin><!-- External Stylesheets --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"><!-- Canonical URL --><link rel="canonical" href="https://foma-creative.com/en/"><!-- Primary Meta Tags --><title>FOMA CREATIVE - a digital studio founded by Nikita and Anastasia Kolyada.</title><meta name="title" content="FOMA CREATIVE - a digital studio founded by Nikita and Anastasia Kolyada."><meta name="description" content="We help businesses and personal brands create effective digital products — from design and prototyping to development and motion | Anastasia and Nikita Kolyada | foma_des | foma-creative.com"><meta name="keywords" content="FOMA Creative, digital studio, web studio, design and development studio, digital agency, web design studio, web design, UI UX design, interface design, prototyping, website development, web development, fullstack development, frontend development, backend development, web application development, landing page development, corporate websites, digital products, motion design, interface animation, video editing, website animation, websites for business, websites for startups, personal brand websites, turnkey development, from idea to launch, project support, website technical support, web development articles, design blog, web development training, After Effects, Premiere Pro, digital tools"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://foma-creative.com/en/"><meta property="og:title" content="FOMA CREATIVE - a digital studio founded by Nikita and Anastasia Kolyada."><meta property="og:description" content="We help businesses and personal brands create effective digital products — from design and prototyping to development and motion | Anastasia and Nikita Kolyada | foma_des | foma-creative.com"><meta property="og:image" content="https://foma-creative.com/banner.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="foma-creative-studio"><meta property="og:locale" content="en_US"><!-- Twitter --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:url" content="https://foma-creative.com/en/"><meta name="twitter:title" content="FOMA CREATIVE - a digital studio founded by Nikita and Anastasia Kolyada."><meta name="twitter:description" content="We help businesses and personal brands create effective digital products — from design and prototyping to development and motion | Anastasia and Nikita Kolyada | foma_des | foma-creative.com"><meta name="twitter:image" content="https://foma-creative.com/banner.png"><!-- Search Engine Verification --><meta name="yandex-verification" content="f011f6670b5d713b"><meta name="yandex-verification" content="6dbc8ec9a2829793"><meta name="google-site-verification" content="8k_q4IdH3yvxTEmykheLJl9hXggv7CZkyc1hN34dLi0"><!-- Analytics Scripts --><script type="text/javascript">(function(){const yandexMetrikaId = 99151134;
+const yandexRTBUrl = "https://yandex.ru/ads/system/context.js";
+const yandexMetrikaUrl = "https://mc.yandex.ru/metrika/tag.js";
+
+  (function () {
+    var CONSENT_KEY = "__foma_cookie_consent";
+    var initialized = false;
+
+    function loadScript(src) {
+      for (var j = 0; j < document.scripts.length; j++) {
+        if (document.scripts[j].src === src) return;
+      }
+      var k = document.createElement("script");
+      k.async = true;
+      k.src = src;
+      var a = document.getElementsByTagName("script")[0];
+      a.parentNode.insertBefore(k, a);
+    }
+
+    function initTracking() {
+      if (initialized) return;
+      initialized = true;
+
+      window.ym =
+        window.ym ||
+        function () {
+          (window.ym.a = window.ym.a || []).push(arguments);
+        };
+      window.ym.l = 1 * new Date();
+      loadScript(yandexMetrikaUrl);
+
+      window.ym(yandexMetrikaId, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: false,
+      });
+
+      window.yaContextCb = window.yaContextCb || [];
+      loadScript(yandexRTBUrl);
+    }
+
+    try {
+      if (localStorage.getItem(CONSENT_KEY) !== "declined") {
+        initTracking();
+      }
+    } catch {
+      initTracking();
+    }
+
+    window.addEventListener("foma:cookie-consent", function (e) {
+      if (e && e.detail && e.detail.accepted) {
+        initTracking();
+      }
+    });
+  })();
+})();</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/_astro/LandingPage.Cyx_sF3m.css">
+<link rel="stylesheet" href="/_astro/index.LZdwvePj.css">
+<link rel="stylesheet" href="/_astro/index.BTbaLMTN.css">
+<link rel="stylesheet" href="/_astro/index.CSXBZhwL.css"></head> <body id="indexBody"> <div id="studioHeaderMount"></div> <main id="baseContainer" class="parallax-container"> <div id="parallaxFront" class="parallax-front"> <div class="landing-background landing-background--hero" data-variant="hero" data-astro-cid-zbax62ys>  <div class="hero__glow hero__glow--primary" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--secondary" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--tertiary" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--four" data-astro-cid-zbax62ys></div>    </div> <script type="module">let d=new Map,y=new Set;function $(){y.forEach(h=>window.clearTimeout(h)),y.clear(),d.clear()}function T(){const h=document.querySelectorAll(".landing-background");if(h.length===0)return;$();const u=["var(--color-accent-primary-light, var(--color-accent-primary))","var(--color-accent-primary)"];function g(o,e=30,s){let l=0,a=0,r=0;for(;l<20;){const n=s!==void 0?s:Math.floor(Math.random()*4),t=25;n===0?(r=-t+Math.random()*15,a=-t+Math.random()*(100+2*t)):n===1?(r=90+Math.random()*(t+5),a=-t+Math.random()*(100+2*t)):n===2?(a=-t+Math.random()*15,r=-t+Math.random()*(100+2*t)):(a=90+Math.random()*(t+5),r=-t+Math.random()*(100+2*t));let i=!1;for(const[c,f]of d.entries()){if(c===o)continue;if(Math.hypot(a-f.x,r-f.y)<e){i=!0;break}}if(!i)break;l++}return{x:a,y:r}}function w(o,e,s){o.style.transition="transform 3s ease-in-out, opacity 2s ease-in-out",o.style.transform="scale(0.1) translate(0,0)",o.style.opacity="0";const l=window.setTimeout(()=>{const a=g(o,35,s);d.set(o,a),o.style.transition="none",o.style.left=`${a.x}%`,o.style.top=`${a.y}%`;const r=window.setTimeout(()=>{const n=u[Math.floor(Math.random()*u.length)];o.style.background=n,v(o,e)},100);y.add(r)},3100);y.add(l)}h.forEach(o=>{const e=o,s=e.dataset.variant||"hero",l=e.querySelectorAll(".hero__glow"),a={baseOpacity:s==="post"?.22:s==="list"?.45:.4,moveRange:s==="hero"?400:300,isHero:s==="hero"};l.forEach((r,n)=>{const t=r;let i=0,c=0;if(n===0)i=90,c=-15;else if(n===1)i=-15,c=40;else if(n===2)i=95,c=105;else if(n===3)i=-20,c=105;else{const m=g(t,25);i=m.x,c=s==="hero"?m.y:m.y+(n-3)*10}t.style.top=`${c}%`,t.style.left=`${i}%`,t.style.right="auto",t.style.bottom="auto",d.set(t,{x:i,y:c}),t.style.opacity=a.baseOpacity.toString(),t.style.transform="translate(0,0) scale(1)",t.onclick=m=>{m.stopPropagation();const p=d.get(t)||{x:50,y:50};let M;Math.abs(p.x-50)>Math.abs(p.y-50)?M=p.x<50?3:2:M=p.y<50?1:0,w(t,a,M)};const f=window.setTimeout(()=>{b(t,a)},5e3+n*3e3);y.add(f)})});function b(o,e){Math.random()>.82?w(o,e):v(o,e)}function v(o,e){const s=(e.isHero?12e3:18e3)+Math.random()*15e3,l=(Math.random()-.5)*e.moveRange,a=(Math.random()-.5)*e.moveRange,r=.9+Math.random()*.5,n=u[Math.floor(Math.random()*u.length)];o.style.transition=`transform ${s}ms ease-in-out, background ${s}ms ease-in-out, opacity 6s ease-in-out`,o.style.transform=`translate(${l}px, ${a}px) scale(${r})`;const t=(Math.random()-.5)*.1;o.style.opacity=Math.max(.05,e.baseOpacity+t).toString(),o.style.background=n;const i=window.setTimeout(()=>{b(o,e)},s);y.add(i)}}T();document.addEventListener("astro:after-swap",T);</script>  <section id="hero" class="hero"> <div class="hero__content"> <div class="hero__brand" data-wordmark-anim="breathe"> <h1 class="hero__title hero__title--wordmark"> <span class="hero-wordmark__sr">FOMA</span> <span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--f" data-letter-idx="0" style="--i: 0" aria-hidden="true"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 93 98" fill="none" class="hero-wordmark__svg"> <defs> <linearGradient id="heroRimGrad-bb6c0448-F" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse"> <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop> <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop> </linearGradient> <path id="heroCore-bb6c0448-F" d="M 14.00 25.50 Q 14.00 19.00 20.50 19.00 L 77.52 19.00 Q 85.00 19.00 83.60 26.35 L 82.01 34.72 Q 81.00 40.00 75.62 40.00 L 45.50 40.00 Q 42.00 40.00 42.00 43.50 L 42.00 46.50 Q 42.00 50.00 45.50 50.00 L 66.78 50.00 Q 74.00 50.00 72.25 57.00 L 70.23 65.08 Q 69.00 70.00 63.92 70.00 L 48.50 70.00 Q 42.00 70.00 42.00 76.50 L 42.00 87.50 Q 42.00 94.00 35.50 94.00 L 20.50 94.00 Q 14.00 94.00 14.00 87.50 Z" fill-rule="evenodd"></path> <mask id="heroMask-bb6c0448-F" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130"> <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect> <use href="#heroCore-bb6c0448-F" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use> <use href="#heroCore-bb6c0448-F" transform="translate(5.5, 4.5)" fill="#000"></use> </mask> </defs> <g class="hero-wordmark__rim" mask="url(#heroMask-bb6c0448-F)"> <use class="hero-wordmark__rim-ink" href="#heroCore-bb6c0448-F" transform="translate(11.5, 9.5)" fill="var(--logo-rim-ink, #18181B)"></use> <use class="hero-wordmark__rim-fill" href="#heroCore-bb6c0448-F" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-bb6c0448-F)"></use> </g> <g class="hero-wordmark__face"> <use class="hero-wordmark__face-accent" href="#heroCore-bb6c0448-F" fill="url(#heroRimGrad-bb6c0448-F)"></use> <use class="hero-wordmark__face-front" href="#heroCore-bb6c0448-F" fill="var(--logo-fill, #FFFFFF)"></use> </g> </svg> </span><span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--o" data-letter-idx="1" style="--i: 1" aria-hidden="true"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 100 98" fill="none" class="hero-wordmark__svg"> <defs> <linearGradient id="heroRimGrad-bb6c0448-O" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse"> <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop> <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop> </linearGradient> <path id="heroCore-bb6c0448-O" d="M 11.00 50.30 Q 11.00 18.30 43.00 18.30 L 56.00 18.30 Q 88.00 18.30 88.00 50.30 L 88.00 62.70 Q 88.00 94.70 56.00 94.70 L 43.00 94.70 Q 11.00 94.70 11.00 62.70 Z M 48.00 40.30 Q 34.50 40.30 34.50 53.80 L 34.50 59.20 Q 34.50 72.70 48.00 72.70 L 51.00 72.70 Q 64.50 72.70 64.50 59.20 L 64.50 53.80 Q 64.50 40.30 51.00 40.30 Z" fill-rule="evenodd"></path> <mask id="heroMask-bb6c0448-O" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130"> <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect> <use href="#heroCore-bb6c0448-O" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use> <use href="#heroCore-bb6c0448-O" transform="translate(5.5, 4.5)" fill="#000"></use> </mask> </defs> <g class="hero-wordmark__rim" mask="url(#heroMask-bb6c0448-O)"> <use class="hero-wordmark__rim-ink" href="#heroCore-bb6c0448-O" transform="translate(11.5, 9.5)" fill="var(--logo-rim-ink, #18181B)"></use> <use class="hero-wordmark__rim-fill" href="#heroCore-bb6c0448-O" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-bb6c0448-O)"></use> </g> <g class="hero-wordmark__face"> <use class="hero-wordmark__face-accent" href="#heroCore-bb6c0448-O" fill="url(#heroRimGrad-bb6c0448-O)"></use> <use class="hero-wordmark__face-front" href="#heroCore-bb6c0448-O" fill="var(--logo-fill, #FFFFFF)"></use> </g> </svg> </span><span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--m" data-letter-idx="2" style="--i: 2" aria-hidden="true"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 116 98" fill="none" class="hero-wordmark__svg"> <defs> <linearGradient id="heroRimGrad-bb6c0448-M" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse"> <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop> <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop> </linearGradient> <path id="heroCore-bb6c0448-M" d="M 10.00 25.50 Q 10.00 19.00 16.50 19.00 L 29.00 19.00 Q 34.00 19.00 36.80 23.14 L 55.60 50.93 Q 57.00 53.00 58.40 50.93 L 77.20 23.14 Q 80.00 19.00 85.00 19.00 L 97.50 19.00 Q 104.00 19.00 104.00 25.50 L 104.00 87.50 Q 104.00 94.00 97.50 94.00 L 87.50 94.00 Q 81.00 94.00 81.00 87.50 L 81.00 55.00 Q 81.00 52.00 79.39 54.53 L 64.92 77.21 Q 62.50 81.00 58.00 81.00 L 56.00 81.00 Q 51.50 81.00 49.08 77.21 L 34.61 54.53 Q 33.00 52.00 33.00 55.00 L 33.00 87.50 Q 33.00 94.00 26.50 94.00 L 16.50 94.00 Q 10.00 94.00 10.00 87.50 Z" fill-rule="evenodd"></path> <mask id="heroMask-bb6c0448-M" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130"> <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect> <use href="#heroCore-bb6c0448-M" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use> <use href="#heroCore-bb6c0448-M" transform="translate(5.5, 4.5)" fill="#000"></use> </mask> </defs> <g class="hero-wordmark__rim" mask="url(#heroMask-bb6c0448-M)"> <use class="hero-wordmark__rim-ink" href="#heroCore-bb6c0448-M" transform="translate(11.5, 9.5)" fill="var(--logo-rim-ink, #18181B)"></use> <use class="hero-wordmark__rim-fill" href="#heroCore-bb6c0448-M" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-bb6c0448-M)"></use> </g> <g class="hero-wordmark__face"> <use class="hero-wordmark__face-accent" href="#heroCore-bb6c0448-M" fill="url(#heroRimGrad-bb6c0448-M)"></use> <use class="hero-wordmark__face-front" href="#heroCore-bb6c0448-M" fill="var(--logo-fill, #FFFFFF)"></use> </g> </svg> </span><span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--a" data-letter-idx="3" style="--i: 3" aria-hidden="true"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 112 98" fill="none" class="hero-wordmark__svg"> <defs> <linearGradient id="heroRimGrad-bb6c0448-A" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse"> <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop> <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop> </linearGradient> <path id="heroCore-bb6c0448-A" d="M 35.59 25.04 Q 38.00 19.00 44.50 19.00 L 65.50 19.00 Q 72.00 19.00 74.41 25.04 L 99.59 87.96 Q 102.00 94.00 95.50 94.00 L 82.50 94.00 Q 77.00 94.00 75.34 88.76 L 72.05 78.34 Q 71.00 75.00 67.50 75.00 L 42.50 75.00 Q 39.00 75.00 37.95 78.34 L 34.66 88.76 Q 33.00 94.00 27.50 94.00 L 14.50 94.00 Q 8.00 94.00 10.41 87.96 Z M 50.43 38.30 Q 51.50 35.50 54.50 35.50 L 55.50 35.50 Q 58.50 35.50 59.57 38.30 L 65.43 53.70 Q 66.50 56.50 63.50 56.50 L 46.50 56.50 Q 43.50 56.50 44.57 53.70 Z" fill-rule="evenodd"></path> <mask id="heroMask-bb6c0448-A" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130"> <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect> <use href="#heroCore-bb6c0448-A" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use> <use href="#heroCore-bb6c0448-A" transform="translate(5.5, 4.5)" fill="#000"></use> </mask> </defs> <g class="hero-wordmark__rim" mask="url(#heroMask-bb6c0448-A)"> <use class="hero-wordmark__rim-ink" href="#heroCore-bb6c0448-A" transform="translate(11.5, 9.5)" fill="var(--logo-rim-ink, #18181B)"></use> <use class="hero-wordmark__rim-fill" href="#heroCore-bb6c0448-A" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-bb6c0448-A)"></use> </g> <g class="hero-wordmark__face"> <use class="hero-wordmark__face-accent" href="#heroCore-bb6c0448-A" fill="url(#heroRimGrad-bb6c0448-A)"></use> <use class="hero-wordmark__face-front" href="#heroCore-bb6c0448-A" fill="var(--logo-fill, #FFFFFF)"></use> </g> </svg> </span> </h1> <p class="hero__subtitle"> <span class="hero__subtitle-text">CREATIVE STUDIO</span> </p> </div> <div class="hero__tagline"> <p class="hero__tagline-text"> Digital Studio by <a class="hero__tagline-link" href="#contacts" data-scroll-contacts> Nikita &amp; Anastasia Kolyada </a> </p> <p class="hero__tagline-description"> We turn ideas into finished products: design, web development, and branding. </p> </div> <div class="hero__cta"> <button type="button" class="hero__cta-btn hero__cta-btn--primary" id="heroOrderBtn"> <span>Get in Touch</span> <i class="fa-solid fa-arrow-right"></i> </button> <a class="hero__cta-btn hero__cta-btn--secondary" href="#portfolio-grid" id="heroPortfolioBtn" data-scroll-portfolio> <i class="fa-solid fa-briefcase"></i> <span>Portfolio</span> </a> </div> <div class="hero__badges"> <div class="hero__badge-wrapper hero__badge-pos--1"> <div class="hero__badge"> <i class="fa-solid fa-palette"></i> <span>Design</span> </div> </div> <div class="hero__badge-wrapper hero__badge-pos--2"> <div class="hero__badge"> <i class="fa-solid fa-code"></i> <span>Web</span> </div> </div> <div class="hero__badge-wrapper hero__badge-pos--3"> <div class="hero__badge"> <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Motion</span> </div> </div> </div> </div> <a href="#portfolio-grid" class="hero__scroll-indicator" aria-label="Portfolio" data-scroll-portfolio> <div class="hero__scroll-mouse"> <div class="hero__scroll-wheel"></div> </div> <span class="hero__scroll-text">Scroll</span> </a> </section> <div id="studioMainMount"></div> </div> </main> <aside id="fomaCookieBanner" class="cookie-banner" role="region" aria-label="Privacy Policy" style="display: none;" data-astro-cid-q5ftkblm> <div class="cookie-banner__content" data-astro-cid-q5ftkblm> <p class="cookie-banner__text" data-astro-cid-q5ftkblm> We use cookies to ensure the proper functioning of our website. <a href="/en/privacy" class="cookie-banner__link" data-astro-cid-q5ftkblm>Privacy Policy</a> </p> <div class="cookie-banner__actions" data-astro-cid-q5ftkblm> <button type="button" id="cookieAcceptBtn" class="cookie-banner__btn cookie-banner__btn--primary" data-astro-cid-q5ftkblm> OK </button> </div> </div> </aside>  <script>
+  (function () {
+    var CONSENT_KEY = "__foma_cookie_consent";
+    var banner = document.getElementById("fomaCookieBanner");
+    var acceptBtn = document.getElementById("cookieAcceptBtn");
+
+    if (!banner) return;
+
+    try {
+      var saved = localStorage.getItem(CONSENT_KEY);
+      if (saved !== "accepted") {
+        banner.style.display = "flex";
+      }
+    } catch {
+      banner.style.display = "flex";
+    }
+
+    if (acceptBtn) {
+      acceptBtn.addEventListener("click", function () {
+        try {
+          localStorage.setItem(CONSENT_KEY, "accepted");
+        } catch {}
+        banner.style.display = "none";
+        window.dispatchEvent(new CustomEvent("foma:cookie-consent", { detail: { accepted: true } }));
+      });
+    }
+  })();
+</script> <script defer src="/scripts/lib/anime.min.js"></script> <script defer src="/scripts/animations/particles-engine.js"></script> <script defer src="/scripts/animations/badges.js"></script> <script type="module" src="/_astro/LandingPage.astro_astro_type_script_index_0_lang.C5PWXcIQ.js"></script> </body> </html>

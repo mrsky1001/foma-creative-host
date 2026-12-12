@@ -1,0 +1,860 @@
+<!DOCTYPE html><html lang="es"> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="/icons/logo.svg"><meta name="generator" content="Astro v5.16.6"><!-- Theme Color & Supported Schemes for browser UI --><meta name="color-scheme" content="light dark"><!-- Light mode theme color --><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><!-- Dark mode theme color - matches --bg-primary in dark theme --><meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)"><!-- Fallback theme color for manual theme switching (updated by JS) --><meta name="theme-color" id="meta-theme-color" content="#ffffff"><!-- iOS Safari Specific --><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="foma-creative-studio"><meta name="author" content="Никита и Анастасия Коляда"><meta name="content-language" content="es"><!-- Theme & Palette Detection Script (inline to prevent FOUC) --><script>
+  (function () {
+    const STORAGE_KEY = "__foma-creative-studio_theme";
+    const PALETTE_KEY = "__foma-creative-studio_palette";
+    const MIGRATION_KEY = "__foma_azure_default_v1";
+
+    // One-time migration: ensure all visitors start with the new Azure theme
+    try {
+      if (!localStorage.getItem(MIGRATION_KEY)) {
+        localStorage.setItem(MIGRATION_KEY, "1");
+        localStorage.setItem(PALETTE_KEY, "azure");
+      }
+    } catch (e) {}
+
+    const savedTheme = localStorage.getItem(STORAGE_KEY);
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    // Determine if dark theme should be applied:
+    // 1) Saved theme is dark ("1"), or 2) No saved theme and system prefers dark
+    const isDark = savedTheme === "1" || (savedTheme === null && prefersDark);
+
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    // Apply saved palette before render (default to azure)
+    const savedPalette = localStorage.getItem(PALETTE_KEY);
+    const VALID = ["azure", "default", "mono", "purple", "coral", "burgundy", "amber"];
+    if (savedPalette && VALID.includes(savedPalette)) {
+      document.documentElement.setAttribute("data-palette", savedPalette);
+    } else {
+      document.documentElement.setAttribute("data-palette", "azure");
+    }
+
+    // Palette-specific dark bg colors for meta-theme-color
+    const PALETTE_DARK_BG = {
+      azure: "#101010",
+      default: "#0f0f1a",
+      mono: "#0f0f1a",
+      purple: "#0E0E14",
+      coral: "#12121A",
+      burgundy: "#12121A",
+      amber: "#14140F",
+    };
+    const palette = (savedPalette && VALID.includes(savedPalette)) ? savedPalette : "azure";
+
+    // Update the fallback theme-color meta tag to match the current theme
+    // This ensures iOS Safari status bar matches when user manually toggles theme
+    const themeColorMeta = document.getElementById("meta-theme-color");
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute(
+        "content",
+        isDark ? PALETTE_DARK_BG[palette] || "#101010" : "#ffffff"
+      );
+    }
+  })();
+</script><!-- Alternate Language Links --><link rel="alternate" hreflang="ru" href="https://foma-creative.com/ru/blog/notes/finance-and-freelance/acquiring-and-online-receipts-for-digital-services-ru/"><link rel="alternate" hreflang="en" href="https://foma-creative.com/en/blog/notes/finance-and-freelance/acquiring-and-online-receipts-for-digital-services-ru/"><link rel="alternate" hreflang="es" href="https://foma-creative.com/es/blog/notes/finance-and-freelance/acquiring-and-online-receipts-for-digital-services-ru/"><link rel="alternate" hreflang="x-default" href="https://foma-creative.com/ru/blog/notes/finance-and-freelance/acquiring-and-online-receipts-for-digital-services-ru/"><!-- Font Preloads & Google Fonts --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Josefin+Sans:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"><link rel="preload" href="/fonts/NEXTARTBold.woff" as="font" type="font/woff" crossorigin><!-- External Stylesheets --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"><!-- Canonical URL --><link rel="canonical" href="https://foma-creative.com/es/blog/notes/finance-and-freelance/acquiring-and-online-receipts-for-digital-services-ru/"><!-- Primary Meta Tags --><title>Comisiones de pasarelas de pago y recibos fiscales para microservicios | foma-creative-studio</title><meta name="title" content="Comisiones de pasarelas de pago y recibos fiscales para microservicios | foma-creative-studio"><meta name="description" content="Cómo elegir esquema de cobro online con tarjeta o pago inmediato sin pagar comisiones de más: comparativa entre TPV bancario con caja cloud y agregadores todo en uno."><meta name="keywords" content="Comisiones de pasarelas de pago y recibos fiscales para microservicios"><!-- Open Graph / Facebook --><meta property="og:type" content="article"><meta property="og:url" content="https://foma-creative.com/es/blog/notes/finance-and-freelance/acquiring-and-online-receipts-for-digital-services-ru/"><meta property="og:title" content="Comisiones de pasarelas de pago y recibos fiscales para microservicios | foma-creative-studio"><meta property="og:description" content="Cómo elegir esquema de cobro online con tarjeta o pago inmediato sin pagar comisiones de más: comparativa entre TPV bancario con caja cloud y agregadores todo en uno."><meta property="og:image" content="https://foma-creative.com/_astro/heroImg.BauDzx_9.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="foma-creative-studio"><meta property="og:locale" content="es_ES"><!-- Twitter --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:url" content="https://foma-creative.com/es/blog/notes/finance-and-freelance/acquiring-and-online-receipts-for-digital-services-ru/"><meta name="twitter:title" content="Comisiones de pasarelas de pago y recibos fiscales para microservicios | foma-creative-studio"><meta name="twitter:description" content="Cómo elegir esquema de cobro online con tarjeta o pago inmediato sin pagar comisiones de más: comparativa entre TPV bancario con caja cloud y agregadores todo en uno."><meta name="twitter:image" content="https://foma-creative.com/_astro/heroImg.BauDzx_9.webp"><!-- Search Engine Verification --><meta name="yandex-verification" content="f011f6670b5d713b"><meta name="yandex-verification" content="6dbc8ec9a2829793"><meta name="google-site-verification" content="8k_q4IdH3yvxTEmykheLJl9hXggv7CZkyc1hN34dLi0"><!-- Analytics Scripts --><script type="text/javascript">(function(){const yandexMetrikaId = 99151134;
+const yandexRTBUrl = "https://yandex.ru/ads/system/context.js";
+const yandexMetrikaUrl = "https://mc.yandex.ru/metrika/tag.js";
+
+  (function () {
+    var CONSENT_KEY = "__foma_cookie_consent";
+    var initialized = false;
+
+    function loadScript(src) {
+      for (var j = 0; j < document.scripts.length; j++) {
+        if (document.scripts[j].src === src) return;
+      }
+      var k = document.createElement("script");
+      k.async = true;
+      k.src = src;
+      var a = document.getElementsByTagName("script")[0];
+      a.parentNode.insertBefore(k, a);
+    }
+
+    function initTracking() {
+      if (initialized) return;
+      initialized = true;
+
+      window.ym =
+        window.ym ||
+        function () {
+          (window.ym.a = window.ym.a || []).push(arguments);
+        };
+      window.ym.l = 1 * new Date();
+      loadScript(yandexMetrikaUrl);
+
+      window.ym(yandexMetrikaId, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: false,
+      });
+
+      window.yaContextCb = window.yaContextCb || [];
+      loadScript(yandexRTBUrl);
+    }
+
+    try {
+      if (localStorage.getItem(CONSENT_KEY) !== "declined") {
+        initTracking();
+      }
+    } catch {
+      initTracking();
+    }
+
+    window.addEventListener("foma:cookie-consent", function (e) {
+      if (e && e.detail && e.detail.accepted) {
+        initTracking();
+      }
+    });
+  })();
+})();</script><link rel="stylesheet" href="/_astro/_collection_.nlIHR_HR.css">
+<link rel="stylesheet" href="/_astro/index.CSXBZhwL.css">
+<link rel="stylesheet" href="/_astro/index.BTbaLMTN.css">
+<link rel="stylesheet" href="/_astro/contact.XelZFCVG.css"></head> <body id="postBody"> <div id="studioHeaderMount" data-studio-header-mode="page" data-locale="es">
+    <header class="studio-navbar">
+      <div class="studio-nav-inner">
+        <div class="studio-nav-left">
+          <a href="/es/" class="studio-nav-logo" aria-label="FOMA Creative Studio">
+            
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="13.25 13.25 96 96" height="33" fill="none" aria-label="FOMA Creative Studio" role="img" class="logo-svg">
+      <defs>
+        <linearGradient id="fomaRimGrad-nav-1456" x1="20" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+          <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+        </linearGradient>
+        <mask id="fomaMask-nav-1456" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+          <rect x="0" y="0" width="120" height="120" fill="#fff"></rect>
+          <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></path>
+          <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(5.5, 4.5)" fill="#000"></path>
+        </mask>
+      </defs>
+      <g class="foma-logo-rim" mask="url(#fomaMask-nav-1456)">
+        <path class="foma-logo-rim-ink" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="var(--logo-rim-ink, #18181B)"></path>
+        <path class="foma-logo-rim-fill" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="url(#fomaRimGrad-nav-1456)"></path>
+      </g>
+      <g class="logo-part">
+        <path class="logo-part-accent" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="url(#fomaRimGrad-nav-1456)"></path>
+        <path class="logo-part-front" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="var(--logo-fill, #FFFFFF)"></path>
+      </g>
+    </svg>
+          </a>
+          <a
+            href="/es/#portfolio-grid"
+            class="studio-nav-link studio-nav-desktop-only "
+            id="navPortfolioLink"
+          >Portafolio</a>
+          <a
+            href="/es/blog/"
+            class="studio-nav-link studio-nav-desktop-only is-active"
+          >Blog</a>
+
+          <div class="studio-nav-dropdown studio-nav-desktop-only " id="servicesDropdown">
+            <button
+              type="button"
+              class="studio-nav-link"
+              aria-haspopup="true"
+              aria-expanded="false"
+              id="servicesTrigger"
+            >
+              <span>Servicios</span>
+              <i class="fa-solid fa-chevron-down studio-nav-dropdown__chevron" aria-hidden="true"></i>
+            </button>
+            <div class="studio-nav-dropdown__panel" role="menu" aria-label="Servicios">
+              <div class="nav-dropdown__grid">
+                
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="https://mrsky1001.github.io/foma-code-lab-public/"
+                      target="_blank" rel="noopener noreferrer"
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Code Lab</span>
+                        
+                      </div>
+                      <p class="nav-dropdown__tagline">Entorno interactivo HTML/CSS/JS</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="https://mrsky1001.github.io/foma-sentence-parser-public/"
+                      target="_blank" rel="noopener noreferrer"
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Sentence Parser</span>
+                        <span class="studio-status studio-status--beta">BETA</span>
+                      </div>
+                      <p class="nav-dropdown__tagline">Árbol sintáctico visual en 5 niveles</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="/es/?project=foma-quizlet#portfolio-grid"
+                      
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Quizlet</span>
+                        <span class="studio-status studio-status--beta">BETA</span>
+                      </div>
+                      <p class="nav-dropdown__tagline">Tarjetas y cuestionarios QR</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="/es/?project=foma-study-helper#portfolio-grid"
+                      
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Study Helper</span>
+                        
+                      </div>
+                      <p class="nav-dropdown__tagline">Hub docente privado (B2B)</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="/es/?project=youtube-key-lock#portfolio-grid"
+                      
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">Extensiones Chrome MV3</span>
+                        
+                      </div>
+                      <p class="nav-dropdown__tagline">YouTube Key Lock y traductor contextual</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="/es/?project=foma-grammar-trainer#portfolio-grid"
+                      
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Grammar Trainer</span>
+                        <span class="studio-status studio-status--planned">PRONTO</span>
+                      </div>
+                      <p class="nav-dropdown__tagline">Curso interactivo original CEFR</p>
+                    </a>
+              </div>
+              <div class="nav-dropdown__footer">
+                <a href="/es/#portfolio-grid" class="pf-btn-detail" id="dropdownAllBtn">Todos los servicios B2B</a>
+                <button type="button" class="pf-btn-order" id="dropdownOrderBtn">
+                  <span>Hablar del proyecto</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-nav-right">
+          <div class="studio-nav-right-tools studio-nav-desktop-only">
+            <a
+              href="/es/store/"
+              class="studio-icon-btn "
+              title="Tienda"
+              aria-label="Tienda"
+            >
+              <i class="fa-solid fa-store" aria-hidden="true"></i>
+            </a>
+            <a
+              href="https://t.me/foma_des"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="studio-icon-btn"
+              title="Telegram"
+              aria-label="Telegram"
+            >
+              <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+            </a>
+
+            <span class="studio-nav-divider">|</span>
+
+            <div class="studio-control-dropdown " id="langDropdown">
+              <button
+                type="button"
+                class="studio-outline-trigger"
+                id="langTrigger"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-label="Idioma"
+              >
+                <span>ES</span>
+                <i class="fa-solid fa-chevron-down studio-dropdown-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="studio-dropdown__panel" id="langDropdownPanel" role="menu">
+                
+                    <button
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked="false"
+                      class="studio-lang-option "
+                      data-lang="ru"
+                    >
+                      <span>Русский</span>
+                      <span class="studio-lang-option__code">RU</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked="false"
+                      class="studio-lang-option "
+                      data-lang="en"
+                    >
+                      <span>English</span>
+                      <span class="studio-lang-option__code">EN</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked="true"
+                      class="studio-lang-option is-active"
+                      data-lang="es"
+                    >
+                      <span>Español</span>
+                      <span class="studio-lang-option__code">ES</span>
+                    </button>
+              </div>
+            </div>
+
+            <div class="studio-control-dropdown " id="themeDropdown">
+              <button
+                type="button"
+                class="studio-outline-trigger"
+                id="themeTrigger"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-label="Temas"
+                title="Temas"
+              >
+                <span class="palette-dot"></span>
+                <i class="fa-solid fa-chevron-down studio-dropdown-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="studio-dropdown__panel studio-dropdown__panel--theme" id="themeDropdownPanel">
+                <span class="theme-dropdown__section-label">Modo</span>
+                <div class="theme-mode-pills" role="group" aria-label="Color mode">
+                  <button type="button" class="studio-mode-btn is-active" data-set-theme="light">
+                    <i class="fa-regular fa-sun" aria-hidden="true"></i>
+                    <span>Claro</span>
+                  </button>
+                  <button type="button" class="studio-mode-btn " data-set-theme="dark">
+                    <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                    <span>Oscuro</span>
+                  </button>
+                </div>
+                <span class="theme-dropdown__section-label">Paleta</span>
+                <div class="theme-palette-list">
+                  
+                    <button
+                      type="button"
+                      class="palette-option is-active"
+                      data-set-palette="azure"
+                      aria-pressed="true"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #38bdf8, #0078d4)"></span>
+                      <span class="palette-option__name">Azure</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="purple"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #9b94e0, #7f77dd)"></span>
+                      <span class="palette-option__name">Púrpura</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="coral"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #f09070, #d85a30)"></span>
+                      <span class="palette-option__name">Coral</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="burgundy"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #ea2e75, #c43872)"></span>
+                      <span class="palette-option__name">Borgoña</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="cyber"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #fd74ff, #4b7ffc)"></span>
+                      <span class="palette-option__name">Cyber</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="amber"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #ef9f27, #97c459)"></span>
+                      <span class="palette-option__name">Ámbar</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="mono"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #52525b, #18181b)"></span>
+                      <span class="palette-option__name">Mono</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                </div>
+              </div>
+            </div>
+
+            <span class="studio-nav-divider">|</span>
+          </div>
+
+          <button type="button" class="studio-nav-order-btn" id="navOrderBtn">
+            <span>Encargar proyecto</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+
+          <button
+            type="button"
+            class="studio-mobile-btn"
+            id="mobileMenuBtn"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+            aria-label="Menú"
+          >
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="studio-drawer-backdrop " id="mobileBackdrop"></div>
+    <aside
+      class="studio-mobile-drawer "
+      id="mobileDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menú"
+      aria-hidden="true"
+      inert
+    >
+      <div class="studio-drawer__header">
+        <a href="/es/" class="studio-drawer__brand" data-mobile-close>
+          
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="13.25 13.25 96 96" height="26" fill="none" aria-label="FOMA Creative Studio" role="img" class="logo-svg">
+      <defs>
+        <linearGradient id="fomaRimGrad-nav-1457" x1="20" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+          <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+        </linearGradient>
+        <mask id="fomaMask-nav-1457" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+          <rect x="0" y="0" width="120" height="120" fill="#fff"></rect>
+          <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></path>
+          <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(5.5, 4.5)" fill="#000"></path>
+        </mask>
+      </defs>
+      <g class="foma-logo-rim" mask="url(#fomaMask-nav-1457)">
+        <path class="foma-logo-rim-ink" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="var(--logo-rim-ink, #18181B)"></path>
+        <path class="foma-logo-rim-fill" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="url(#fomaRimGrad-nav-1457)"></path>
+      </g>
+      <g class="logo-part">
+        <path class="logo-part-accent" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="url(#fomaRimGrad-nav-1457)"></path>
+        <path class="logo-part-front" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="var(--logo-fill, #FFFFFF)"></path>
+      </g>
+    </svg>
+          <span>FOMA CREATIVE</span>
+        </a>
+        <button type="button" class="studio-drawer__close" id="mobileDrawerCloseBtn" aria-label="Cerrar menú">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="studio-drawer__body">
+        <div class="studio-drawer__section">
+          <span class="studio-drawer__label">Secciones</span>
+          <nav class="studio-drawer-nav" aria-label="Mobile site navigation">
+            
+              <a href="/es/#portfolio-grid" class="studio-drawer-link" >
+                <span class="studio-drawer-link__icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                <span class="studio-drawer-link__text">Portafolio</span>
+                <i class="fa-solid fa-chevron-right studio-drawer-link__arrow" aria-hidden="true"></i>
+              </a>
+              <a href="/es/blog/" class="studio-drawer-link" >
+                <span class="studio-drawer-link__icon"><i class="fa-solid fa-newspaper" aria-hidden="true"></i></span>
+                <span class="studio-drawer-link__text">Blog</span>
+                <i class="fa-solid fa-chevron-right studio-drawer-link__arrow" aria-hidden="true"></i>
+              </a>
+              <a href="/es/store/" class="studio-drawer-link" >
+                <span class="studio-drawer-link__icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+                <span class="studio-drawer-link__text">Tienda</span>
+                <i class="fa-solid fa-chevron-right studio-drawer-link__arrow" aria-hidden="true"></i>
+              </a>
+              <a href="/es/#contacts" class="studio-drawer-link" >
+                <span class="studio-drawer-link__icon"><i class="fa-solid fa-address-card" aria-hidden="true"></i></span>
+                <span class="studio-drawer-link__text">Contactos</span>
+                <i class="fa-solid fa-chevron-right studio-drawer-link__arrow" aria-hidden="true"></i>
+              </a>
+            <button
+              type="button"
+              class="studio-drawer-link studio-drawer-services-trigger"
+              id="mobileServicesTrigger"
+              aria-expanded="false"
+              aria-controls="mobileServicesPanel"
+            >
+              <span class="studio-drawer-link__icon"><i class="fa-solid fa-cubes" aria-hidden="true"></i></span>
+              <span class="studio-drawer-link__text">Servicios</span>
+              <i class="fa-solid fa-chevron-down studio-drawer-link__arrow studio-drawer-services__chevron" aria-hidden="true"></i>
+            </button>
+            <div
+              class="studio-drawer-services-panel "
+              id="mobileServicesPanel"
+              aria-hidden="true"
+              inert
+            >
+              <div class="studio-drawer-services-inner">
+                <div class="studio-drawer-services">
+                  
+                      <a
+                        class="studio-drawer-service"
+                        href="https://mrsky1001.github.io/foma-code-lab-public/"
+                        target="_blank" rel="noopener noreferrer"
+                      >
+                        <span class="studio-drawer-service__name">FOMA Code Lab</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square studio-drawer-service__ext" aria-hidden="true"></i>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="https://mrsky1001.github.io/foma-sentence-parser-public/"
+                        target="_blank" rel="noopener noreferrer"
+                      >
+                        <span class="studio-drawer-service__name">FOMA Sentence Parser</span>
+                        <span class="studio-status studio-status--beta">BETA</span>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="/es/?project=foma-quizlet#portfolio-grid"
+                        
+                      >
+                        <span class="studio-drawer-service__name">FOMA Quizlet</span>
+                        <span class="studio-status studio-status--beta">BETA</span>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="/es/?project=foma-study-helper#portfolio-grid"
+                        
+                      >
+                        <span class="studio-drawer-service__name">FOMA Study Helper</span>
+                        <i class="fa-solid fa-chevron-right studio-drawer-service__ext" aria-hidden="true"></i>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="/es/?project=youtube-key-lock#portfolio-grid"
+                        
+                      >
+                        <span class="studio-drawer-service__name">Extensiones Chrome MV3</span>
+                        <i class="fa-solid fa-chevron-right studio-drawer-service__ext" aria-hidden="true"></i>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="/es/?project=foma-grammar-trainer#portfolio-grid"
+                        
+                      >
+                        <span class="studio-drawer-service__name">FOMA Grammar Trainer</span>
+                        <span class="studio-status studio-status--planned">PRONTO</span>
+                      </a>
+                </div>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <div class="studio-drawer-settings">
+          <div class="studio-drawer-setting-row">
+            <span class="studio-drawer-setting-name">Idioma</span>
+            <div class="studio-drawer-segmented" role="group" aria-label="Idioma">
+              <button type="button" class="studio-drawer-seg-btn " data-lang="ru">RU</button><button type="button" class="studio-drawer-seg-btn " data-lang="en">EN</button><button type="button" class="studio-drawer-seg-btn is-active" data-lang="es">ES</button>
+            </div>
+          </div>
+
+          <div class="studio-drawer-setting-row">
+            <span class="studio-drawer-setting-name">Tema</span>
+            <div class="studio-drawer-segmented" role="group" aria-label="Tema">
+              <button type="button" class="studio-drawer-seg-btn is-active" data-set-theme="light">
+                <i class="fa-regular fa-sun" aria-hidden="true"></i>
+                <span>Claro</span>
+              </button>
+              <button type="button" class="studio-drawer-seg-btn " data-set-theme="dark">
+                <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                <span>Oscuro</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-drawer-setting-row">
+            <span class="studio-drawer-setting-name">Paleta</span>
+            <div class="studio-drawer-swatches" role="group" aria-label="Paleta">
+              
+                <button
+                  type="button"
+                  class="studio-drawer-swatch is-active"
+                  style="background:linear-gradient(135deg, #38bdf8, #0078d4)"
+                  data-set-palette="azure"
+                  aria-label="Azure"
+                  title="Azure"
+                  aria-pressed="true"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #9b94e0, #7f77dd)"
+                  data-set-palette="purple"
+                  aria-label="Púrpura"
+                  title="Púrpura"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #f09070, #d85a30)"
+                  data-set-palette="coral"
+                  aria-label="Coral"
+                  title="Coral"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #ea2e75, #c43872)"
+                  data-set-palette="burgundy"
+                  aria-label="Borgoña"
+                  title="Borgoña"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #fd74ff, #4b7ffc)"
+                  data-set-palette="cyber"
+                  aria-label="Cyber"
+                  title="Cyber"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #ef9f27, #97c459)"
+                  data-set-palette="amber"
+                  aria-label="Ámbar"
+                  title="Ámbar"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #52525b, #18181b)"
+                  data-set-palette="mono"
+                  aria-label="Mono"
+                  title="Mono"
+                  aria-pressed="false"
+                ></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-drawer__footer">
+        <div class="studio-drawer__footer-icons">
+          <a href="/es/store/" class="studio-icon-btn " title="Tienda" aria-label="Tienda">
+            <i class="fa-solid fa-store" aria-hidden="true"></i>
+          </a>
+          <a href="https://t.me/foma_des" target="_blank" rel="noopener noreferrer" class="studio-icon-btn" title="Telegram" aria-label="Telegram">
+            <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+          </a>
+        </div>
+        <button type="button" class="studio-nav-order-btn studio-drawer-order-btn" id="mobileOrderBtn">
+          <span>Encargar proyecto</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+
+    <dialog id="orderDialog" closedby="any" aria-label="Encargar desarrollo">
+      <div class="dlg-body">
+        <div class="dlg-top dlg-top--brand">
+          <div class="dlg-wordmark dlg-wordmark--large" aria-hidden="true">
+    <span class="hero-wordmark__sr">FOMA</span>
+    
+        <span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--f" style="--i:0" data-letter-idx="0" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 93 98" fill="none" class="hero-wordmark__svg">
+            <defs>
+              <linearGradient id="heroRimGrad-hero-1458-F" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+                <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+              </linearGradient>
+              <path id="heroCore-hero-1458-F" d="M 14.00 25.50 Q 14.00 19.00 20.50 19.00 L 77.52 19.00 Q 85.00 19.00 83.60 26.35 L 82.01 34.72 Q 81.00 40.00 75.62 40.00 L 45.50 40.00 Q 42.00 40.00 42.00 43.50 L 42.00 46.50 Q 42.00 50.00 45.50 50.00 L 66.78 50.00 Q 74.00 50.00 72.25 57.00 L 70.23 65.08 Q 69.00 70.00 63.92 70.00 L 48.50 70.00 Q 42.00 70.00 42.00 76.50 L 42.00 87.50 Q 42.00 94.00 35.50 94.00 L 20.50 94.00 Q 14.00 94.00 14.00 87.50 Z" fill-rule="evenodd"></path>
+              <mask id="heroMask-hero-1458-F" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130">
+                <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect>
+                <use href="#heroCore-hero-1458-F" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use>
+                <use href="#heroCore-hero-1458-F" transform="translate(5.5, 4.5)" fill="#000"></use>
+              </mask>
+            </defs>
+            <g class="hero-wordmark__rim" mask="url(#heroMask-hero-1458-F)">
+              <use class="hero-wordmark__rim-ink" href="#heroCore-hero-1458-F" transform="translate(11.5, 9.5)"></use>
+              <use class="hero-wordmark__rim-fill" href="#heroCore-hero-1458-F" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-hero-1458-F)"></use>
+            </g>
+            <g class="hero-wordmark__face">
+              <use class="hero-wordmark__face-accent" href="#heroCore-hero-1458-F" fill="url(#heroRimGrad-hero-1458-F)"></use>
+              <use class="hero-wordmark__face-front" href="#heroCore-hero-1458-F"></use>
+            </g>
+          </svg>
+        </span>
+        <span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--o" style="--i:1" data-letter-idx="1" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 100 98" fill="none" class="hero-wordmark__svg">
+            <defs>
+              <linearGradient id="heroRimGrad-hero-1458-O" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+                <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+              </linearGradient>
+              <path id="heroCore-hero-1458-O" d="M 11.00 50.30 Q 11.00 18.30 43.00 18.30 L 56.00 18.30 Q 88.00 18.30 88.00 50.30 L 88.00 62.70 Q 88.00 94.70 56.00 94.70 L 43.00 94.70 Q 11.00 94.70 11.00 62.70 Z M 48.00 40.30 Q 34.50 40.30 34.50 53.80 L 34.50 59.20 Q 34.50 72.70 48.00 72.70 L 51.00 72.70 Q 64.50 72.70 64.50 59.20 L 64.50 53.80 Q 64.50 40.30 51.00 40.30 Z" fill-rule="evenodd"></path>
+              <mask id="heroMask-hero-1458-O" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130">
+                <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect>
+                <use href="#heroCore-hero-1458-O" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use>
+                <use href="#heroCore-hero-1458-O" transform="translate(5.5, 4.5)" fill="#000"></use>
+              </mask>
+            </defs>
+            <g class="hero-wordmark__rim" mask="url(#heroMask-hero-1458-O)">
+              <use class="hero-wordmark__rim-ink" href="#heroCore-hero-1458-O" transform="translate(11.5, 9.5)"></use>
+              <use class="hero-wordmark__rim-fill" href="#heroCore-hero-1458-O" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-hero-1458-O)"></use>
+            </g>
+            <g class="hero-wordmark__face">
+              <use class="hero-wordmark__face-accent" href="#heroCore-hero-1458-O" fill="url(#heroRimGrad-hero-1458-O)"></use>
+              <use class="hero-wordmark__face-front" href="#heroCore-hero-1458-O"></use>
+            </g>
+          </svg>
+        </span>
+        <span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--m" style="--i:2" data-letter-idx="2" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 116 98" fill="none" class="hero-wordmark__svg">
+            <defs>
+              <linearGradient id="heroRimGrad-hero-1458-M" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+                <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+              </linearGradient>
+              <path id="heroCore-hero-1458-M" d="M 10.00 25.50 Q 10.00 19.00 16.50 19.00 L 29.00 19.00 Q 34.00 19.00 36.80 23.14 L 55.60 50.93 Q 57.00 53.00 58.40 50.93 L 77.20 23.14 Q 80.00 19.00 85.00 19.00 L 97.50 19.00 Q 104.00 19.00 104.00 25.50 L 104.00 87.50 Q 104.00 94.00 97.50 94.00 L 87.50 94.00 Q 81.00 94.00 81.00 87.50 L 81.00 55.00 Q 81.00 52.00 79.39 54.53 L 64.92 77.21 Q 62.50 81.00 58.00 81.00 L 56.00 81.00 Q 51.50 81.00 49.08 77.21 L 34.61 54.53 Q 33.00 52.00 33.00 55.00 L 33.00 87.50 Q 33.00 94.00 26.50 94.00 L 16.50 94.00 Q 10.00 94.00 10.00 87.50 Z" fill-rule="evenodd"></path>
+              <mask id="heroMask-hero-1458-M" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130">
+                <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect>
+                <use href="#heroCore-hero-1458-M" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use>
+                <use href="#heroCore-hero-1458-M" transform="translate(5.5, 4.5)" fill="#000"></use>
+              </mask>
+            </defs>
+            <g class="hero-wordmark__rim" mask="url(#heroMask-hero-1458-M)">
+              <use class="hero-wordmark__rim-ink" href="#heroCore-hero-1458-M" transform="translate(11.5, 9.5)"></use>
+              <use class="hero-wordmark__rim-fill" href="#heroCore-hero-1458-M" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-hero-1458-M)"></use>
+            </g>
+            <g class="hero-wordmark__face">
+              <use class="hero-wordmark__face-accent" href="#heroCore-hero-1458-M" fill="url(#heroRimGrad-hero-1458-M)"></use>
+              <use class="hero-wordmark__face-front" href="#heroCore-hero-1458-M"></use>
+            </g>
+          </svg>
+        </span>
+        <span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--a" style="--i:3" data-letter-idx="3" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 112 98" fill="none" class="hero-wordmark__svg">
+            <defs>
+              <linearGradient id="heroRimGrad-hero-1458-A" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+                <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+              </linearGradient>
+              <path id="heroCore-hero-1458-A" d="M 35.59 25.04 Q 38.00 19.00 44.50 19.00 L 65.50 19.00 Q 72.00 19.00 74.41 25.04 L 99.59 87.96 Q 102.00 94.00 95.50 94.00 L 82.50 94.00 Q 77.00 94.00 75.34 88.76 L 72.05 78.34 Q 71.00 75.00 67.50 75.00 L 42.50 75.00 Q 39.00 75.00 37.95 78.34 L 34.66 88.76 Q 33.00 94.00 27.50 94.00 L 14.50 94.00 Q 8.00 94.00 10.41 87.96 Z M 50.43 38.30 Q 51.50 35.50 54.50 35.50 L 55.50 35.50 Q 58.50 35.50 59.57 38.30 L 65.43 53.70 Q 66.50 56.50 63.50 56.50 L 46.50 56.50 Q 43.50 56.50 44.57 53.70 Z" fill-rule="evenodd"></path>
+              <mask id="heroMask-hero-1458-A" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130">
+                <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect>
+                <use href="#heroCore-hero-1458-A" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use>
+                <use href="#heroCore-hero-1458-A" transform="translate(5.5, 4.5)" fill="#000"></use>
+              </mask>
+            </defs>
+            <g class="hero-wordmark__rim" mask="url(#heroMask-hero-1458-A)">
+              <use class="hero-wordmark__rim-ink" href="#heroCore-hero-1458-A" transform="translate(11.5, 9.5)"></use>
+              <use class="hero-wordmark__rim-fill" href="#heroCore-hero-1458-A" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-hero-1458-A)"></use>
+            </g>
+            <g class="hero-wordmark__face">
+              <use class="hero-wordmark__face-accent" href="#heroCore-hero-1458-A" fill="url(#heroRimGrad-hero-1458-A)"></use>
+              <use class="hero-wordmark__face-front" href="#heroCore-hero-1458-A"></use>
+            </g>
+          </svg>
+        </span></div>
+          <form method="dialog">
+            <button type="submit" class="dlg-close" aria-label="Close">✕</button>
+          </form>
+        </div>
+        <form class="order-form" id="orderForm" novalidate>
+          <p id="orderDialogDesc" style="margin:0;color:var(--text-muted);font-size:0.9rem;">Cuéntanos tu objetivo y prepararemos una propuesta con plazos y presupuesto.</p>
+          <div class="form-field">
+            <label for="orderScopeInput" id="orderScopeLabel">Tema</label>
+            <input type="text" id="orderScopeInput" name="scope" />
+          </div>
+          <div class="form-field">
+            <label for="orderEmailInput">Email o Telegram de contacto</label>
+            <input type="text" id="orderEmailInput" name="replyTo" required placeholder="name@company.com o @telegram" />
+          </div>
+          <div class="form-field">
+            <label for="orderBriefInput">Resumen del proyecto</label>
+            <textarea id="orderBriefInput" name="brief" rows="4" required placeholder="Describe el objetivo, plazos y funcionalidades..."></textarea>
+          </div>
+          <div id="orderAlert" class="order-alert" hidden></div>
+          <button type="submit" class="order-submit-btn">
+            <span id="orderSubmitText">Enviar solicitud</span>
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+          </button>
+        </form>
+      </div>
+    </dialog>
+  </div> <script type="module" src="/_astro/Header.astro_astro_type_script_index_0_lang.DbANvtFw.js"></script> <main id="baseContainer" class="parallax-container"> <div id="parallaxFront" class="parallax-front"> <div class="landing-background landing-background--post" data-variant="post" data-astro-cid-zbax62ys>    <div class="hero__glow hero__glow--post-1" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-2" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-3" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-4" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v1" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v2" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v3" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v4" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v5" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v6" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v7" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v8" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v9" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v10" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v11" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v12" data-astro-cid-zbax62ys></div>  </div> <script type="module">let d=new Map,y=new Set;function $(){y.forEach(h=>window.clearTimeout(h)),y.clear(),d.clear()}function T(){const h=document.querySelectorAll(".landing-background");if(h.length===0)return;$();const u=["var(--color-accent-primary-light, var(--color-accent-primary))","var(--color-accent-primary)"];function g(o,e=30,s){let l=0,a=0,r=0;for(;l<20;){const n=s!==void 0?s:Math.floor(Math.random()*4),t=25;n===0?(r=-t+Math.random()*15,a=-t+Math.random()*(100+2*t)):n===1?(r=90+Math.random()*(t+5),a=-t+Math.random()*(100+2*t)):n===2?(a=-t+Math.random()*15,r=-t+Math.random()*(100+2*t)):(a=90+Math.random()*(t+5),r=-t+Math.random()*(100+2*t));let i=!1;for(const[c,f]of d.entries()){if(c===o)continue;if(Math.hypot(a-f.x,r-f.y)<e){i=!0;break}}if(!i)break;l++}return{x:a,y:r}}function w(o,e,s){o.style.transition="transform 3s ease-in-out, opacity 2s ease-in-out",o.style.transform="scale(0.1) translate(0,0)",o.style.opacity="0";const l=window.setTimeout(()=>{const a=g(o,35,s);d.set(o,a),o.style.transition="none",o.style.left=`${a.x}%`,o.style.top=`${a.y}%`;const r=window.setTimeout(()=>{const n=u[Math.floor(Math.random()*u.length)];o.style.background=n,v(o,e)},100);y.add(r)},3100);y.add(l)}h.forEach(o=>{const e=o,s=e.dataset.variant||"hero",l=e.querySelectorAll(".hero__glow"),a={baseOpacity:s==="post"?.22:s==="list"?.45:.4,moveRange:s==="hero"?400:300,isHero:s==="hero"};l.forEach((r,n)=>{const t=r;let i=0,c=0;if(n===0)i=90,c=-15;else if(n===1)i=-15,c=40;else if(n===2)i=95,c=105;else if(n===3)i=-20,c=105;else{const m=g(t,25);i=m.x,c=s==="hero"?m.y:m.y+(n-3)*10}t.style.top=`${c}%`,t.style.left=`${i}%`,t.style.right="auto",t.style.bottom="auto",d.set(t,{x:i,y:c}),t.style.opacity=a.baseOpacity.toString(),t.style.transform="translate(0,0) scale(1)",t.onclick=m=>{m.stopPropagation();const p=d.get(t)||{x:50,y:50};let M;Math.abs(p.x-50)>Math.abs(p.y-50)?M=p.x<50?3:2:M=p.y<50?1:0,w(t,a,M)};const f=window.setTimeout(()=>{b(t,a)},5e3+n*3e3);y.add(f)})});function b(o,e){Math.random()>.82?w(o,e):v(o,e)}function v(o,e){const s=(e.isHero?12e3:18e3)+Math.random()*15e3,l=(Math.random()-.5)*e.moveRange,a=(Math.random()-.5)*e.moveRange,r=.9+Math.random()*.5,n=u[Math.floor(Math.random()*u.length)];o.style.transition=`transform ${s}ms ease-in-out, background ${s}ms ease-in-out, opacity 6s ease-in-out`,o.style.transform=`translate(${l}px, ${a}px) scale(${r})`;const t=(Math.random()-.5)*.1;o.style.opacity=Math.max(.05,e.baseOpacity+t).toString(),o.style.background=n;const i=window.setTimeout(()=>{b(o,e)},s);y.add(i)}}T();document.addEventListener("astro:after-swap",T);</script>    <section id="postSection" class="section"> <div class="main-block"> <aside class="side-left side"> <div class="taxonomy-nav related-posts"><h3 class="related-posts__heading">Seleccionar tema</h3><ul class="related-posts__list taxonomy-nav__list"><li class="taxonomy-nav__item taxonomy-nav__item--all" data-has-published="true"><a href="/es/blog/" class="taxonomy-nav__link related-posts__link border-radius-sm" data-filter-group="" data-filter-section=""><span class="taxonomy-nav__label">Todos los artículos</span></a></li><li class="taxonomy-nav__item" data-has-published="true"><a href="/es/blog/cooking" class="taxonomy-nav__link related-posts__link border-radius-sm" data-filter-group="cooking" data-group-title="Cocina"><span class="taxonomy-nav__label">Cocina</span><span class="taxonomy-nav__count" data-count-total="1" data-count-published="1">1</span></a><ul class="taxonomy-nav__sublist"><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/cooking/recipes" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="cooking" data-filter-section="recipes" data-group-title="Cocina" data-section-title="Recetas"><span>Recetas</span><span class="taxonomy-nav__subcount" data-count-total="1" data-count-published="1">1</span></a></li></ul></li><li class="taxonomy-nav__item" data-has-published="true"><a href="/es/blog/web-development" class="taxonomy-nav__link related-posts__link border-radius-sm" data-filter-group="web-development" data-group-title="Desarrollo Web"><span class="taxonomy-nav__label">Desarrollo Web</span><span class="taxonomy-nav__count" data-count-total="22" data-count-published="22">22</span></a><ul class="taxonomy-nav__sublist"><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/web-development/backend-and-api" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="web-development" data-filter-section="backend-and-api" data-group-title="Desarrollo Web" data-section-title="Backend y Bases de Datos"><span>Backend y Bases de Datos</span><span class="taxonomy-nav__subcount" data-count-total="6" data-count-published="6">6</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/web-development/frontend-and-tooling" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="web-development" data-filter-section="frontend-and-tooling" data-group-title="Desarrollo Web" data-section-title="Frontend y Herramientas"><span>Frontend y Herramientas</span><span class="taxonomy-nav__subcount" data-count-total="11" data-count-published="11">11</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/web-development/seo-and-conversion" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="web-development" data-filter-section="seo-and-conversion" data-group-title="Desarrollo Web" data-section-title="SEO, Conversión y Monetización"><span>SEO, Conversión y Monetización</span><span class="taxonomy-nav__subcount" data-count-total="5" data-count-published="5">5</span></a></li></ul></li><li class="taxonomy-nav__item" data-has-published="true"><a href="/es/blog/design" class="taxonomy-nav__link related-posts__link border-radius-sm" data-filter-group="design" data-group-title="Diseño"><span class="taxonomy-nav__label">Diseño</span><span class="taxonomy-nav__count" data-count-total="7" data-count-published="7">7</span></a><ul class="taxonomy-nav__sublist"><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/design/graphic-design" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="design" data-filter-section="graphic-design" data-group-title="Diseño" data-section-title="Diseño Gráfico"><span>Diseño Gráfico</span><span class="taxonomy-nav__subcount" data-count-total="3" data-count-published="3">3</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/design/print-and-branding" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="design" data-filter-section="print-and-branding" data-group-title="Diseño" data-section-title="Impresión y Branding"><span>Impresión y Branding</span><span class="taxonomy-nav__subcount" data-count-total="2" data-count-published="2">2</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/design/ux-ui" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="design" data-filter-section="ux-ui" data-group-title="Diseño" data-section-title="UX/UI"><span>UX/UI</span><span class="taxonomy-nav__subcount" data-count-total="2" data-count-published="2">2</span></a></li></ul></li><li class="taxonomy-nav__item" data-has-published="true"><a href="/es/blog/video-editing" class="taxonomy-nav__link related-posts__link border-radius-sm" data-filter-group="video-editing" data-group-title="Edición de Video"><span class="taxonomy-nav__label">Edición de Video</span><span class="taxonomy-nav__count" data-count-total="1" data-count-published="1">1</span></a><ul class="taxonomy-nav__sublist"><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/video-editing/premiere-pro" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="video-editing" data-filter-section="premiere-pro" data-group-title="Edición de Video" data-section-title="Premiere Pro"><span>Premiere Pro</span><span class="taxonomy-nav__subcount" data-count-total="1" data-count-published="1">1</span></a></li></ul></li><li class="taxonomy-nav__item" data-has-published="true"><a href="/es/blog/notes" class="taxonomy-nav__link related-posts__link border-radius-sm" data-filter-group="notes" data-group-title="Notas"><span class="taxonomy-nav__label">Notas</span><span class="taxonomy-nav__count" data-count-total="51" data-count-published="51">51</span></a><ul class="taxonomy-nav__sublist"><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/notes/auto-and-maintenance" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="notes" data-filter-section="auto-and-maintenance" data-group-title="Notas" data-section-title="Autos y Mantenimiento"><span>Autos y Mantenimiento</span><span class="taxonomy-nav__subcount" data-count-total="10" data-count-published="10">10</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/notes/electronics-and-tech" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="notes" data-filter-section="electronics-and-tech" data-group-title="Notas" data-section-title="Electrónica y Tecnología"><span>Electrónica y Tecnología</span><span class="taxonomy-nav__subcount" data-count-total="12" data-count-published="12">12</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/notes/finance-and-freelance" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="notes" data-filter-section="finance-and-freelance" data-group-title="Notas" data-section-title="Finanzas, Hipoteca y Freelance"><span>Finanzas, Hipoteca y Freelance</span><span class="taxonomy-nav__subcount" data-count-total="13" data-count-published="13">13</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/notes/health-notes" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="notes" data-filter-section="health-notes" data-group-title="Notas" data-section-title="Notas de Salud"><span>Notas de Salud</span><span class="taxonomy-nav__subcount" data-count-total="1" data-count-published="1">1</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/notes/technologies" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="notes" data-filter-section="technologies" data-group-title="Notas" data-section-title="Tecnologías"><span>Tecnologías</span><span class="taxonomy-nav__subcount" data-count-total="1" data-count-published="1">1</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/notes/housing-and-renovation" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="notes" data-filter-section="housing-and-renovation" data-group-title="Notas" data-section-title="Vivienda y Renovación"><span>Vivienda y Renovación</span><span class="taxonomy-nav__subcount" data-count-total="14" data-count-published="14">14</span></a></li></ul></li><li class="taxonomy-nav__item" data-has-published="true"><a href="/es/blog/it" class="taxonomy-nav__link related-posts__link border-radius-sm" data-filter-group="it" data-group-title="Tecnologías de la Información"><span class="taxonomy-nav__label">Tecnologías de la Información</span><span class="taxonomy-nav__count" data-count-total="24" data-count-published="24">24</span></a><ul class="taxonomy-nav__sublist"><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/it/devops-and-servers" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="it" data-filter-section="devops-and-servers" data-group-title="Tecnologías de la Información" data-section-title="DevOps y Servidores"><span>DevOps y Servidores</span><span class="taxonomy-nav__subcount" data-count-total="11" data-count-published="11">11</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/it/ai-and-automation" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="it" data-filter-section="ai-and-automation" data-group-title="Tecnologías de la Información" data-section-title="IA y Automatización"><span>IA y Automatización</span><span class="taxonomy-nav__subcount" data-count-total="4" data-count-published="4">4</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/it/linux-and-sysadmin" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="it" data-filter-section="linux-and-sysadmin" data-group-title="Tecnologías de la Información" data-section-title="Linux y Administración"><span>Linux y Administración</span><span class="taxonomy-nav__subcount" data-count-total="9" data-count-published="9">9</span></a></li></ul></li></ul></div><script type="module">document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("dialog.taxonomy-modal").forEach(o=>{const n=o;n.addEventListener("click",t=>{const e=n.getBoundingClientRect();e.top<=t.clientY&&t.clientY<=e.top+e.height&&e.left<=t.clientX&&t.clientX<=e.left+e.width||n.close()}),n.querySelectorAll("a[data-filter-group]").forEach(t=>{t.addEventListener("click",()=>{n.close()})})})});</script> <ad-block data-id="14421004" data-numbers="[1,2,3,4,5]" data-mobile-limit="2"> <div id="adv1" class="adv-block d-none"> <div id="yandex_rtb_R-A-14421004-1"></div> </div><div id="adv2" class="adv-block d-none"> <div id="yandex_rtb_R-A-14421004-2"></div> </div><div id="adv3" class="adv-block d-none"> <div id="yandex_rtb_R-A-14421004-3"></div> </div><div id="adv4" class="adv-block d-none"> <div id="yandex_rtb_R-A-14421004-4"></div> </div><div id="adv5" class="adv-block d-none"> <div id="yandex_rtb_R-A-14421004-5"></div> </div> </ad-block> <script type="module">const i="__foma_cookie_consent";if(!customElements.get("ad-block")){class o extends HTMLElement{hasRendered=!1;connectedCallback(){try{localStorage.getItem(i)!=="declined"&&this.renderAds()}catch{this.renderAds()}window.addEventListener("foma:cookie-consent",e=>{e.detail?.accepted&&this.renderAds()})}renderAds(){if(this.hasRendered)return;this.hasRendered=!0;const e=this.dataset.id,t=JSON.parse(this.dataset.numbers||"[]"),d=parseInt(this.dataset.mobileLimit||"2",10);let s=t;window.innerWidth<=1400&&t.length>d&&(s=t.slice(0,d)),window.yaContextCb=window.yaContextCb||[],s.forEach(n=>{document.getElementById(`adv${n}`)?.classList.remove("d-none"),window.yaContextCb?.push(()=>{window.Ya?.Context?.AdvManager?.render({blockId:`R-A-${e}-${n}`,renderTo:`yandex_rtb_R-A-${e}-${n}`})})})}}customElements.define("ad-block",o)}</script> </aside> <div class="section__wrapper"> <div class="section__container"> <div class="side-left--mobile"> <div class="taxonomy-nav-mobile"><button type="button" class="btn btn--topics-open" onclick="document.getElementById('taxonomy-modal-dg86wq1l3').showModal()">Seleccionar tema<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="10" x2="3" y2="10"></line><line x1="21" y1="6" x2="3" y2="6"></line><line x1="21" y1="14" x2="3" y2="14"></line><line x1="21" y1="18" x2="3" y2="18"></line></svg></button><dialog id="taxonomy-modal-dg86wq1l3" class="taxonomy-modal"><div class="taxonomy-modal__header"><h3 class="related-posts__heading">Seleccionar tema</h3><button type="button" class="btn--close-modal" onclick="document.getElementById('taxonomy-modal-dg86wq1l3').close()" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></div><div class="taxonomy-modal__body"><ul class="related-posts__list taxonomy-nav__list"><li class="taxonomy-nav__item taxonomy-nav__item--all" data-has-published="true"><a href="/es/blog/" class="taxonomy-nav__link related-posts__link border-radius-sm" data-filter-group="" data-filter-section=""><span class="taxonomy-nav__label">Todos los artículos</span></a></li><li class="taxonomy-nav__item" data-has-published="true"><a href="/es/blog/cooking" class="taxonomy-nav__link related-posts__link border-radius-sm" data-filter-group="cooking" data-group-title="Cocina"><span class="taxonomy-nav__label">Cocina</span><span class="taxonomy-nav__count" data-count-total="1" data-count-published="1">1</span></a><ul class="taxonomy-nav__sublist"><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/cooking/recipes" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="cooking" data-filter-section="recipes" data-group-title="Cocina" data-section-title="Recetas"><span>Recetas</span><span class="taxonomy-nav__subcount" data-count-total="1" data-count-published="1">1</span></a></li></ul></li><li class="taxonomy-nav__item" data-has-published="true"><a href="/es/blog/web-development" class="taxonomy-nav__link related-posts__link border-radius-sm" data-filter-group="web-development" data-group-title="Desarrollo Web"><span class="taxonomy-nav__label">Desarrollo Web</span><span class="taxonomy-nav__count" data-count-total="22" data-count-published="22">22</span></a><ul class="taxonomy-nav__sublist"><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/web-development/backend-and-api" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="web-development" data-filter-section="backend-and-api" data-group-title="Desarrollo Web" data-section-title="Backend y Bases de Datos"><span>Backend y Bases de Datos</span><span class="taxonomy-nav__subcount" data-count-total="6" data-count-published="6">6</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/web-development/frontend-and-tooling" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="web-development" data-filter-section="frontend-and-tooling" data-group-title="Desarrollo Web" data-section-title="Frontend y Herramientas"><span>Frontend y Herramientas</span><span class="taxonomy-nav__subcount" data-count-total="11" data-count-published="11">11</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/web-development/seo-and-conversion" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="web-development" data-filter-section="seo-and-conversion" data-group-title="Desarrollo Web" data-section-title="SEO, Conversión y Monetización"><span>SEO, Conversión y Monetización</span><span class="taxonomy-nav__subcount" data-count-total="5" data-count-published="5">5</span></a></li></ul></li><li class="taxonomy-nav__item" data-has-published="true"><a href="/es/blog/design" class="taxonomy-nav__link related-posts__link border-radius-sm" data-filter-group="design" data-group-title="Diseño"><span class="taxonomy-nav__label">Diseño</span><span class="taxonomy-nav__count" data-count-total="7" data-count-published="7">7</span></a><ul class="taxonomy-nav__sublist"><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/design/graphic-design" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="design" data-filter-section="graphic-design" data-group-title="Diseño" data-section-title="Diseño Gráfico"><span>Diseño Gráfico</span><span class="taxonomy-nav__subcount" data-count-total="3" data-count-published="3">3</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/design/print-and-branding" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="design" data-filter-section="print-and-branding" data-group-title="Diseño" data-section-title="Impresión y Branding"><span>Impresión y Branding</span><span class="taxonomy-nav__subcount" data-count-total="2" data-count-published="2">2</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/design/ux-ui" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="design" data-filter-section="ux-ui" data-group-title="Diseño" data-section-title="UX/UI"><span>UX/UI</span><span class="taxonomy-nav__subcount" data-count-total="2" data-count-published="2">2</span></a></li></ul></li><li class="taxonomy-nav__item" data-has-published="true"><a href="/es/blog/video-editing" class="taxonomy-nav__link related-posts__link border-radius-sm" data-filter-group="video-editing" data-group-title="Edición de Video"><span class="taxonomy-nav__label">Edición de Video</span><span class="taxonomy-nav__count" data-count-total="1" data-count-published="1">1</span></a><ul class="taxonomy-nav__sublist"><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/video-editing/premiere-pro" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="video-editing" data-filter-section="premiere-pro" data-group-title="Edición de Video" data-section-title="Premiere Pro"><span>Premiere Pro</span><span class="taxonomy-nav__subcount" data-count-total="1" data-count-published="1">1</span></a></li></ul></li><li class="taxonomy-nav__item" data-has-published="true"><a href="/es/blog/notes" class="taxonomy-nav__link related-posts__link border-radius-sm" data-filter-group="notes" data-group-title="Notas"><span class="taxonomy-nav__label">Notas</span><span class="taxonomy-nav__count" data-count-total="51" data-count-published="51">51</span></a><ul class="taxonomy-nav__sublist"><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/notes/auto-and-maintenance" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="notes" data-filter-section="auto-and-maintenance" data-group-title="Notas" data-section-title="Autos y Mantenimiento"><span>Autos y Mantenimiento</span><span class="taxonomy-nav__subcount" data-count-total="10" data-count-published="10">10</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/notes/electronics-and-tech" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="notes" data-filter-section="electronics-and-tech" data-group-title="Notas" data-section-title="Electrónica y Tecnología"><span>Electrónica y Tecnología</span><span class="taxonomy-nav__subcount" data-count-total="12" data-count-published="12">12</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/notes/finance-and-freelance" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="notes" data-filter-section="finance-and-freelance" data-group-title="Notas" data-section-title="Finanzas, Hipoteca y Freelance"><span>Finanzas, Hipoteca y Freelance</span><span class="taxonomy-nav__subcount" data-count-total="13" data-count-published="13">13</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/notes/health-notes" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="notes" data-filter-section="health-notes" data-group-title="Notas" data-section-title="Notas de Salud"><span>Notas de Salud</span><span class="taxonomy-nav__subcount" data-count-total="1" data-count-published="1">1</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/notes/technologies" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="notes" data-filter-section="technologies" data-group-title="Notas" data-section-title="Tecnologías"><span>Tecnologías</span><span class="taxonomy-nav__subcount" data-count-total="1" data-count-published="1">1</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/notes/housing-and-renovation" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="notes" data-filter-section="housing-and-renovation" data-group-title="Notas" data-section-title="Vivienda y Renovación"><span>Vivienda y Renovación</span><span class="taxonomy-nav__subcount" data-count-total="14" data-count-published="14">14</span></a></li></ul></li><li class="taxonomy-nav__item" data-has-published="true"><a href="/es/blog/it" class="taxonomy-nav__link related-posts__link border-radius-sm" data-filter-group="it" data-group-title="Tecnologías de la Información"><span class="taxonomy-nav__label">Tecnologías de la Información</span><span class="taxonomy-nav__count" data-count-total="24" data-count-published="24">24</span></a><ul class="taxonomy-nav__sublist"><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/it/devops-and-servers" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="it" data-filter-section="devops-and-servers" data-group-title="Tecnologías de la Información" data-section-title="DevOps y Servidores"><span>DevOps y Servidores</span><span class="taxonomy-nav__subcount" data-count-total="11" data-count-published="11">11</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/it/ai-and-automation" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="it" data-filter-section="ai-and-automation" data-group-title="Tecnologías de la Información" data-section-title="IA y Automatización"><span>IA y Automatización</span><span class="taxonomy-nav__subcount" data-count-total="4" data-count-published="4">4</span></a></li><li class="taxonomy-nav__subitem" data-has-published="true"><a href="/es/blog/it/linux-and-sysadmin" class="taxonomy-nav__sublink related-posts__link border-radius-sm" data-filter-group="it" data-filter-section="linux-and-sysadmin" data-group-title="Tecnologías de la Información" data-section-title="Linux y Administración"><span>Linux y Administración</span><span class="taxonomy-nav__subcount" data-count-total="9" data-count-published="9">9</span></a></li></ul></li></ul></div></dialog></div> </div> <article class="post"> <header class="post-header"> <h1 class="post-header__title">Comisiones de pasarelas de pago y recibos fiscales para microservicios</h1> <p class="post-header__annotation">Cómo elegir esquema de cobro online con tarjeta o pago inmediato sin pagar comisiones de más: comparativa entre TPV bancario con caja cloud y agregadores todo en uno.</p> <astro-img data-iscanfullscreen="false"> <figure class="img-post--global"> <img src="/_astro/heroImg.BauDzx_9_Z1CT8xk.webp" loading="lazy" alt="Comisiones de pasarelas de pago y recibos fiscales para microservicios" decoding="async" fetchpriority="auto" width="1280" height="720" class="img-post--global"> <figcaption class="post-figure__caption"> <i>Comisiones de pasarelas de pago y recibos fiscales para microservicios</i> </figcaption> </figure> </astro-img> <script type="module">class n extends HTMLElement{connectedCallback(){if(this.dataset.iscanfullscreen==="true"){const s=this.querySelector("figure");s&&s.addEventListener("click",()=>{const e=document.createElement("div");document.body.appendChild(e),e.style.position="fixed",e.style.width="100%",e.style.height="95vh",e.style.display="flex",e.style.background="#000000ab",e.style.top="0",e.style.zIndex="9999";const t=s.cloneNode(!0);if(t){t.style.width="100%",t.style.margin="auto";const i=t.querySelector("img");i&&(i.style.width="100%",i.style.objectFit="contain"),e.addEventListener("click",()=>{e.remove()}),e.appendChild(t)}})}}}customElements.define("astro-img",n);</script> <div class="post-navigation post-navigation--compact" data-astro-cid-quz5qmob><div class="post-navigation__container" data-astro-cid-quz5qmob><a href="/es/blog/notes/finance-and-freelance/how-to-estimate-website-cost-without-guessing/" class="post-nav post-nav--prev post-nav--compact link--silent" data-astro-cid-quz5qmob><div class="post-nav__icon-wrapper" data-astro-cid-quz5qmob><i class="fa-solid fa-chevron-left post-nav__icon" data-astro-cid-quz5qmob></i></div><span class="post-nav__title" data-astro-cid-quz5qmob>Cómo presupuestar el desarrollo de una web por horas y riesgos reales</span></a><a href="/es/blog/notes/finance-and-freelance/renting-vs-buying-apartment-break-even-horizon/" class="post-nav post-nav--next post-nav--compact link--silent" data-astro-cid-quz5qmob><div class="post-nav__icon-wrapper" data-astro-cid-quz5qmob><i class="fa-solid fa-chevron-right post-nav__icon" data-astro-cid-quz5qmob></i></div><span class="post-nav__title" data-astro-cid-quz5qmob>Alquilar o comprar vivienda cómo calcular el punto de equilibrio a 10 años</span></a></div></div> <ad-block data-id="14421004" data-numbers="[8]" data-mobile-limit="2"> <div id="adv8" class="adv-block--in-article d-none"> <div id="yandex_rtb_R-A-14421004-8"></div> </div> </ad-block>  </header> <p>Pedir transferencias manuales hunde la conversión de cualquier herramienta digital. Al automatizar cobros conviene alinear pasarela con el régimen fiscal elegido en <a href="/es/blog/notes/finance-and-freelance/self-employed-vs-ip-usn-6-tax-threshold-math/">autónomo frente a régimen simplificado</a>.</p><h2 id="tres-esquemas-habituales-según-volumen">Tres esquemas habituales según volumen</h2><ol><li><strong>TPV bancario directo + caja fiscal cloud:</strong> tarifas más bajas (<code>2.2%–2.9%</code> en tarjeta, <code>0.4%–0.7%</code> por transferencia QR) más cuota fija mensual de caja; compensa al superar ventas estables.</li><li><strong>Agregador llave en mano:</strong> cero cuota fija pero comisión del <code>3.5%–5%</code>; ideal para validar productos nuevos sin gasto en meses flojos.</li><li><strong>Pasarelas para autónomos simplificados:</strong> emiten recibo directo sin hardware adicional.</li></ol><p>Vigila mínimos fijos por micropago, comisiones retenidas en devoluciones y protege el servidor contra cobros duplicados aplicando <a href="/es/blog/web-development/backend-and-api/idempotent-webhooks-and-retry-queues-in-payments/">webhooks de pago idempotentes</a>.</p> <div class="post-navigation post-navigation--default" data-astro-cid-quz5qmob><div class="post-navigation__container" data-astro-cid-quz5qmob><a href="/es/blog/notes/finance-and-freelance/how-to-estimate-website-cost-without-guessing/" class="post-nav post-nav--prev post-nav--default link--silent" data-astro-cid-quz5qmob><div class="post-nav__icon-wrapper" data-astro-cid-quz5qmob><i class="fa-solid fa-chevron-left post-nav__icon" data-astro-cid-quz5qmob></i></div><span class="post-nav__title" data-astro-cid-quz5qmob>Cómo presupuestar el desarrollo de una web por horas y riesgos reales</span></a><a href="/es/blog/notes/finance-and-freelance/renting-vs-buying-apartment-break-even-horizon/" class="post-nav post-nav--next post-nav--default link--silent" data-astro-cid-quz5qmob><div class="post-nav__icon-wrapper" data-astro-cid-quz5qmob><i class="fa-solid fa-chevron-right post-nav__icon" data-astro-cid-quz5qmob></i></div><span class="post-nav__title" data-astro-cid-quz5qmob>Alquilar o comprar vivienda cómo calcular el punto de equilibrio a 10 años</span></a></div></div> <div class="blog-cta" data-astro-cid-wzbm6jj5> <div class="blog-cta__content" data-astro-cid-wzbm6jj5> <h3 class="blog-cta__title" data-astro-cid-wzbm6jj5>¿Tienes una idea?</h3> <p class="blog-cta__description" data-astro-cid-wzbm6jj5> Nos encargamos de todo el proceso: del concepto a la realización.
+Video, diseño, desarrollo. </p> <div class="blog-cta__extra-links" data-astro-cid-wzbm6jj5> <a href="https://t.me/mrsky1001" target="_blank" class="blog-cta__extra-link" data-astro-cid-wzbm6jj5> <i class="fa-brands fa-telegram" data-astro-cid-wzbm6jj5></i> <span data-astro-cid-wzbm6jj5>Telegram</span> </a> <a href="/es/contact" class="blog-cta__extra-link" data-astro-cid-wzbm6jj5> <i class="fa-solid fa-envelope" data-astro-cid-wzbm6jj5></i> <span data-astro-cid-wzbm6jj5>foma.creative.studio@gmail.com</span> </a> </div> <div class="blog-cta__actions" data-astro-cid-wzbm6jj5> <a href="/es#contacts" class="blog-cta__btn" data-astro-cid-wzbm6jj5> <span data-astro-cid-wzbm6jj5>Contáctanos</span> <i class="fa-solid fa-arrow-right" data-astro-cid-wzbm6jj5></i> </a> </div> </div> </div>  </article> <ad-block data-id="14421004" data-numbers="[9]" data-mobile-limit="2"> <div id="adv9" class="adv-block--in-article d-none"> <div id="yandex_rtb_R-A-14421004-9"></div> </div> </ad-block>  </div> </div> <aside class="side-right side"> <div class="related-posts"><h3 class="related-posts__heading">Artículos recientes</h3><ul class="related-posts__list"><li class="related-posts__item"><a href="/es/blog/cooking/recipes/homemade-oatmeal-cookies-recipe-with-butter/" class="related-posts__link"><img src="/_astro/heroImg.BrvS3Bl5.webp" alt="Receta de galletas de avena caseras con mantequilla 🍪" class="related-posts__thumbnail" loading="lazy"><span class="related-posts__content"><span class="related-posts__title">Receta de galletas de avena caseras con mantequilla 🍪</span></span></a></li><li class="related-posts__item"><a href="/es/blog/design/graphic-design/sign-logo-and-brand-block-key-branding-elements/" class="related-posts__link"><img src="/_astro/heroImg.m4mvH5JH.webp" alt="Signo, logotipo y bloque de marca: Elementos clave de branding" class="related-posts__thumbnail" loading="lazy"><span class="related-posts__content"><span class="related-posts__title">Signo, logotipo y bloque de marca: Elementos clave de branding</span></span></a></li><li class="related-posts__item"><a href="/es/blog/design/graphic-design/building-visual-identity-for-foma-creative-blog/" class="related-posts__link"><img src="/_astro/heroImg.DxducSZd.webp" alt="Cómo construimos la identidad visual y tipográfica del blog FOMA" class="related-posts__thumbnail" loading="lazy"><span class="related-posts__content"><span class="related-posts__title">Cómo construimos la identidad visual y tipográfica del blog FOMA</span></span></a></li><li class="related-posts__item"><a href="/es/blog/design/graphic-design/svg-vs-webp-vs-avif-when-each-image-format-wins/" class="related-posts__link"><img src="/_astro/heroImg.BaWsUTCg.webp" alt="SVG, WebP o AVIF en webs reales cómo elegir el formato correcto sin perder nitidez" class="related-posts__thumbnail" loading="lazy"><span class="related-posts__content"><span class="related-posts__title">SVG, WebP o AVIF en webs reales cómo elegir el formato correcto sin perder nitidez</span></span></a></li><li class="related-posts__item"><a href="/es/blog/design/print-and-branding/book-design-and-illustration-case-orange-district/" class="related-posts__link"><img src="/_astro/heroImg.DWwsbvMW.webp" alt="Caso de diseño editorial e ilustración para el libro Distrito Naranja" class="related-posts__thumbnail" loading="lazy"><span class="related-posts__content"><span class="related-posts__title">Caso de diseño editorial e ilustración para el libro Distrito Naranja</span></span></a></li></ul></div> <ad-block data-id="14421004" data-numbers="[10,13,14]" data-mobile-limit="2"> <div id="adv10" class="adv-block d-none"> <div id="yandex_rtb_R-A-14421004-10"></div> </div><div id="adv13" class="adv-block d-none"> <div id="yandex_rtb_R-A-14421004-13"></div> </div><div id="adv14" class="adv-block d-none"> <div id="yandex_rtb_R-A-14421004-14"></div> </div> </ad-block>  </aside> </div> </section> <ad-block data-id="14421004" data-numbers="[6]" data-mobile-limit="2"> <div id="adv6" class="adv-block--bottom d-none"> <div id="yandex_rtb_R-A-14421004-6"></div> </div> </ad-block>   <footer id="footer"> <div class="logo"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="13.25 13.25 96 96" height="33" fill="none" aria-label="FOMA Creative Studio" role="img" class="logo-svg"> <defs> <linearGradient id="fomaRimGrad-ed9f488a" x1="20" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse"> <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop> <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop> </linearGradient> <linearGradient id="fomaHoverGrad-ed9f488a" x1="20" y1="19" x2="91" y2="94" gradientUnits="userSpaceOnUse"> <stop offset="0%" style="stop-color: var(--logo-hover-stop-1, var(--gradient-stop-1, #38BDF8))"></stop> <stop offset="50%" style="stop-color: var(--logo-hover-stop-2, var(--gradient-stop-1, #0EA5E9))"></stop> <stop offset="100%" style="stop-color: var(--logo-hover-stop-3, var(--gradient-stop-2, #0078D4))"></stop> </linearGradient> <mask id="fomaMask-ed9f488a" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"> <rect x="0" y="0" width="120" height="120" fill="#fff"></rect> <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></path> <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(5.5, 4.5)" fill="#000"></path> </mask> </defs> <g class="foma-logo-rim" mask="url(#fomaMask-ed9f488a)"> <path class="foma-logo-rim-ink" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="var(--logo-rim-ink, #18181B)"></path> <path class="foma-logo-rim-fill" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="url(#fomaRimGrad-ed9f488a)"></path> </g> <g class="logo-part logo-part--f"> <path class="logo-part-accent" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="url(#fomaRimGrad-ed9f488a)"></path> <path class="logo-part-front" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="var(--logo-fill, #FFFFFF)"></path> <path class="logo-part-front-hover" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="url(#fomaHoverGrad-ed9f488a)"></path> </g> </svg> </div> <nav class="nav"> <div class="nav-item"> <a href="/es" class="link">Inicio</a> </div> <div class="nav-item"> <a href="/es/store" class="link">Tienda</a> </div> <div class="nav-item"> <a href="/es/blog" class="link">Blog</a> </div> <div class="nav-item"> <a href="/es/#contacts" class="link">Nosotros</a> </div> <div class="nav-item"> <a href="/es/privacy" class="link">Privacidad</a> </div> </nav> <div class="rights"> 2026 — © Todos los derechos reservados. Está prohibido copiar cualquier material de este recurso. Solo se puede hacer con el permiso escrito del titular de los derechos o con un enlace al sitio de origen. </div> </footer> </div> </main> <aside id="fomaCookieBanner" class="cookie-banner" role="region" aria-label="Política de privacidad" style="display: none;" data-astro-cid-q5ftkblm> <div class="cookie-banner__content" data-astro-cid-q5ftkblm> <p class="cookie-banner__text" data-astro-cid-q5ftkblm> Utilizamos cookies para garantizar el correcto funcionamiento del sitio web. <a href="/es/privacy" class="cookie-banner__link" data-astro-cid-q5ftkblm>Política de privacidad</a> </p> <div class="cookie-banner__actions" data-astro-cid-q5ftkblm> <button type="button" id="cookieAcceptBtn" class="cookie-banner__btn cookie-banner__btn--primary" data-astro-cid-q5ftkblm> Aceptar </button> </div> </div> </aside>  <script>
+  (function () {
+    var CONSENT_KEY = "__foma_cookie_consent";
+    var banner = document.getElementById("fomaCookieBanner");
+    var acceptBtn = document.getElementById("cookieAcceptBtn");
+
+    if (!banner) return;
+
+    try {
+      var saved = localStorage.getItem(CONSENT_KEY);
+      if (saved !== "accepted") {
+        banner.style.display = "flex";
+      }
+    } catch {
+      banner.style.display = "flex";
+    }
+
+    if (acceptBtn) {
+      acceptBtn.addEventListener("click", function () {
+        try {
+          localStorage.setItem(CONSENT_KEY, "accepted");
+        } catch {}
+        banner.style.display = "none";
+        window.dispatchEvent(new CustomEvent("foma:cookie-consent", { detail: { accepted: true } }));
+      });
+    }
+  })();
+</script> <script defer src="/scripts/lib/anime.min.js"></script> <!-- New physics-based particle engine --> <script defer src="/scripts/animations/particles-engine.js"></script> <script defer src="/scripts/events.js"></script> <script defer src="/scripts/animations/badges.js"></script> <script defer src="/scripts/animations/hero-text.js"></script> </body> </html> <script type="module">document.addEventListener("DOMContentLoaded",()=>{const d=document.querySelector(".post");if(!d)return;const e=Array.from(d.children).filter(t=>t.tagName.toLowerCase()==="p");if(e.length>=4){const t=Math.floor(e.length/2),n=e[t],a=document.createElement("div");a.className="adv-block-wrapper-mid",a.innerHTML=`
+        <ad-block data-id="14421004" data-numbers="[11]" data-mobile-limit="2">
+          <div id="adv11" class="adv-block--in-article d-none">
+            <div id="yandex_rtb_R-A-14421004-11"></div>
+          </div>
+        </ad-block>
+      `,n.parentNode?.insertBefore(a,n)}});</script><script type="module">document.addEventListener("DOMContentLoaded",()=>{const u=document.getElementById("blogSearchInput"),b=document.querySelectorAll(".btn--draft-toggle"),_=document.querySelectorAll("[data-filter-group]");if(!u)return;let s=!0;const p=document.getElementById("blogBody");let f=p?.dataset.currentGroup||"",y=p?.dataset.currentSection||"";function c(){const t=u.value.toLowerCase();document.querySelectorAll(".list-groups__item").forEach(o=>{const n=o.getAttribute("data-group");let l=!1;if(f&&f!==n){o.style.display="none";return}o.querySelectorAll(".list-sections__item").forEach(i=>{const B=i.getAttribute("data-section");let L=!1;if(y&&y!==B){i.style.display="none";return}i.querySelectorAll(".list-posts__item").forEach(a=>{const D=a.getAttribute("data-draft")==="true";if(s&&D){a.style.display="none";return}const v=a.querySelector("h2"),w=a.querySelector("p"),x=v?v.textContent?.toLowerCase():"",T=w?w.textContent?.toLowerCase():"";x&&x.includes(t)||T&&T.includes(t)||!t?(a.style.display="",L=!0):a.style.display="none"}),L?(i.style.display="",l=!0):i.style.display="none"}),l?o.style.display="":o.style.display="none"});const e=window.particleEngine;e&&typeof e.updateHeight=="function"&&e.updateHeight()}function E(){document.querySelectorAll(".taxonomy-nav__count, .taxonomy-nav__subcount").forEach(e=>{const o=e.getAttribute("data-count-total"),n=e.getAttribute("data-count-published");o!==null&&n!==null&&(e.textContent=s?n:o)}),document.querySelectorAll(".taxonomy-nav__item, .taxonomy-nav__subitem").forEach(e=>{const o=e.getAttribute("data-has-published")==="true";s&&!o?e.style.display="none":e.style.display=""}),b.forEach(e=>{const o=e.querySelector("i");o&&(o.className=s?"fa-solid fa-eye":"fa-solid fa-eye-slash");const n=Array.from(e.childNodes).find(l=>l.nodeType===Node.TEXT_NODE);if(n){const l=" "+document.querySelector(".btn--draft-toggle")?.getAttribute("data-hide-label")||" Hide Drafts",q=" "+document.querySelector(".btn--draft-toggle")?.getAttribute("data-show-label")||" Show Drafts";n.textContent=s?q:l}})}u.addEventListener("input",c),b.forEach(t=>{t.addEventListener("click",()=>{s=!s,E(),c()})});const S=document.querySelector(".js-header-title"),A=document.querySelector(".js-header-subtitle"),r=document.getElementById("stickyHeaderExpandable"),C=r?.dataset.defaultTitle||"";_.forEach(t=>{t.addEventListener("click",m=>{m.preventDefault(),f=t.getAttribute("data-filter-group")||"",y=t.getAttribute("data-filter-section")||"";const e=t.getAttribute("data-group-title")||"",o=t.getAttribute("data-section-title")||"";S&&(S.textContent=o?e:e||C),A&&(A.textContent=o||""),c(),window.history.pushState({},"",t.href)})}),E(),c();const g=document.querySelector(".blog-sticky-header");let d=0;const I=10,H=150;g&&window.innerWidth<=1400&&window.addEventListener("scroll",()=>{const t=window.pageYOffset||document.documentElement.scrollTop;Math.abs(d-t)<=I||(t>d&&t>H?g.classList.add("blog-sticky-header--hidden"):t<d&&g.classList.remove("blog-sticky-header--hidden"),d=t<=0?0:t)},{passive:!0});const h=document.getElementById("mobileFilterToggle");h&&r&&h.addEventListener("click",()=>{r.classList.toggle("is-open");const t=h.querySelector("i");t&&(t.className=r.classList.contains("is-open")?"fa-solid fa-xmark":"fa-solid fa-bars")})});</script>

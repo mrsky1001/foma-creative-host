@@ -1,0 +1,853 @@
+<!DOCTYPE html><html lang="en"> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="/icons/logo.svg"><meta name="generator" content="Astro v5.16.6"><!-- Theme Color & Supported Schemes for browser UI --><meta name="color-scheme" content="light dark"><!-- Light mode theme color --><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><!-- Dark mode theme color - matches --bg-primary in dark theme --><meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)"><!-- Fallback theme color for manual theme switching (updated by JS) --><meta name="theme-color" id="meta-theme-color" content="#ffffff"><!-- iOS Safari Specific --><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="foma-creative-studio"><meta name="author" content="Никита и Анастасия Коляда"><meta name="content-language" content="en"><!-- Theme & Palette Detection Script (inline to prevent FOUC) --><script>
+  (function () {
+    const STORAGE_KEY = "__foma-creative-studio_theme";
+    const PALETTE_KEY = "__foma-creative-studio_palette";
+    const MIGRATION_KEY = "__foma_azure_default_v1";
+
+    // One-time migration: ensure all visitors start with the new Azure theme
+    try {
+      if (!localStorage.getItem(MIGRATION_KEY)) {
+        localStorage.setItem(MIGRATION_KEY, "1");
+        localStorage.setItem(PALETTE_KEY, "azure");
+      }
+    } catch (e) {}
+
+    const savedTheme = localStorage.getItem(STORAGE_KEY);
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    // Determine if dark theme should be applied:
+    // 1) Saved theme is dark ("1"), or 2) No saved theme and system prefers dark
+    const isDark = savedTheme === "1" || (savedTheme === null && prefersDark);
+
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    // Apply saved palette before render (default to azure)
+    const savedPalette = localStorage.getItem(PALETTE_KEY);
+    const VALID = ["azure", "default", "mono", "purple", "coral", "burgundy", "amber"];
+    if (savedPalette && VALID.includes(savedPalette)) {
+      document.documentElement.setAttribute("data-palette", savedPalette);
+    } else {
+      document.documentElement.setAttribute("data-palette", "azure");
+    }
+
+    // Palette-specific dark bg colors for meta-theme-color
+    const PALETTE_DARK_BG = {
+      azure: "#101010",
+      default: "#0f0f1a",
+      mono: "#0f0f1a",
+      purple: "#0E0E14",
+      coral: "#12121A",
+      burgundy: "#12121A",
+      amber: "#14140F",
+    };
+    const palette = (savedPalette && VALID.includes(savedPalette)) ? savedPalette : "azure";
+
+    // Update the fallback theme-color meta tag to match the current theme
+    // This ensures iOS Safari status bar matches when user manually toggles theme
+    const themeColorMeta = document.getElementById("meta-theme-color");
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute(
+        "content",
+        isDark ? PALETTE_DARK_BG[palette] || "#101010" : "#ffffff"
+      );
+    }
+  })();
+</script><!-- Alternate Language Links --><link rel="alternate" hreflang="ru" href="https://foma-creative.com/ru/store/set-of-christmas-toys/pollen/cat-and-sparrow/"><link rel="alternate" hreflang="en" href="https://foma-creative.com/en/store/set-of-christmas-toys/pollen/cat-and-sparrow/"><link rel="alternate" hreflang="es" href="https://foma-creative.com/es/store/set-of-christmas-toys/pollen/cat-and-sparrow/"><link rel="alternate" hreflang="x-default" href="https://foma-creative.com/ru/store/set-of-christmas-toys/pollen/cat-and-sparrow/"><!-- Font Preloads & Google Fonts --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Josefin+Sans:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"><link rel="preload" href="/fonts/NEXTARTBold.woff" as="font" type="font/woff" crossorigin><!-- External Stylesheets --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"><!-- Canonical URL --><link rel="canonical" href="https://foma-creative.com/en/store/set-of-christmas-toys/pollen/cat-and-sparrow/"><!-- Primary Meta Tags --><title>Cat and Sparrow | FOMA CREATIVE</title><meta name="title" content="Cat and Sparrow | FOMA CREATIVE"><meta name="description" content="Cat and Sparrow. The set for the Christmas tree is made of wood, painted with acrylic, covered with varnish."><meta name="keywords" content="buy toys, buy wooden toys, designer toys, christmas toys, gift, handmade wooden toys, shop, omsk, russia, design, foma, foma blog"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://foma-creative.com/en/store/set-of-christmas-toys/pollen/cat-and-sparrow/"><meta property="og:title" content="Cat and Sparrow | FOMA CREATIVE"><meta property="og:description" content="Cat and Sparrow. The set for the Christmas tree is made of wood, painted with acrylic, covered with varnish."><meta property="og:image" content="https://foma-creative.com/banner.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="foma-creative-studio"><meta property="og:locale" content="en_US"><!-- Twitter --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:url" content="https://foma-creative.com/en/store/set-of-christmas-toys/pollen/cat-and-sparrow/"><meta name="twitter:title" content="Cat and Sparrow | FOMA CREATIVE"><meta name="twitter:description" content="Cat and Sparrow. The set for the Christmas tree is made of wood, painted with acrylic, covered with varnish."><meta name="twitter:image" content="https://foma-creative.com/banner.png"><!-- Search Engine Verification --><meta name="yandex-verification" content="f011f6670b5d713b"><meta name="yandex-verification" content="6dbc8ec9a2829793"><meta name="google-site-verification" content="8k_q4IdH3yvxTEmykheLJl9hXggv7CZkyc1hN34dLi0"><!-- Analytics Scripts --><script type="text/javascript">(function(){const yandexMetrikaId = 99151134;
+const yandexRTBUrl = "https://yandex.ru/ads/system/context.js";
+const yandexMetrikaUrl = "https://mc.yandex.ru/metrika/tag.js";
+
+  (function () {
+    var CONSENT_KEY = "__foma_cookie_consent";
+    var initialized = false;
+
+    function loadScript(src) {
+      for (var j = 0; j < document.scripts.length; j++) {
+        if (document.scripts[j].src === src) return;
+      }
+      var k = document.createElement("script");
+      k.async = true;
+      k.src = src;
+      var a = document.getElementsByTagName("script")[0];
+      a.parentNode.insertBefore(k, a);
+    }
+
+    function initTracking() {
+      if (initialized) return;
+      initialized = true;
+
+      window.ym =
+        window.ym ||
+        function () {
+          (window.ym.a = window.ym.a || []).push(arguments);
+        };
+      window.ym.l = 1 * new Date();
+      loadScript(yandexMetrikaUrl);
+
+      window.ym(yandexMetrikaId, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: false,
+      });
+
+      window.yaContextCb = window.yaContextCb || [];
+      loadScript(yandexRTBUrl);
+    }
+
+    try {
+      if (localStorage.getItem(CONSENT_KEY) !== "declined") {
+        initTracking();
+      }
+    } catch {
+      initTracking();
+    }
+
+    window.addEventListener("foma:cookie-consent", function (e) {
+      if (e && e.detail && e.detail.accepted) {
+        initTracking();
+      }
+    });
+  })();
+})();</script><link rel="stylesheet" href="/_astro/_product_.ChbE2IHw.css">
+<link rel="stylesheet" href="/_astro/index.BTbaLMTN.css">
+<link rel="stylesheet" href="/_astro/index.CSXBZhwL.css">
+<link rel="stylesheet" href="/_astro/contact.XelZFCVG.css"></head> <body id="productBody"> <div id="studioHeaderMount" data-studio-header-mode="page" data-locale="en">
+    <header class="studio-navbar">
+      <div class="studio-nav-inner">
+        <div class="studio-nav-left">
+          <a href="/en/" class="studio-nav-logo" aria-label="FOMA Creative Studio">
+            
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="13.25 13.25 96 96" height="33" fill="none" aria-label="FOMA Creative Studio" role="img" class="logo-svg">
+      <defs>
+        <linearGradient id="fomaRimGrad-nav-2056" x1="20" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+          <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+        </linearGradient>
+        <mask id="fomaMask-nav-2056" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+          <rect x="0" y="0" width="120" height="120" fill="#fff"></rect>
+          <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></path>
+          <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(5.5, 4.5)" fill="#000"></path>
+        </mask>
+      </defs>
+      <g class="foma-logo-rim" mask="url(#fomaMask-nav-2056)">
+        <path class="foma-logo-rim-ink" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="var(--logo-rim-ink, #18181B)"></path>
+        <path class="foma-logo-rim-fill" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="url(#fomaRimGrad-nav-2056)"></path>
+      </g>
+      <g class="logo-part">
+        <path class="logo-part-accent" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="url(#fomaRimGrad-nav-2056)"></path>
+        <path class="logo-part-front" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="var(--logo-fill, #FFFFFF)"></path>
+      </g>
+    </svg>
+          </a>
+          <a
+            href="/en/#portfolio-grid"
+            class="studio-nav-link studio-nav-desktop-only "
+            id="navPortfolioLink"
+          >Portfolio</a>
+          <a
+            href="/en/blog/"
+            class="studio-nav-link studio-nav-desktop-only "
+          >Blog</a>
+
+          <div class="studio-nav-dropdown studio-nav-desktop-only " id="servicesDropdown">
+            <button
+              type="button"
+              class="studio-nav-link"
+              aria-haspopup="true"
+              aria-expanded="false"
+              id="servicesTrigger"
+            >
+              <span>Services</span>
+              <i class="fa-solid fa-chevron-down studio-nav-dropdown__chevron" aria-hidden="true"></i>
+            </button>
+            <div class="studio-nav-dropdown__panel" role="menu" aria-label="Services">
+              <div class="nav-dropdown__grid">
+                
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="https://mrsky1001.github.io/foma-code-lab-public/"
+                      target="_blank" rel="noopener noreferrer"
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Code Lab</span>
+                        
+                      </div>
+                      <p class="nav-dropdown__tagline">Frontend IDE sandbox &amp; 10 modules</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="https://mrsky1001.github.io/foma-sentence-parser-public/"
+                      target="_blank" rel="noopener noreferrer"
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Sentence Parser</span>
+                        <span class="studio-status studio-status--beta">BETA</span>
+                      </div>
+                      <p class="nav-dropdown__tagline">5-layer visual English sentence tree</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="/en/?project=foma-quizlet#portfolio-grid"
+                      
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Quizlet</span>
+                        <span class="studio-status studio-status--beta">BETA</span>
+                      </div>
+                      <p class="nav-dropdown__tagline">Flashcards &amp; QR classroom quizzes</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="/en/?project=foma-study-helper#portfolio-grid"
+                      
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Study Helper</span>
+                        
+                      </div>
+                      <p class="nav-dropdown__tagline">Instructor workflow hub (B2B showcase)</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="/en/?project=youtube-key-lock#portfolio-grid"
+                      
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA MV3 Extensions</span>
+                        
+                      </div>
+                      <p class="nav-dropdown__tagline">YouTube Key Lock, Translator &amp; Dictionary</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="/en/?project=foma-grammar-trainer#portfolio-grid"
+                      
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Grammar Trainer</span>
+                        <span class="studio-status studio-status--planned">SOON</span>
+                      </div>
+                      <p class="nav-dropdown__tagline">Original interactive CEFR English course</p>
+                    </a>
+              </div>
+              <div class="nav-dropdown__footer">
+                <a href="/en/#portfolio-grid" class="pf-btn-detail" id="dropdownAllBtn">All services &amp; custom B2B</a>
+                <button type="button" class="pf-btn-order" id="dropdownOrderBtn">
+                  <span>Discuss project</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-nav-right">
+          <div class="studio-nav-right-tools studio-nav-desktop-only">
+            <a
+              href="/en/store/"
+              class="studio-icon-btn is-active"
+              title="Store"
+              aria-label="Store"
+            >
+              <i class="fa-solid fa-store" aria-hidden="true"></i>
+            </a>
+            <a
+              href="https://t.me/foma_des"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="studio-icon-btn"
+              title="Telegram"
+              aria-label="Telegram"
+            >
+              <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+            </a>
+
+            <span class="studio-nav-divider">|</span>
+
+            <div class="studio-control-dropdown " id="langDropdown">
+              <button
+                type="button"
+                class="studio-outline-trigger"
+                id="langTrigger"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-label="Language"
+              >
+                <span>EN</span>
+                <i class="fa-solid fa-chevron-down studio-dropdown-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="studio-dropdown__panel" id="langDropdownPanel" role="menu">
+                
+                    <button
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked="false"
+                      class="studio-lang-option "
+                      data-lang="ru"
+                    >
+                      <span>Русский</span>
+                      <span class="studio-lang-option__code">RU</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked="true"
+                      class="studio-lang-option is-active"
+                      data-lang="en"
+                    >
+                      <span>English</span>
+                      <span class="studio-lang-option__code">EN</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked="false"
+                      class="studio-lang-option "
+                      data-lang="es"
+                    >
+                      <span>Español</span>
+                      <span class="studio-lang-option__code">ES</span>
+                    </button>
+              </div>
+            </div>
+
+            <div class="studio-control-dropdown " id="themeDropdown">
+              <button
+                type="button"
+                class="studio-outline-trigger"
+                id="themeTrigger"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-label="Theme & palette"
+                title="Theme & palette"
+              >
+                <span class="palette-dot"></span>
+                <i class="fa-solid fa-chevron-down studio-dropdown-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="studio-dropdown__panel studio-dropdown__panel--theme" id="themeDropdownPanel">
+                <span class="theme-dropdown__section-label">Appearance</span>
+                <div class="theme-mode-pills" role="group" aria-label="Color mode">
+                  <button type="button" class="studio-mode-btn is-active" data-set-theme="light">
+                    <i class="fa-regular fa-sun" aria-hidden="true"></i>
+                    <span>Light</span>
+                  </button>
+                  <button type="button" class="studio-mode-btn " data-set-theme="dark">
+                    <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                    <span>Dark</span>
+                  </button>
+                </div>
+                <span class="theme-dropdown__section-label">Palette</span>
+                <div class="theme-palette-list">
+                  
+                    <button
+                      type="button"
+                      class="palette-option is-active"
+                      data-set-palette="azure"
+                      aria-pressed="true"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #38bdf8, #0078d4)"></span>
+                      <span class="palette-option__name">Azure</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="purple"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #9b94e0, #7f77dd)"></span>
+                      <span class="palette-option__name">Purple</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="coral"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #f09070, #d85a30)"></span>
+                      <span class="palette-option__name">Coral</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="burgundy"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #ea2e75, #c43872)"></span>
+                      <span class="palette-option__name">Burgundy</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="cyber"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #fd74ff, #4b7ffc)"></span>
+                      <span class="palette-option__name">Cyber</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="amber"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #ef9f27, #97c459)"></span>
+                      <span class="palette-option__name">Amber</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="mono"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #52525b, #18181b)"></span>
+                      <span class="palette-option__name">Mono</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                </div>
+              </div>
+            </div>
+
+            <span class="studio-nav-divider">|</span>
+          </div>
+
+          <button type="button" class="studio-nav-order-btn" id="navOrderBtn">
+            <span>Order a project</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+
+          <button
+            type="button"
+            class="studio-mobile-btn"
+            id="mobileMenuBtn"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+            aria-label="Menu"
+          >
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="studio-drawer-backdrop " id="mobileBackdrop"></div>
+    <aside
+      class="studio-mobile-drawer "
+      id="mobileDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu"
+      aria-hidden="true"
+      inert
+    >
+      <div class="studio-drawer__header">
+        <a href="/en/" class="studio-drawer__brand" data-mobile-close>
+          
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="13.25 13.25 96 96" height="26" fill="none" aria-label="FOMA Creative Studio" role="img" class="logo-svg">
+      <defs>
+        <linearGradient id="fomaRimGrad-nav-2057" x1="20" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+          <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+        </linearGradient>
+        <mask id="fomaMask-nav-2057" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+          <rect x="0" y="0" width="120" height="120" fill="#fff"></rect>
+          <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></path>
+          <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(5.5, 4.5)" fill="#000"></path>
+        </mask>
+      </defs>
+      <g class="foma-logo-rim" mask="url(#fomaMask-nav-2057)">
+        <path class="foma-logo-rim-ink" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="var(--logo-rim-ink, #18181B)"></path>
+        <path class="foma-logo-rim-fill" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="url(#fomaRimGrad-nav-2057)"></path>
+      </g>
+      <g class="logo-part">
+        <path class="logo-part-accent" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="url(#fomaRimGrad-nav-2057)"></path>
+        <path class="logo-part-front" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="var(--logo-fill, #FFFFFF)"></path>
+      </g>
+    </svg>
+          <span>FOMA CREATIVE</span>
+        </a>
+        <button type="button" class="studio-drawer__close" id="mobileDrawerCloseBtn" aria-label="Close menu">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="studio-drawer__body">
+        <div class="studio-drawer__section">
+          <span class="studio-drawer__label">Sections</span>
+          <nav class="studio-drawer-nav" aria-label="Mobile site navigation">
+            
+              <a href="/en/#portfolio-grid" class="studio-drawer-link" >
+                <span class="studio-drawer-link__icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                <span class="studio-drawer-link__text">Portfolio</span>
+                <i class="fa-solid fa-chevron-right studio-drawer-link__arrow" aria-hidden="true"></i>
+              </a>
+              <a href="/en/blog/" class="studio-drawer-link" >
+                <span class="studio-drawer-link__icon"><i class="fa-solid fa-newspaper" aria-hidden="true"></i></span>
+                <span class="studio-drawer-link__text">Blog</span>
+                <i class="fa-solid fa-chevron-right studio-drawer-link__arrow" aria-hidden="true"></i>
+              </a>
+              <a href="/en/store/" class="studio-drawer-link" >
+                <span class="studio-drawer-link__icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+                <span class="studio-drawer-link__text">Store</span>
+                <i class="fa-solid fa-chevron-right studio-drawer-link__arrow" aria-hidden="true"></i>
+              </a>
+              <a href="/en/#contacts" class="studio-drawer-link" >
+                <span class="studio-drawer-link__icon"><i class="fa-solid fa-address-card" aria-hidden="true"></i></span>
+                <span class="studio-drawer-link__text">Contacts</span>
+                <i class="fa-solid fa-chevron-right studio-drawer-link__arrow" aria-hidden="true"></i>
+              </a>
+            <button
+              type="button"
+              class="studio-drawer-link studio-drawer-services-trigger"
+              id="mobileServicesTrigger"
+              aria-expanded="false"
+              aria-controls="mobileServicesPanel"
+            >
+              <span class="studio-drawer-link__icon"><i class="fa-solid fa-cubes" aria-hidden="true"></i></span>
+              <span class="studio-drawer-link__text">Services</span>
+              <i class="fa-solid fa-chevron-down studio-drawer-link__arrow studio-drawer-services__chevron" aria-hidden="true"></i>
+            </button>
+            <div
+              class="studio-drawer-services-panel "
+              id="mobileServicesPanel"
+              aria-hidden="true"
+              inert
+            >
+              <div class="studio-drawer-services-inner">
+                <div class="studio-drawer-services">
+                  
+                      <a
+                        class="studio-drawer-service"
+                        href="https://mrsky1001.github.io/foma-code-lab-public/"
+                        target="_blank" rel="noopener noreferrer"
+                      >
+                        <span class="studio-drawer-service__name">FOMA Code Lab</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square studio-drawer-service__ext" aria-hidden="true"></i>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="https://mrsky1001.github.io/foma-sentence-parser-public/"
+                        target="_blank" rel="noopener noreferrer"
+                      >
+                        <span class="studio-drawer-service__name">FOMA Sentence Parser</span>
+                        <span class="studio-status studio-status--beta">BETA</span>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="/en/?project=foma-quizlet#portfolio-grid"
+                        
+                      >
+                        <span class="studio-drawer-service__name">FOMA Quizlet</span>
+                        <span class="studio-status studio-status--beta">BETA</span>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="/en/?project=foma-study-helper#portfolio-grid"
+                        
+                      >
+                        <span class="studio-drawer-service__name">FOMA Study Helper</span>
+                        <i class="fa-solid fa-chevron-right studio-drawer-service__ext" aria-hidden="true"></i>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="/en/?project=youtube-key-lock#portfolio-grid"
+                        
+                      >
+                        <span class="studio-drawer-service__name">FOMA MV3 Extensions</span>
+                        <i class="fa-solid fa-chevron-right studio-drawer-service__ext" aria-hidden="true"></i>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="/en/?project=foma-grammar-trainer#portfolio-grid"
+                        
+                      >
+                        <span class="studio-drawer-service__name">FOMA Grammar Trainer</span>
+                        <span class="studio-status studio-status--planned">SOON</span>
+                      </a>
+                </div>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <div class="studio-drawer-settings">
+          <div class="studio-drawer-setting-row">
+            <span class="studio-drawer-setting-name">Language</span>
+            <div class="studio-drawer-segmented" role="group" aria-label="Language">
+              <button type="button" class="studio-drawer-seg-btn " data-lang="ru">RU</button><button type="button" class="studio-drawer-seg-btn is-active" data-lang="en">EN</button><button type="button" class="studio-drawer-seg-btn " data-lang="es">ES</button>
+            </div>
+          </div>
+
+          <div class="studio-drawer-setting-row">
+            <span class="studio-drawer-setting-name">Theme</span>
+            <div class="studio-drawer-segmented" role="group" aria-label="Theme">
+              <button type="button" class="studio-drawer-seg-btn is-active" data-set-theme="light">
+                <i class="fa-regular fa-sun" aria-hidden="true"></i>
+                <span>Light</span>
+              </button>
+              <button type="button" class="studio-drawer-seg-btn " data-set-theme="dark">
+                <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                <span>Dark</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-drawer-setting-row">
+            <span class="studio-drawer-setting-name">Palette</span>
+            <div class="studio-drawer-swatches" role="group" aria-label="Palette">
+              
+                <button
+                  type="button"
+                  class="studio-drawer-swatch is-active"
+                  style="background:linear-gradient(135deg, #38bdf8, #0078d4)"
+                  data-set-palette="azure"
+                  aria-label="Azure"
+                  title="Azure"
+                  aria-pressed="true"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #9b94e0, #7f77dd)"
+                  data-set-palette="purple"
+                  aria-label="Purple"
+                  title="Purple"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #f09070, #d85a30)"
+                  data-set-palette="coral"
+                  aria-label="Coral"
+                  title="Coral"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #ea2e75, #c43872)"
+                  data-set-palette="burgundy"
+                  aria-label="Burgundy"
+                  title="Burgundy"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #fd74ff, #4b7ffc)"
+                  data-set-palette="cyber"
+                  aria-label="Cyber"
+                  title="Cyber"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #ef9f27, #97c459)"
+                  data-set-palette="amber"
+                  aria-label="Amber"
+                  title="Amber"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #52525b, #18181b)"
+                  data-set-palette="mono"
+                  aria-label="Mono"
+                  title="Mono"
+                  aria-pressed="false"
+                ></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-drawer__footer">
+        <div class="studio-drawer__footer-icons">
+          <a href="/en/store/" class="studio-icon-btn is-active" title="Store" aria-label="Store">
+            <i class="fa-solid fa-store" aria-hidden="true"></i>
+          </a>
+          <a href="https://t.me/foma_des" target="_blank" rel="noopener noreferrer" class="studio-icon-btn" title="Telegram" aria-label="Telegram">
+            <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+          </a>
+        </div>
+        <button type="button" class="studio-nav-order-btn studio-drawer-order-btn" id="mobileOrderBtn">
+          <span>Order a project</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+
+    <dialog id="orderDialog" closedby="any" aria-label="Request custom build">
+      <div class="dlg-body">
+        <div class="dlg-top dlg-top--brand">
+          <div class="dlg-wordmark dlg-wordmark--large" aria-hidden="true">
+    <span class="hero-wordmark__sr">FOMA</span>
+    
+        <span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--f" style="--i:0" data-letter-idx="0" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 93 98" fill="none" class="hero-wordmark__svg">
+            <defs>
+              <linearGradient id="heroRimGrad-hero-2058-F" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+                <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+              </linearGradient>
+              <path id="heroCore-hero-2058-F" d="M 14.00 25.50 Q 14.00 19.00 20.50 19.00 L 77.52 19.00 Q 85.00 19.00 83.60 26.35 L 82.01 34.72 Q 81.00 40.00 75.62 40.00 L 45.50 40.00 Q 42.00 40.00 42.00 43.50 L 42.00 46.50 Q 42.00 50.00 45.50 50.00 L 66.78 50.00 Q 74.00 50.00 72.25 57.00 L 70.23 65.08 Q 69.00 70.00 63.92 70.00 L 48.50 70.00 Q 42.00 70.00 42.00 76.50 L 42.00 87.50 Q 42.00 94.00 35.50 94.00 L 20.50 94.00 Q 14.00 94.00 14.00 87.50 Z" fill-rule="evenodd"></path>
+              <mask id="heroMask-hero-2058-F" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130">
+                <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect>
+                <use href="#heroCore-hero-2058-F" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use>
+                <use href="#heroCore-hero-2058-F" transform="translate(5.5, 4.5)" fill="#000"></use>
+              </mask>
+            </defs>
+            <g class="hero-wordmark__rim" mask="url(#heroMask-hero-2058-F)">
+              <use class="hero-wordmark__rim-ink" href="#heroCore-hero-2058-F" transform="translate(11.5, 9.5)"></use>
+              <use class="hero-wordmark__rim-fill" href="#heroCore-hero-2058-F" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-hero-2058-F)"></use>
+            </g>
+            <g class="hero-wordmark__face">
+              <use class="hero-wordmark__face-accent" href="#heroCore-hero-2058-F" fill="url(#heroRimGrad-hero-2058-F)"></use>
+              <use class="hero-wordmark__face-front" href="#heroCore-hero-2058-F"></use>
+            </g>
+          </svg>
+        </span>
+        <span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--o" style="--i:1" data-letter-idx="1" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 100 98" fill="none" class="hero-wordmark__svg">
+            <defs>
+              <linearGradient id="heroRimGrad-hero-2058-O" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+                <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+              </linearGradient>
+              <path id="heroCore-hero-2058-O" d="M 11.00 50.30 Q 11.00 18.30 43.00 18.30 L 56.00 18.30 Q 88.00 18.30 88.00 50.30 L 88.00 62.70 Q 88.00 94.70 56.00 94.70 L 43.00 94.70 Q 11.00 94.70 11.00 62.70 Z M 48.00 40.30 Q 34.50 40.30 34.50 53.80 L 34.50 59.20 Q 34.50 72.70 48.00 72.70 L 51.00 72.70 Q 64.50 72.70 64.50 59.20 L 64.50 53.80 Q 64.50 40.30 51.00 40.30 Z" fill-rule="evenodd"></path>
+              <mask id="heroMask-hero-2058-O" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130">
+                <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect>
+                <use href="#heroCore-hero-2058-O" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use>
+                <use href="#heroCore-hero-2058-O" transform="translate(5.5, 4.5)" fill="#000"></use>
+              </mask>
+            </defs>
+            <g class="hero-wordmark__rim" mask="url(#heroMask-hero-2058-O)">
+              <use class="hero-wordmark__rim-ink" href="#heroCore-hero-2058-O" transform="translate(11.5, 9.5)"></use>
+              <use class="hero-wordmark__rim-fill" href="#heroCore-hero-2058-O" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-hero-2058-O)"></use>
+            </g>
+            <g class="hero-wordmark__face">
+              <use class="hero-wordmark__face-accent" href="#heroCore-hero-2058-O" fill="url(#heroRimGrad-hero-2058-O)"></use>
+              <use class="hero-wordmark__face-front" href="#heroCore-hero-2058-O"></use>
+            </g>
+          </svg>
+        </span>
+        <span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--m" style="--i:2" data-letter-idx="2" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 116 98" fill="none" class="hero-wordmark__svg">
+            <defs>
+              <linearGradient id="heroRimGrad-hero-2058-M" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+                <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+              </linearGradient>
+              <path id="heroCore-hero-2058-M" d="M 10.00 25.50 Q 10.00 19.00 16.50 19.00 L 29.00 19.00 Q 34.00 19.00 36.80 23.14 L 55.60 50.93 Q 57.00 53.00 58.40 50.93 L 77.20 23.14 Q 80.00 19.00 85.00 19.00 L 97.50 19.00 Q 104.00 19.00 104.00 25.50 L 104.00 87.50 Q 104.00 94.00 97.50 94.00 L 87.50 94.00 Q 81.00 94.00 81.00 87.50 L 81.00 55.00 Q 81.00 52.00 79.39 54.53 L 64.92 77.21 Q 62.50 81.00 58.00 81.00 L 56.00 81.00 Q 51.50 81.00 49.08 77.21 L 34.61 54.53 Q 33.00 52.00 33.00 55.00 L 33.00 87.50 Q 33.00 94.00 26.50 94.00 L 16.50 94.00 Q 10.00 94.00 10.00 87.50 Z" fill-rule="evenodd"></path>
+              <mask id="heroMask-hero-2058-M" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130">
+                <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect>
+                <use href="#heroCore-hero-2058-M" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use>
+                <use href="#heroCore-hero-2058-M" transform="translate(5.5, 4.5)" fill="#000"></use>
+              </mask>
+            </defs>
+            <g class="hero-wordmark__rim" mask="url(#heroMask-hero-2058-M)">
+              <use class="hero-wordmark__rim-ink" href="#heroCore-hero-2058-M" transform="translate(11.5, 9.5)"></use>
+              <use class="hero-wordmark__rim-fill" href="#heroCore-hero-2058-M" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-hero-2058-M)"></use>
+            </g>
+            <g class="hero-wordmark__face">
+              <use class="hero-wordmark__face-accent" href="#heroCore-hero-2058-M" fill="url(#heroRimGrad-hero-2058-M)"></use>
+              <use class="hero-wordmark__face-front" href="#heroCore-hero-2058-M"></use>
+            </g>
+          </svg>
+        </span>
+        <span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--a" style="--i:3" data-letter-idx="3" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 112 98" fill="none" class="hero-wordmark__svg">
+            <defs>
+              <linearGradient id="heroRimGrad-hero-2058-A" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+                <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+              </linearGradient>
+              <path id="heroCore-hero-2058-A" d="M 35.59 25.04 Q 38.00 19.00 44.50 19.00 L 65.50 19.00 Q 72.00 19.00 74.41 25.04 L 99.59 87.96 Q 102.00 94.00 95.50 94.00 L 82.50 94.00 Q 77.00 94.00 75.34 88.76 L 72.05 78.34 Q 71.00 75.00 67.50 75.00 L 42.50 75.00 Q 39.00 75.00 37.95 78.34 L 34.66 88.76 Q 33.00 94.00 27.50 94.00 L 14.50 94.00 Q 8.00 94.00 10.41 87.96 Z M 50.43 38.30 Q 51.50 35.50 54.50 35.50 L 55.50 35.50 Q 58.50 35.50 59.57 38.30 L 65.43 53.70 Q 66.50 56.50 63.50 56.50 L 46.50 56.50 Q 43.50 56.50 44.57 53.70 Z" fill-rule="evenodd"></path>
+              <mask id="heroMask-hero-2058-A" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130">
+                <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect>
+                <use href="#heroCore-hero-2058-A" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use>
+                <use href="#heroCore-hero-2058-A" transform="translate(5.5, 4.5)" fill="#000"></use>
+              </mask>
+            </defs>
+            <g class="hero-wordmark__rim" mask="url(#heroMask-hero-2058-A)">
+              <use class="hero-wordmark__rim-ink" href="#heroCore-hero-2058-A" transform="translate(11.5, 9.5)"></use>
+              <use class="hero-wordmark__rim-fill" href="#heroCore-hero-2058-A" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-hero-2058-A)"></use>
+            </g>
+            <g class="hero-wordmark__face">
+              <use class="hero-wordmark__face-accent" href="#heroCore-hero-2058-A" fill="url(#heroRimGrad-hero-2058-A)"></use>
+              <use class="hero-wordmark__face-front" href="#heroCore-hero-2058-A"></use>
+            </g>
+          </svg>
+        </span></div>
+          <form method="dialog">
+            <button type="submit" class="dlg-close" aria-label="Close">✕</button>
+          </form>
+        </div>
+        <form class="order-form" id="orderForm" novalidate>
+          <p id="orderDialogDesc" style="margin:0;color:var(--text-muted);font-size:0.9rem;">Share your requirements — we will prepare scope, timeline, and budget options.</p>
+          <div class="form-field">
+            <label for="orderScopeInput" id="orderScopeLabel">Topic</label>
+            <input type="text" id="orderScopeInput" name="scope" />
+          </div>
+          <div class="form-field">
+            <label for="orderEmailInput">Reply Email or Telegram</label>
+            <input type="text" id="orderEmailInput" name="replyTo" required placeholder="name@company.com or @telegram" />
+          </div>
+          <div class="form-field">
+            <label for="orderBriefInput">Project brief</label>
+            <textarea id="orderBriefInput" name="brief" rows="4" required placeholder="Describe scope, timeline, and required features..."></textarea>
+          </div>
+          <div id="orderAlert" class="order-alert" hidden></div>
+          <button type="submit" class="order-submit-btn">
+            <span id="orderSubmitText">Send request</span>
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+          </button>
+        </form>
+      </div>
+    </dialog>
+  </div> <script type="module" src="/_astro/Header.astro_astro_type_script_index_0_lang.DbANvtFw.js"></script> <main id="baseContainer" class="parallax-container"> <div id="parallaxFront" class="parallax-front"> <div class="landing-background landing-background--post" data-variant="post" data-astro-cid-zbax62ys>    <div class="hero__glow hero__glow--post-1" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-2" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-3" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-4" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v1" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v2" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v3" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v4" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v5" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v6" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v7" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v8" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v9" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v10" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v11" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v12" data-astro-cid-zbax62ys></div>  </div> <script type="module">let d=new Map,y=new Set;function $(){y.forEach(h=>window.clearTimeout(h)),y.clear(),d.clear()}function T(){const h=document.querySelectorAll(".landing-background");if(h.length===0)return;$();const u=["var(--color-accent-primary-light, var(--color-accent-primary))","var(--color-accent-primary)"];function g(o,e=30,s){let l=0,a=0,r=0;for(;l<20;){const n=s!==void 0?s:Math.floor(Math.random()*4),t=25;n===0?(r=-t+Math.random()*15,a=-t+Math.random()*(100+2*t)):n===1?(r=90+Math.random()*(t+5),a=-t+Math.random()*(100+2*t)):n===2?(a=-t+Math.random()*15,r=-t+Math.random()*(100+2*t)):(a=90+Math.random()*(t+5),r=-t+Math.random()*(100+2*t));let i=!1;for(const[c,f]of d.entries()){if(c===o)continue;if(Math.hypot(a-f.x,r-f.y)<e){i=!0;break}}if(!i)break;l++}return{x:a,y:r}}function w(o,e,s){o.style.transition="transform 3s ease-in-out, opacity 2s ease-in-out",o.style.transform="scale(0.1) translate(0,0)",o.style.opacity="0";const l=window.setTimeout(()=>{const a=g(o,35,s);d.set(o,a),o.style.transition="none",o.style.left=`${a.x}%`,o.style.top=`${a.y}%`;const r=window.setTimeout(()=>{const n=u[Math.floor(Math.random()*u.length)];o.style.background=n,v(o,e)},100);y.add(r)},3100);y.add(l)}h.forEach(o=>{const e=o,s=e.dataset.variant||"hero",l=e.querySelectorAll(".hero__glow"),a={baseOpacity:s==="post"?.22:s==="list"?.45:.4,moveRange:s==="hero"?400:300,isHero:s==="hero"};l.forEach((r,n)=>{const t=r;let i=0,c=0;if(n===0)i=90,c=-15;else if(n===1)i=-15,c=40;else if(n===2)i=95,c=105;else if(n===3)i=-20,c=105;else{const m=g(t,25);i=m.x,c=s==="hero"?m.y:m.y+(n-3)*10}t.style.top=`${c}%`,t.style.left=`${i}%`,t.style.right="auto",t.style.bottom="auto",d.set(t,{x:i,y:c}),t.style.opacity=a.baseOpacity.toString(),t.style.transform="translate(0,0) scale(1)",t.onclick=m=>{m.stopPropagation();const p=d.get(t)||{x:50,y:50};let M;Math.abs(p.x-50)>Math.abs(p.y-50)?M=p.x<50?3:2:M=p.y<50?1:0,w(t,a,M)};const f=window.setTimeout(()=>{b(t,a)},5e3+n*3e3);y.add(f)})});function b(o,e){Math.random()>.82?w(o,e):v(o,e)}function v(o,e){const s=(e.isHero?12e3:18e3)+Math.random()*15e3,l=(Math.random()-.5)*e.moveRange,a=(Math.random()-.5)*e.moveRange,r=.9+Math.random()*.5,n=u[Math.floor(Math.random()*u.length)];o.style.transition=`transform ${s}ms ease-in-out, background ${s}ms ease-in-out, opacity 6s ease-in-out`,o.style.transform=`translate(${l}px, ${a}px) scale(${r})`;const t=(Math.random()-.5)*.1;o.style.opacity=Math.max(.05,e.baseOpacity+t).toString(),o.style.background=n;const i=window.setTimeout(()=>{b(o,e)},s);y.add(i)}}T();document.addEventListener("astro:after-swap",T);</script>    <section id="product" class="section"> <div class="section__wrapper"> <div class="section__container"> <nav class="product-breadcrumb" aria-label="Shop"> <a href="/en/store" class="product-breadcrumb__link"> <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span>Back to Store</span> </a> <span class="product-breadcrumb__sep" aria-hidden="true">/</span> <a href="/en/store?collection=pollen" class="product-breadcrumb__link"> <span>Pollen</span> </a> </nav> <div class="product-layout"> <!-- Main content --> <article class="product"> <!-- Top block: photo + info --> <div class="product__top"> <!-- Gallery on the left --> <div class="product__gallery"> <a target="_blank" href="https://vk.com/market/product/nabor-yolochnykh-igrushek-quotkot-i-vorobeyquot-205649830-10018639" class="product__main-image-link"> <img src="/_astro/1.DOrVbqbW_2fNR14.webp" id="mainProductImage" loading="eager" alt="Cat and Sparrow" decoding="async" fetchpriority="auto" width="1000" height="1000" class="product__main-image"> </a> <div class="product__thumbnails"> <button class="product__thumb product__thumb--active" data-index="0"> <img src="/_astro/1.DOrVbqbW_2fNR14.webp" loading="lazy" alt="Cat and Sparrow - 1" decoding="async" fetchpriority="auto" width="1000" height="1000" class="product__thumb-img"> </button><button class="product__thumb " data-index="1"> <img src="/_astro/2.CGyNFCur_ZFRfYs.webp" loading="lazy" alt="Cat and Sparrow - 2" decoding="async" fetchpriority="auto" width="894" height="1118" class="product__thumb-img"> </button><button class="product__thumb " data-index="2"> <img src="/_astro/2.9srPH1NZ_ZjMiCE.webp" loading="lazy" alt="Cat and Sparrow - 3" decoding="async" fetchpriority="auto" width="894" height="1118" class="product__thumb-img"> </button><button class="product__thumb " data-index="3"> <img src="/_astro/4.nbmxQUHQ_2iRny8.webp" loading="lazy" alt="Cat and Sparrow - 4" decoding="async" fetchpriority="auto" width="1224" height="816" class="product__thumb-img"> </button> <span class="product__thumb-more">+1</span> </div> </div> <!-- Info on the right of the photo --> <div class="product__info"> <div class="product__header"> <span class="product__category">Set of Christmas Toys</span> <h1 class="product__title">Cat and Sparrow</h1> <p class="product__collection"> Series: <strong>Pollen</strong> </p> </div> <div class="product__details"> <div class="product__detail-group"> <h3 class="product__detail-title">Approximate sizes:</h3> <ul class="product__detail-list"> <li>Cat - 5x4 cm</li><li>Sparrow - 8x5 cm</li> </ul> </div> <div class="product__detail-group"> <p class="product__description">The set for the Christmas tree is made of wood, painted with acrylic, covered with varnish.</p>  <h3 class="product__detail-title"> The set includes: </h3> <ul class="product__detail-list"> <li>two wooden toys</li><li>gold or silver threads</li><li>envelope with a surprise (author&#39;s postcard-calendar and set of stickers)</li> </ul>  </div> </div> <div class="product__actions"> <a class="product__btn" target="_blank" href="https://t.me/foma_des"> <i class="fa-brands fa-telegram"></i> <span>I want a set</span> </a> </div> </div> </div> <!-- Bottom block: additional photos --> <div class="product__gallery-grid"> <h2 class="product__gallery-title">Gallery</h2> <div class="product__gallery-items"> <a target="_blank" href="https://vk.com/market/product/nabor-yolochnykh-igrushek-quotkot-i-vorobeyquot-205649830-10018639" class="product__gallery-item"> <img src="/_astro/1.DOrVbqbW_2fNR14.webp" loading="lazy" alt="Cat and Sparrow - photo 1" decoding="async" fetchpriority="auto" width="1000" height="1000" class="product__gallery-img"> </a><a target="_blank" href="https://vk.com/market/product/nabor-yolochnykh-igrushek-quotkot-i-vorobeyquot-205649830-10018639" class="product__gallery-item"> <img src="/_astro/2.CGyNFCur_ZFRfYs.webp" loading="lazy" alt="Cat and Sparrow - photo 2" decoding="async" fetchpriority="auto" width="894" height="1118" class="product__gallery-img"> </a><a target="_blank" href="https://vk.com/market/product/nabor-yolochnykh-igrushek-quotkot-i-vorobeyquot-205649830-10018639" class="product__gallery-item"> <img src="/_astro/2.9srPH1NZ_ZjMiCE.webp" loading="lazy" alt="Cat and Sparrow - photo 3" decoding="async" fetchpriority="auto" width="894" height="1118" class="product__gallery-img"> </a><a target="_blank" href="https://vk.com/market/product/nabor-yolochnykh-igrushek-quotkot-i-vorobeyquot-205649830-10018639" class="product__gallery-item"> <img src="/_astro/4.nbmxQUHQ_2iRny8.webp" loading="lazy" alt="Cat and Sparrow - photo 4" decoding="async" fetchpriority="auto" width="1224" height="816" class="product__gallery-img"> </a><a target="_blank" href="https://vk.com/market/product/nabor-yolochnykh-igrushek-quotkot-i-vorobeyquot-205649830-10018639" class="product__gallery-item"> <img src="/_astro/5.Do7-qMH5_Zl7AOx.webp" loading="lazy" alt="Cat and Sparrow - photo 5" decoding="async" fetchpriority="auto" width="1224" height="816" class="product__gallery-img"> </a> </div> </div> </article> <!-- Sidebar on the right --> <aside class="product-sidebar"> <div class="related-products"> <h3 class="related-products__heading"> Other products </h3> <ul class="related-products__list"> <li class="related-products__item"> <a href="/en/store/set-of-christmas-toys/pollen/tit-and-robin/" class="related-products__link"> <img src="/_astro/1.CMWT75O9_1RChP0.webp" alt="Tit and Robin" loading="lazy" decoding="async" fetchpriority="auto" width="1000" height="1000" class="related-products__thumbnail"> <span class="related-products__content"> <span class="related-products__name">Tit and Robin</span> <span class="related-products__collection">Pollen</span> </span> </a> </li><li class="related-products__item"> <a href="/en/store/set-of-christmas-toys/pollen/fox-rooster-and-hen/" class="related-products__link"> <img src="/_astro/1.B4wPNR0b_Z2142TS.webp" alt="Fox, Rooster and Hen" loading="lazy" decoding="async" fetchpriority="auto" width="1000" height="1000" class="related-products__thumbnail"> <span class="related-products__content"> <span class="related-products__name">Fox, Rooster and Hen</span> <span class="related-products__collection">Pollen</span> </span> </a> </li><li class="related-products__item"> <a href="/en/store/set-of-christmas-toys/mosaic/whiskered-trio/" class="related-products__link"> <img src="/_astro/1.B1PPPqbQ_2pmctW.webp" alt="Whiskered Trio" loading="lazy" decoding="async" fetchpriority="auto" width="1000" height="1000" class="related-products__thumbnail"> <span class="related-products__content"> <span class="related-products__name">Whiskered Trio</span> <span class="related-products__collection">Mosaic</span> </span> </a> </li><li class="related-products__item"> <a href="/en/store/set-of-christmas-toys/winter-patterns/rooster-and-sparrow/" class="related-products__link"> <img src="/_astro/1.GdEbyxRg_Z1IVXi.webp" alt="Rooster and Sparrow" loading="lazy" decoding="async" fetchpriority="auto" width="1000" height="1000" class="related-products__thumbnail"> <span class="related-products__content"> <span class="related-products__name">Rooster and Sparrow</span> <span class="related-products__collection">Winter Patterns</span> </span> </a> </li><li class="related-products__item"> <a href="/en/store/set-of-christmas-toys/sea/three-sailors/" class="related-products__link"> <img src="/_astro/1.Bcm8jUZn_uNwur.webp" alt="Three Sailors" loading="lazy" decoding="async" fetchpriority="auto" width="1000" height="1000" class="related-products__thumbnail"> <span class="related-products__content"> <span class="related-products__name">Three Sailors</span> <span class="related-products__collection">Sea</span> </span> </a> </li> </ul> <details class="collections-nav"> <summary class="collections-nav__summary"> All collections <svg width="12" height="12" viewBox="0 0 12 12" class="collections-nav__icon"> <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"></path> </svg> </summary> <ul class="collections-nav__list"> <li class="collections-nav__item"> <a href="/en/store/?collection=pollen" class="collections-nav__link"> <span class="collections-nav__label">Pollen</span> <span class="collections-nav__count">4</span> </a> </li><li class="collections-nav__item"> <a href="/en/store/?collection=mosaic" class="collections-nav__link"> <span class="collections-nav__label">Mosaic</span> <span class="collections-nav__count">1</span> </a> </li><li class="collections-nav__item"> <a href="/en/store/?collection=winter-patterns" class="collections-nav__link"> <span class="collections-nav__label">Winter Patterns</span> <span class="collections-nav__count">5</span> </a> </li><li class="collections-nav__item"> <a href="/en/store/?collection=sea" class="collections-nav__link"> <span class="collections-nav__label">Sea</span> <span class="collections-nav__count">1</span> </a> </li><li class="collections-nav__item"> <a href="/en/store/?collection=blush" class="collections-nav__link"> <span class="collections-nav__label">Blush</span> <span class="collections-nav__count">4</span> </a> </li> </ul> </details> </div> </aside> </div> </div> </div> </section>  <footer id="footer"> <div class="logo"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="13.25 13.25 96 96" height="33" fill="none" aria-label="FOMA Creative Studio" role="img" class="logo-svg"> <defs> <linearGradient id="fomaRimGrad-8b48491c" x1="20" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse"> <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop> <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop> </linearGradient> <linearGradient id="fomaHoverGrad-8b48491c" x1="20" y1="19" x2="91" y2="94" gradientUnits="userSpaceOnUse"> <stop offset="0%" style="stop-color: var(--logo-hover-stop-1, var(--gradient-stop-1, #38BDF8))"></stop> <stop offset="50%" style="stop-color: var(--logo-hover-stop-2, var(--gradient-stop-1, #0EA5E9))"></stop> <stop offset="100%" style="stop-color: var(--logo-hover-stop-3, var(--gradient-stop-2, #0078D4))"></stop> </linearGradient> <mask id="fomaMask-8b48491c" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"> <rect x="0" y="0" width="120" height="120" fill="#fff"></rect> <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></path> <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(5.5, 4.5)" fill="#000"></path> </mask> </defs> <g class="foma-logo-rim" mask="url(#fomaMask-8b48491c)"> <path class="foma-logo-rim-ink" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="var(--logo-rim-ink, #18181B)"></path> <path class="foma-logo-rim-fill" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="url(#fomaRimGrad-8b48491c)"></path> </g> <g class="logo-part logo-part--f"> <path class="logo-part-accent" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="url(#fomaRimGrad-8b48491c)"></path> <path class="logo-part-front" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="var(--logo-fill, #FFFFFF)"></path> <path class="logo-part-front-hover" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="url(#fomaHoverGrad-8b48491c)"></path> </g> </svg> </div> <nav class="nav"> <div class="nav-item"> <a href="/en" class="link">Home</a> </div> <div class="nav-item"> <a href="/en/store" class="link">Store</a> </div> <div class="nav-item"> <a href="/en/blog" class="link">Blog</a> </div> <div class="nav-item"> <a href="/en/#contacts" class="link">About</a> </div> <div class="nav-item"> <a href="/en/privacy" class="link">Privacy Policy</a> </div> </nav> <div class="rights"> 2026 — © All rights reserved. Copying any materials from this resource is prohibited. This can only be done with the written permission of the copyright holder or with a link to the source site. </div> </footer> </div> </main> <aside id="fomaCookieBanner" class="cookie-banner" role="region" aria-label="Privacy Policy" style="display: none;" data-astro-cid-q5ftkblm> <div class="cookie-banner__content" data-astro-cid-q5ftkblm> <p class="cookie-banner__text" data-astro-cid-q5ftkblm> We use cookies to ensure the proper functioning of our website. <a href="/en/privacy" class="cookie-banner__link" data-astro-cid-q5ftkblm>Privacy Policy</a> </p> <div class="cookie-banner__actions" data-astro-cid-q5ftkblm> <button type="button" id="cookieAcceptBtn" class="cookie-banner__btn cookie-banner__btn--primary" data-astro-cid-q5ftkblm> OK </button> </div> </div> </aside>  <script>
+  (function () {
+    var CONSENT_KEY = "__foma_cookie_consent";
+    var banner = document.getElementById("fomaCookieBanner");
+    var acceptBtn = document.getElementById("cookieAcceptBtn");
+
+    if (!banner) return;
+
+    try {
+      var saved = localStorage.getItem(CONSENT_KEY);
+      if (saved !== "accepted") {
+        banner.style.display = "flex";
+      }
+    } catch {
+      banner.style.display = "flex";
+    }
+
+    if (acceptBtn) {
+      acceptBtn.addEventListener("click", function () {
+        try {
+          localStorage.setItem(CONSENT_KEY, "accepted");
+        } catch {}
+        banner.style.display = "none";
+        window.dispatchEvent(new CustomEvent("foma:cookie-consent", { detail: { accepted: true } }));
+      });
+    }
+  })();
+</script> <script defer src="/scripts/lib/anime.min.js"></script> <!-- New physics-based particle engine --> <script defer src="/scripts/animations/particles-engine.js"></script> <script defer src="/scripts/events.js"></script> <script defer src="/scripts/animations/badges.js"></script> <script defer src="/scripts/animations/hero-text.js"></script> </body> </html> <script type="module">document.addEventListener("DOMContentLoaded",()=>{const s=document.querySelectorAll(".product__thumb"),t=document.getElementById("mainProductImage");s.forEach(e=>{e.addEventListener("click",()=>{s.forEach(o=>o.classList.remove("product__thumb--active")),e.classList.add("product__thumb--active");const c=e.querySelector("img");c&&t&&(t.src=c.src,t.srcset=c.srcset||"")})})});</script>
