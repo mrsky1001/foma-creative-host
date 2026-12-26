@@ -1,0 +1,12 @@
+# Fix broken crawl paths observed in Yandex Webmaster
+/rublog/*   /ru/blog/:splat   301!
+/enblog/*   /en/blog/:splat   301!
+/esblog/*   /es/blog/:splat   301!
+
+# Redirect retired photography stubs cleanly to active genre photography essay
+/ru/blog/photography/mobile-photography/*  /ru/blog/photography/genre-photography/genre-photography-how-russia-and-west-see-world/  301!
+/en/blog/photography/mobile-photography/*  /en/blog/photography/genre-photography/genre-photography-how-russia-and-west-see-world/  301!
+/es/blog/photography/mobile-photography/*  /es/blog/photography/genre-photography/genre-photography-how-russia-and-west-see-world/  301!
+/ru/blog/photography/art-photography/*     /ru/blog/photography/genre-photography/genre-photography-how-russia-and-west-see-world/  301!
+/en/blog/photography/art-photography/*     /en/blog/photography/genre-photography/genre-photography-how-russia-and-west-see-world/  301!
+/es/blog/photography/art-photography/*     /es/blog/photography/genre-photography/genre-photography-how-russia-and-west-see-world/  301!

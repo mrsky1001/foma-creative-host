@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /ru/blog/post/
+Disallow: /en/blog/post/
+Disallow: /es/blog/post/
+
+Sitemap: https://foma-creative.com/sitemap-index.xml

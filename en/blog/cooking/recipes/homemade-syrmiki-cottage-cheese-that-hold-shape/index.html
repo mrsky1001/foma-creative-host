@@ -1,0 +1,885 @@
+<!DOCTYPE html><html lang="en"> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="/icons/logo.svg"><meta name="generator" content="Astro v5.16.6"><!-- Theme Color & Supported Schemes for browser UI --><meta name="color-scheme" content="light"><!-- Fallback theme color for manual theme switching (updated by JS) --><meta name="theme-color" id="meta-theme-color" content="#ffffff"><!-- iOS Safari Specific --><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="foma-creative-studio"><meta name="author" content="Никита и Анастасия Коляда"><meta name="content-language" content="en"><!-- Theme & Palette Detection Script (inline to prevent FOUC) --><script>
+  (function () {
+    const STORAGE_KEY = "__foma-creative-studio_theme";
+    const PALETTE_KEY = "__foma-creative-studio_palette";
+    const MIGRATION_KEY = "__foma_azure_default_v1";
+
+    // One-time migration: ensure all visitors start with the new Azure palette
+    let savedTheme = null;
+    let legacyTheme = null;
+    let savedPalette = null;
+    try {
+      if (!localStorage.getItem(MIGRATION_KEY)) {
+        localStorage.setItem(MIGRATION_KEY, "1");
+        localStorage.setItem(PALETTE_KEY, "azure");
+      }
+      savedTheme = localStorage.getItem(STORAGE_KEY);
+      legacyTheme = localStorage.getItem("foma_theme");
+      savedPalette = localStorage.getItem(PALETTE_KEY);
+    } catch (e) {}
+
+    // Always start in Light theme by default (easier reading across the blog and site)
+    // unless the visitor explicitly switched to Dark theme.
+    const isDark = savedTheme === "1" || (savedTheme === null && legacyTheme === "dark");
+    const resolvedTheme = isDark ? "dark" : "light";
+
+    document.documentElement.setAttribute("data-theme", resolvedTheme);
+    const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+    if (colorSchemeMeta) {
+      colorSchemeMeta.setAttribute("content", resolvedTheme);
+    }
+
+    // Apply saved palette before render (default to azure)
+    const VALID = ["azure", "default", "mono", "purple", "coral", "burgundy", "amber"];
+    const palette = savedPalette && VALID.includes(savedPalette) ? savedPalette : "azure";
+    document.documentElement.setAttribute("data-palette", palette);
+
+    // Palette-specific dark bg colors for meta-theme-color
+    const PALETTE_DARK_BG = {
+      azure: "#101010",
+      default: "#0f0f1a",
+      mono: "#0f0f1a",
+      purple: "#0E0E14",
+      coral: "#12121A",
+      burgundy: "#12121A",
+      amber: "#14140F",
+    };
+
+    // Update the theme-color meta tag to match the current theme
+    const themeColorMeta = document.getElementById("meta-theme-color");
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute(
+        "content",
+        isDark ? PALETTE_DARK_BG[palette] || "#101010" : "#ffffff"
+      );
+    }
+  })();
+</script><!-- Alternate Language Links --><link rel="alternate" hreflang="ru" href="https://foma-creative.com/ru/blog/cooking/recipes/homemade-syrmiki-cottage-cheese-that-hold-shape/"><link rel="alternate" hreflang="en" href="https://foma-creative.com/en/blog/cooking/recipes/homemade-syrmiki-cottage-cheese-that-hold-shape/"><link rel="alternate" hreflang="es" href="https://foma-creative.com/es/blog/cooking/recipes/homemade-syrmiki-cottage-cheese-that-hold-shape/"><link rel="alternate" hreflang="x-default" href="https://foma-creative.com/ru/blog/cooking/recipes/homemade-syrmiki-cottage-cheese-that-hold-shape/"><!-- Font Preloads & Non-Blocking External Stylesheets --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Josefin+Sans:wght@700&family=Inter:wght@300;400;500;600;700&display=swap"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Josefin+Sans:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Josefin+Sans:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript><link rel="preload" href="/fonts/NEXTARTBold.woff" as="font" type="font/woff" crossorigin><!-- External Icon Stylesheet (non-render-blocking) --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript><!-- Canonical URL --><link rel="canonical" href="https://foma-creative.com/en/blog/cooking/recipes/homemade-syrmiki-cottage-cheese-that-hold-shape/"><!-- Primary Meta Tags --><title>Homemade Syrniki That Hold Their Shape Tvorog Choice and Flour Ratios | foma-creative-studio</title><meta name="title" content="Homemade Syrniki That Hold Their Shape Tvorog Choice and Flour Ratios | foma-creative-studio"><meta name="description" content="Why cottage cheese pancakes spread in the skillet, how to squeeze excess whey, why egg yolks beat whole eggs, and exact flour ratios for tender golden syrniki."><meta name="keywords" content="Homemade Syrniki That Hold Their Shape Tvorog Choice and Flour Ratios"><!-- Open Graph / Facebook --><meta property="og:type" content="article"><meta property="og:url" content="https://foma-creative.com/en/blog/cooking/recipes/homemade-syrmiki-cottage-cheese-that-hold-shape/"><meta property="og:title" content="Homemade Syrniki That Hold Their Shape Tvorog Choice and Flour Ratios | foma-creative-studio"><meta property="og:description" content="Why cottage cheese pancakes spread in the skillet, how to squeeze excess whey, why egg yolks beat whole eggs, and exact flour ratios for tender golden syrniki."><meta property="og:image" content="https://foma-creative.com/_astro/heroImg.C359VXy0.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="foma-creative-studio"><meta property="og:locale" content="en_US"><meta property="article:published_time" content="2026-12-15T00:00:00.000Z"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Homemade Syrniki That Hold Their Shape Tvorog Choice and Flour Ratios","description":"Why cottage cheese pancakes spread in the skillet, how to squeeze excess whey, why egg yolks beat whole eggs, and exact flour ratios for tender golden syrniki.","image":["https://foma-creative.com/_astro/heroImg.C359VXy0.webp"],"inLanguage":"en","mainEntityOfPage":{"@type":"WebPage","@id":"https://foma-creative.com/en/blog/cooking/recipes/homemade-syrmiki-cottage-cheese-that-hold-shape/"},"author":{"@type":"Organization","name":"Никита и Анастасия Коляда","url":"https://foma-creative.com/"},"publisher":{"@type":"Organization","name":"foma-creative-studio","url":"https://foma-creative.com/"},"datePublished":"2026-12-15T00:00:00.000Z","dateModified":"2026-12-15T00:00:00.000Z"}</script><!-- Twitter --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:url" content="https://foma-creative.com/en/blog/cooking/recipes/homemade-syrmiki-cottage-cheese-that-hold-shape/"><meta name="twitter:title" content="Homemade Syrniki That Hold Their Shape Tvorog Choice and Flour Ratios | foma-creative-studio"><meta name="twitter:description" content="Why cottage cheese pancakes spread in the skillet, how to squeeze excess whey, why egg yolks beat whole eggs, and exact flour ratios for tender golden syrniki."><meta name="twitter:image" content="https://foma-creative.com/_astro/heroImg.C359VXy0.webp"><!-- Search Engine Verification --><meta name="yandex-verification" content="f011f6670b5d713b"><meta name="yandex-verification" content="6dbc8ec9a2829793"><meta name="google-site-verification" content="8k_q4IdH3yvxTEmykheLJl9hXggv7CZkyc1hN34dLi0"><!-- Analytics Scripts --><script type="text/javascript">(function(){const yandexMetrikaId = 99151134;
+const yandexRTBUrl = "https://yandex.ru/ads/system/context.js";
+const yandexMetrikaUrl = "https://mc.yandex.ru/metrika/tag.js";
+
+  (function () {
+    var CONSENT_KEY = "__foma_cookie_consent";
+    var ALLOWED_HOSTS = {
+      "foma-creative.com": true,
+      "www.foma-creative.com": true,
+    };
+    var host = (window.location.hostname || "").toLowerCase();
+    // Never pollute production counter from localhost, 127.0.0.1, or Netlify preview domains
+    if (!ALLOWED_HOSTS[host]) return;
+
+    // Skip firing Metrika/RTB on unlocalized redirect-only pages (/, /contact, /privacy)
+    // so client-side locale redirect never splits a visit into two hits / synthetic bounce.
+    var path = (window.location.pathname || "/").replace(/\/+$/, "") || "/";
+    var isRedirectOnlyPage = path === "/" || path === "/contact" || path === "/privacy";
+    if (isRedirectOnlyPage) return;
+
+    var initialized = false;
+
+    function loadScript(src) {
+      for (var j = 0; j < document.scripts.length; j++) {
+        if (document.scripts[j].src === src) return;
+      }
+      var k = document.createElement("script");
+      k.async = true;
+      k.src = src;
+      var a = document.getElementsByTagName("script")[0];
+      a.parentNode.insertBefore(k, a);
+    }
+
+    function initTracking() {
+      if (initialized) return;
+      initialized = true;
+
+      window.ym =
+        window.ym ||
+        function () {
+          (window.ym.a = window.ym.a || []).push(arguments);
+        };
+      window.ym.l = 1 * new Date();
+      loadScript(yandexMetrikaUrl);
+
+      window.ym(yandexMetrikaId, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: false,
+      });
+
+      window.yaContextCb = window.yaContextCb || [];
+      loadScript(yandexRTBUrl);
+    }
+
+    try {
+      if (localStorage.getItem(CONSENT_KEY) !== "declined") {
+        initTracking();
+      }
+    } catch {
+      initTracking();
+    }
+
+    window.addEventListener("foma:cookie-consent", function (e) {
+      if (e && e.detail && e.detail.accepted) {
+        initTracking();
+      }
+    });
+  })();
+})();</script><link rel="stylesheet" href="/_astro/_collection_.BZia5OK4.css">
+<link rel="stylesheet" href="/_astro/index.CSXBZhwL.css">
+<link rel="stylesheet" href="/_astro/index.DZlueL8i.css">
+<link rel="stylesheet" href="/_astro/contact.DJyjXZ2T.css"></head> <body id="postBody"> <div id="studioHeaderMount" data-studio-header-mode="page" data-locale="en">
+    <header class="studio-navbar">
+      <div class="studio-nav-inner">
+        <div class="studio-nav-left">
+          <a href="/en/" class="studio-nav-logo" aria-label="FOMA Creative Studio">
+            
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="13.25 13.25 96 96" height="33" fill="none" aria-label="FOMA Creative Studio" role="img" class="logo-svg">
+      <defs>
+        <linearGradient id="fomaRimGrad-nav-1528" x1="20" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+          <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+        </linearGradient>
+        <mask id="fomaMask-nav-1528" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+          <rect x="0" y="0" width="120" height="120" fill="#fff"></rect>
+          <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></path>
+          <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(5.5, 4.5)" fill="#000"></path>
+        </mask>
+      </defs>
+      <g class="foma-logo-rim" mask="url(#fomaMask-nav-1528)">
+        <path class="foma-logo-rim-ink" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="var(--logo-rim-ink, #18181B)"></path>
+        <path class="foma-logo-rim-fill" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="url(#fomaRimGrad-nav-1528)"></path>
+      </g>
+      <g class="logo-part">
+        <path class="logo-part-accent" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="url(#fomaRimGrad-nav-1528)"></path>
+        <path class="logo-part-front" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="var(--logo-fill, #FFFFFF)"></path>
+      </g>
+    </svg>
+          </a>
+          <a
+            href="/en/#portfolio-grid"
+            class="studio-nav-link studio-nav-desktop-only "
+            id="navPortfolioLink"
+          >Portfolio</a>
+          <a
+            href="/en/blog/"
+            class="studio-nav-link studio-nav-desktop-only is-active"
+          >Blog</a>
+
+          <div class="studio-nav-dropdown studio-nav-desktop-only " id="servicesDropdown">
+            <button
+              type="button"
+              class="studio-nav-link"
+              aria-haspopup="true"
+              aria-expanded="false"
+              id="servicesTrigger"
+            >
+              <span>Services</span>
+              <i class="fa-solid fa-chevron-down studio-nav-dropdown__chevron" aria-hidden="true"></i>
+            </button>
+            <div class="studio-nav-dropdown__panel" role="menu" aria-label="Services">
+              <div class="nav-dropdown__grid">
+                
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="https://mrsky1001.github.io/foma-code-lab-public/"
+                      target="_blank" rel="noopener noreferrer"
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Code Lab</span>
+                        
+                      </div>
+                      <p class="nav-dropdown__tagline">Frontend IDE sandbox &amp; 10 modules</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="https://mrsky1001.github.io/foma-sentence-parser-public/"
+                      target="_blank" rel="noopener noreferrer"
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Sentence Parser</span>
+                        <span class="studio-status studio-status--beta">BETA</span>
+                      </div>
+                      <p class="nav-dropdown__tagline">5-layer visual English sentence tree</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="/en/?project=foma-quizlet#portfolio-grid"
+                      
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Quizlet</span>
+                        <span class="studio-status studio-status--beta">BETA</span>
+                      </div>
+                      <p class="nav-dropdown__tagline">Flashcards &amp; QR classroom quizzes</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="/en/?project=foma-study-helper#portfolio-grid"
+                      
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Study Helper</span>
+                        
+                      </div>
+                      <p class="nav-dropdown__tagline">Instructor workflow hub (B2B showcase)</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="/en/?project=youtube-key-lock#portfolio-grid"
+                      
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA MV3 Extensions</span>
+                        
+                      </div>
+                      <p class="nav-dropdown__tagline">YouTube Key Lock, Translator &amp; Dictionary</p>
+                    </a>
+                    <a
+                      class="nav-dropdown__card"
+                      role="menuitem"
+                      href="/en/?project=foma-grammar-trainer#portfolio-grid"
+                      
+                    >
+                      <div class="nav-dropdown__top">
+                        <span class="nav-dropdown__name">FOMA Grammar Trainer</span>
+                        <span class="studio-status studio-status--planned">SOON</span>
+                      </div>
+                      <p class="nav-dropdown__tagline">Original interactive CEFR English course</p>
+                    </a>
+              </div>
+              <div class="nav-dropdown__footer">
+                <a href="/en/#portfolio-grid" class="pf-btn-detail" id="dropdownAllBtn">All services &amp; custom B2B</a>
+                <button type="button" class="pf-btn-order" id="dropdownOrderBtn">
+                  <span>Discuss project</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-nav-right">
+          <div class="studio-nav-right-tools studio-nav-desktop-only">
+            <a
+              href="/en/store/"
+              class="studio-icon-btn "
+              title="Store"
+              aria-label="Store"
+            >
+              <i class="fa-solid fa-store" aria-hidden="true"></i>
+            </a>
+            <a
+              href="https://t.me/foma_des"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="studio-icon-btn"
+              title="Telegram"
+              aria-label="Telegram"
+            >
+              <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+            </a>
+
+            <span class="studio-nav-divider">|</span>
+
+            <div class="studio-control-dropdown " id="langDropdown">
+              <button
+                type="button"
+                class="studio-outline-trigger"
+                id="langTrigger"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-label="Language"
+              >
+                <span>EN</span>
+                <i class="fa-solid fa-chevron-down studio-dropdown-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="studio-dropdown__panel" id="langDropdownPanel" role="menu">
+                
+                    <button
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked="false"
+                      class="studio-lang-option "
+                      data-lang="ru"
+                    >
+                      <span>Русский</span>
+                      <span class="studio-lang-option__code">RU</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked="true"
+                      class="studio-lang-option is-active"
+                      data-lang="en"
+                    >
+                      <span>English</span>
+                      <span class="studio-lang-option__code">EN</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked="false"
+                      class="studio-lang-option "
+                      data-lang="es"
+                    >
+                      <span>Español</span>
+                      <span class="studio-lang-option__code">ES</span>
+                    </button>
+              </div>
+            </div>
+
+            <div class="studio-control-dropdown " id="themeDropdown">
+              <button
+                type="button"
+                class="studio-outline-trigger"
+                id="themeTrigger"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-label="Theme & palette"
+                title="Theme & palette"
+              >
+                <span class="palette-dot"></span>
+                <i class="fa-solid fa-chevron-down studio-dropdown-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="studio-dropdown__panel studio-dropdown__panel--theme" id="themeDropdownPanel">
+                <span class="theme-dropdown__section-label">Appearance</span>
+                <div class="theme-mode-pills" role="group" aria-label="Color mode">
+                  <button type="button" class="studio-mode-btn is-active" data-set-theme="light">
+                    <i class="fa-regular fa-sun" aria-hidden="true"></i>
+                    <span>Light</span>
+                  </button>
+                  <button type="button" class="studio-mode-btn " data-set-theme="dark">
+                    <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                    <span>Dark</span>
+                  </button>
+                </div>
+                <span class="theme-dropdown__section-label">Palette</span>
+                <div class="theme-palette-list">
+                  
+                    <button
+                      type="button"
+                      class="palette-option is-active"
+                      data-set-palette="azure"
+                      aria-pressed="true"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #38bdf8, #0078d4)"></span>
+                      <span class="palette-option__name">Azure</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="purple"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #9b94e0, #7f77dd)"></span>
+                      <span class="palette-option__name">Purple</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="coral"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #f09070, #d85a30)"></span>
+                      <span class="palette-option__name">Coral</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="burgundy"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #ea2e75, #c43872)"></span>
+                      <span class="palette-option__name">Burgundy</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="cyber"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #fd74ff, #4b7ffc)"></span>
+                      <span class="palette-option__name">Cyber</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="amber"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #ef9f27, #97c459)"></span>
+                      <span class="palette-option__name">Amber</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="palette-option "
+                      data-set-palette="mono"
+                      aria-pressed="false"
+                    >
+                      <span class="palette-option__swatch" style="background:linear-gradient(135deg, #52525b, #18181b)"></span>
+                      <span class="palette-option__name">Mono</span>
+                      <i class="fa-solid fa-check palette-option__check" aria-hidden="true"></i>
+                    </button>
+                </div>
+              </div>
+            </div>
+
+            <span class="studio-nav-divider">|</span>
+          </div>
+
+          <button type="button" class="studio-nav-order-btn" id="navOrderBtn">
+            <span>Order a project</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+
+          <button
+            type="button"
+            class="studio-mobile-btn"
+            id="mobileMenuBtn"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+            aria-label="Menu"
+          >
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="studio-drawer-backdrop " id="mobileBackdrop"></div>
+    <aside
+      class="studio-mobile-drawer "
+      id="mobileDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu"
+      aria-hidden="true"
+      inert
+    >
+      <div class="studio-drawer__header">
+        <a href="/en/" class="studio-drawer__brand" data-mobile-close>
+          
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="13.25 13.25 96 96" height="26" fill="none" aria-label="FOMA Creative Studio" role="img" class="logo-svg">
+      <defs>
+        <linearGradient id="fomaRimGrad-nav-1529" x1="20" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+          <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+        </linearGradient>
+        <mask id="fomaMask-nav-1529" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+          <rect x="0" y="0" width="120" height="120" fill="#fff"></rect>
+          <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></path>
+          <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(5.5, 4.5)" fill="#000"></path>
+        </mask>
+      </defs>
+      <g class="foma-logo-rim" mask="url(#fomaMask-nav-1529)">
+        <path class="foma-logo-rim-ink" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="var(--logo-rim-ink, #18181B)"></path>
+        <path class="foma-logo-rim-fill" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="url(#fomaRimGrad-nav-1529)"></path>
+      </g>
+      <g class="logo-part">
+        <path class="logo-part-accent" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="url(#fomaRimGrad-nav-1529)"></path>
+        <path class="logo-part-front" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="var(--logo-fill, #FFFFFF)"></path>
+      </g>
+    </svg>
+          <span>FOMA CREATIVE</span>
+        </a>
+        <button type="button" class="studio-drawer__close" id="mobileDrawerCloseBtn" aria-label="Close menu">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="studio-drawer__body">
+        <div class="studio-drawer__section">
+          <span class="studio-drawer__label">Sections</span>
+          <nav class="studio-drawer-nav" aria-label="Mobile site navigation">
+            
+              <a href="/en/#portfolio-grid" class="studio-drawer-link" >
+                <span class="studio-drawer-link__icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                <span class="studio-drawer-link__text">Portfolio</span>
+                <i class="fa-solid fa-chevron-right studio-drawer-link__arrow" aria-hidden="true"></i>
+              </a>
+              <a href="/en/blog/" class="studio-drawer-link" >
+                <span class="studio-drawer-link__icon"><i class="fa-solid fa-newspaper" aria-hidden="true"></i></span>
+                <span class="studio-drawer-link__text">Blog</span>
+                <i class="fa-solid fa-chevron-right studio-drawer-link__arrow" aria-hidden="true"></i>
+              </a>
+              <a href="/en/store/" class="studio-drawer-link" >
+                <span class="studio-drawer-link__icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+                <span class="studio-drawer-link__text">Store</span>
+                <i class="fa-solid fa-chevron-right studio-drawer-link__arrow" aria-hidden="true"></i>
+              </a>
+              <a href="/en/#contacts" class="studio-drawer-link" >
+                <span class="studio-drawer-link__icon"><i class="fa-solid fa-address-card" aria-hidden="true"></i></span>
+                <span class="studio-drawer-link__text">Contacts</span>
+                <i class="fa-solid fa-chevron-right studio-drawer-link__arrow" aria-hidden="true"></i>
+              </a>
+            <button
+              type="button"
+              class="studio-drawer-link studio-drawer-services-trigger"
+              id="mobileServicesTrigger"
+              aria-expanded="false"
+              aria-controls="mobileServicesPanel"
+            >
+              <span class="studio-drawer-link__icon"><i class="fa-solid fa-cubes" aria-hidden="true"></i></span>
+              <span class="studio-drawer-link__text">Services</span>
+              <i class="fa-solid fa-chevron-down studio-drawer-link__arrow studio-drawer-services__chevron" aria-hidden="true"></i>
+            </button>
+            <div
+              class="studio-drawer-services-panel "
+              id="mobileServicesPanel"
+              aria-hidden="true"
+              inert
+            >
+              <div class="studio-drawer-services-inner">
+                <div class="studio-drawer-services">
+                  
+                      <a
+                        class="studio-drawer-service"
+                        href="https://mrsky1001.github.io/foma-code-lab-public/"
+                        target="_blank" rel="noopener noreferrer"
+                      >
+                        <span class="studio-drawer-service__name">FOMA Code Lab</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square studio-drawer-service__ext" aria-hidden="true"></i>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="https://mrsky1001.github.io/foma-sentence-parser-public/"
+                        target="_blank" rel="noopener noreferrer"
+                      >
+                        <span class="studio-drawer-service__name">FOMA Sentence Parser</span>
+                        <span class="studio-status studio-status--beta">BETA</span>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="/en/?project=foma-quizlet#portfolio-grid"
+                        
+                      >
+                        <span class="studio-drawer-service__name">FOMA Quizlet</span>
+                        <span class="studio-status studio-status--beta">BETA</span>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="/en/?project=foma-study-helper#portfolio-grid"
+                        
+                      >
+                        <span class="studio-drawer-service__name">FOMA Study Helper</span>
+                        <i class="fa-solid fa-chevron-right studio-drawer-service__ext" aria-hidden="true"></i>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="/en/?project=youtube-key-lock#portfolio-grid"
+                        
+                      >
+                        <span class="studio-drawer-service__name">FOMA MV3 Extensions</span>
+                        <i class="fa-solid fa-chevron-right studio-drawer-service__ext" aria-hidden="true"></i>
+                      </a>
+                      <a
+                        class="studio-drawer-service"
+                        href="/en/?project=foma-grammar-trainer#portfolio-grid"
+                        
+                      >
+                        <span class="studio-drawer-service__name">FOMA Grammar Trainer</span>
+                        <span class="studio-status studio-status--planned">SOON</span>
+                      </a>
+                </div>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <div class="studio-drawer-settings">
+          <div class="studio-drawer-setting-row">
+            <span class="studio-drawer-setting-name">Language</span>
+            <div class="studio-drawer-segmented" role="group" aria-label="Language">
+              <button type="button" class="studio-drawer-seg-btn " data-lang="ru">RU</button><button type="button" class="studio-drawer-seg-btn is-active" data-lang="en">EN</button><button type="button" class="studio-drawer-seg-btn " data-lang="es">ES</button>
+            </div>
+          </div>
+
+          <div class="studio-drawer-setting-row">
+            <span class="studio-drawer-setting-name">Theme</span>
+            <div class="studio-drawer-segmented" role="group" aria-label="Theme">
+              <button type="button" class="studio-drawer-seg-btn is-active" data-set-theme="light">
+                <i class="fa-regular fa-sun" aria-hidden="true"></i>
+                <span>Light</span>
+              </button>
+              <button type="button" class="studio-drawer-seg-btn " data-set-theme="dark">
+                <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                <span>Dark</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-drawer-setting-row">
+            <span class="studio-drawer-setting-name">Palette</span>
+            <div class="studio-drawer-swatches" role="group" aria-label="Palette">
+              
+                <button
+                  type="button"
+                  class="studio-drawer-swatch is-active"
+                  style="background:linear-gradient(135deg, #38bdf8, #0078d4)"
+                  data-set-palette="azure"
+                  aria-label="Azure"
+                  title="Azure"
+                  aria-pressed="true"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #9b94e0, #7f77dd)"
+                  data-set-palette="purple"
+                  aria-label="Purple"
+                  title="Purple"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #f09070, #d85a30)"
+                  data-set-palette="coral"
+                  aria-label="Coral"
+                  title="Coral"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #ea2e75, #c43872)"
+                  data-set-palette="burgundy"
+                  aria-label="Burgundy"
+                  title="Burgundy"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #fd74ff, #4b7ffc)"
+                  data-set-palette="cyber"
+                  aria-label="Cyber"
+                  title="Cyber"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #ef9f27, #97c459)"
+                  data-set-palette="amber"
+                  aria-label="Amber"
+                  title="Amber"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  type="button"
+                  class="studio-drawer-swatch "
+                  style="background:linear-gradient(135deg, #52525b, #18181b)"
+                  data-set-palette="mono"
+                  aria-label="Mono"
+                  title="Mono"
+                  aria-pressed="false"
+                ></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-drawer__footer">
+        <div class="studio-drawer__footer-icons">
+          <a href="/en/store/" class="studio-icon-btn " title="Store" aria-label="Store">
+            <i class="fa-solid fa-store" aria-hidden="true"></i>
+          </a>
+          <a href="https://t.me/foma_des" target="_blank" rel="noopener noreferrer" class="studio-icon-btn" title="Telegram" aria-label="Telegram">
+            <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+          </a>
+        </div>
+        <button type="button" class="studio-nav-order-btn studio-drawer-order-btn" id="mobileOrderBtn">
+          <span>Order a project</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+
+    <dialog id="orderDialog" closedby="any" aria-label="Request custom build">
+      <div class="dlg-body">
+        <div class="dlg-top dlg-top--brand">
+          <div class="dlg-wordmark dlg-wordmark--large" aria-hidden="true">
+    <span class="hero-wordmark__sr">FOMA</span>
+    
+        <span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--f" style="--i:0" data-letter-idx="0" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 93 98" fill="none" class="hero-wordmark__svg">
+            <defs>
+              <linearGradient id="heroRimGrad-hero-1530-F" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+                <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+              </linearGradient>
+              <path id="heroCore-hero-1530-F" d="M 14.00 25.50 Q 14.00 19.00 20.50 19.00 L 77.52 19.00 Q 85.00 19.00 83.60 26.35 L 82.01 34.72 Q 81.00 40.00 75.62 40.00 L 45.50 40.00 Q 42.00 40.00 42.00 43.50 L 42.00 46.50 Q 42.00 50.00 45.50 50.00 L 66.78 50.00 Q 74.00 50.00 72.25 57.00 L 70.23 65.08 Q 69.00 70.00 63.92 70.00 L 48.50 70.00 Q 42.00 70.00 42.00 76.50 L 42.00 87.50 Q 42.00 94.00 35.50 94.00 L 20.50 94.00 Q 14.00 94.00 14.00 87.50 Z" fill-rule="evenodd"></path>
+              <mask id="heroMask-hero-1530-F" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130">
+                <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect>
+                <use href="#heroCore-hero-1530-F" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use>
+                <use href="#heroCore-hero-1530-F" transform="translate(5.5, 4.5)" fill="#000"></use>
+              </mask>
+            </defs>
+            <g class="hero-wordmark__rim" mask="url(#heroMask-hero-1530-F)">
+              <use class="hero-wordmark__rim-ink" href="#heroCore-hero-1530-F" transform="translate(11.5, 9.5)"></use>
+              <use class="hero-wordmark__rim-fill" href="#heroCore-hero-1530-F" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-hero-1530-F)"></use>
+            </g>
+            <g class="hero-wordmark__face">
+              <use class="hero-wordmark__face-accent" href="#heroCore-hero-1530-F" fill="url(#heroRimGrad-hero-1530-F)"></use>
+              <use class="hero-wordmark__face-front" href="#heroCore-hero-1530-F"></use>
+            </g>
+          </svg>
+        </span>
+        <span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--o" style="--i:1" data-letter-idx="1" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 100 98" fill="none" class="hero-wordmark__svg">
+            <defs>
+              <linearGradient id="heroRimGrad-hero-1530-O" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+                <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+              </linearGradient>
+              <path id="heroCore-hero-1530-O" d="M 11.00 50.30 Q 11.00 18.30 43.00 18.30 L 56.00 18.30 Q 88.00 18.30 88.00 50.30 L 88.00 62.70 Q 88.00 94.70 56.00 94.70 L 43.00 94.70 Q 11.00 94.70 11.00 62.70 Z M 48.00 40.30 Q 34.50 40.30 34.50 53.80 L 34.50 59.20 Q 34.50 72.70 48.00 72.70 L 51.00 72.70 Q 64.50 72.70 64.50 59.20 L 64.50 53.80 Q 64.50 40.30 51.00 40.30 Z" fill-rule="evenodd"></path>
+              <mask id="heroMask-hero-1530-O" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130">
+                <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect>
+                <use href="#heroCore-hero-1530-O" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use>
+                <use href="#heroCore-hero-1530-O" transform="translate(5.5, 4.5)" fill="#000"></use>
+              </mask>
+            </defs>
+            <g class="hero-wordmark__rim" mask="url(#heroMask-hero-1530-O)">
+              <use class="hero-wordmark__rim-ink" href="#heroCore-hero-1530-O" transform="translate(11.5, 9.5)"></use>
+              <use class="hero-wordmark__rim-fill" href="#heroCore-hero-1530-O" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-hero-1530-O)"></use>
+            </g>
+            <g class="hero-wordmark__face">
+              <use class="hero-wordmark__face-accent" href="#heroCore-hero-1530-O" fill="url(#heroRimGrad-hero-1530-O)"></use>
+              <use class="hero-wordmark__face-front" href="#heroCore-hero-1530-O"></use>
+            </g>
+          </svg>
+        </span>
+        <span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--m" style="--i:2" data-letter-idx="2" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 116 98" fill="none" class="hero-wordmark__svg">
+            <defs>
+              <linearGradient id="heroRimGrad-hero-1530-M" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+                <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+              </linearGradient>
+              <path id="heroCore-hero-1530-M" d="M 10.00 25.50 Q 10.00 19.00 16.50 19.00 L 29.00 19.00 Q 34.00 19.00 36.80 23.14 L 55.60 50.93 Q 57.00 53.00 58.40 50.93 L 77.20 23.14 Q 80.00 19.00 85.00 19.00 L 97.50 19.00 Q 104.00 19.00 104.00 25.50 L 104.00 87.50 Q 104.00 94.00 97.50 94.00 L 87.50 94.00 Q 81.00 94.00 81.00 87.50 L 81.00 55.00 Q 81.00 52.00 79.39 54.53 L 64.92 77.21 Q 62.50 81.00 58.00 81.00 L 56.00 81.00 Q 51.50 81.00 49.08 77.21 L 34.61 54.53 Q 33.00 52.00 33.00 55.00 L 33.00 87.50 Q 33.00 94.00 26.50 94.00 L 16.50 94.00 Q 10.00 94.00 10.00 87.50 Z" fill-rule="evenodd"></path>
+              <mask id="heroMask-hero-1530-M" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130">
+                <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect>
+                <use href="#heroCore-hero-1530-M" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use>
+                <use href="#heroCore-hero-1530-M" transform="translate(5.5, 4.5)" fill="#000"></use>
+              </mask>
+            </defs>
+            <g class="hero-wordmark__rim" mask="url(#heroMask-hero-1530-M)">
+              <use class="hero-wordmark__rim-ink" href="#heroCore-hero-1530-M" transform="translate(11.5, 9.5)"></use>
+              <use class="hero-wordmark__rim-fill" href="#heroCore-hero-1530-M" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-hero-1530-M)"></use>
+            </g>
+            <g class="hero-wordmark__face">
+              <use class="hero-wordmark__face-accent" href="#heroCore-hero-1530-M" fill="url(#heroRimGrad-hero-1530-M)"></use>
+              <use class="hero-wordmark__face-front" href="#heroCore-hero-1530-M"></use>
+            </g>
+          </svg>
+        </span>
+        <span class="hero__title-letter hero__title-letter--svg hero-wordmark__letter--a" style="--i:3" data-letter-idx="3" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 11 112 98" fill="none" class="hero-wordmark__svg">
+            <defs>
+              <linearGradient id="heroRimGrad-hero-1530-A" x1="15" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop>
+                <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop>
+              </linearGradient>
+              <path id="heroCore-hero-1530-A" d="M 35.59 25.04 Q 38.00 19.00 44.50 19.00 L 65.50 19.00 Q 72.00 19.00 74.41 25.04 L 99.59 87.96 Q 102.00 94.00 95.50 94.00 L 82.50 94.00 Q 77.00 94.00 75.34 88.76 L 72.05 78.34 Q 71.00 75.00 67.50 75.00 L 42.50 75.00 Q 39.00 75.00 37.95 78.34 L 34.66 88.76 Q 33.00 94.00 27.50 94.00 L 14.50 94.00 Q 8.00 94.00 10.41 87.96 Z M 50.43 38.30 Q 51.50 35.50 54.50 35.50 L 55.50 35.50 Q 58.50 35.50 59.57 38.30 L 65.43 53.70 Q 66.50 56.50 63.50 56.50 L 46.50 56.50 Q 43.50 56.50 44.57 53.70 Z" fill-rule="evenodd"></path>
+              <mask id="heroMask-hero-1530-A" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="130">
+                <rect x="-10" y="-10" width="140" height="130" fill="#fff"></rect>
+                <use href="#heroCore-hero-1530-A" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></use>
+                <use href="#heroCore-hero-1530-A" transform="translate(5.5, 4.5)" fill="#000"></use>
+              </mask>
+            </defs>
+            <g class="hero-wordmark__rim" mask="url(#heroMask-hero-1530-A)">
+              <use class="hero-wordmark__rim-ink" href="#heroCore-hero-1530-A" transform="translate(11.5, 9.5)"></use>
+              <use class="hero-wordmark__rim-fill" href="#heroCore-hero-1530-A" transform="translate(11.5, 9.5)" fill="url(#heroRimGrad-hero-1530-A)"></use>
+            </g>
+            <g class="hero-wordmark__face">
+              <use class="hero-wordmark__face-accent" href="#heroCore-hero-1530-A" fill="url(#heroRimGrad-hero-1530-A)"></use>
+              <use class="hero-wordmark__face-front" href="#heroCore-hero-1530-A"></use>
+            </g>
+          </svg>
+        </span></div>
+          <form method="dialog">
+            <button type="submit" class="dlg-close" aria-label="Close">✕</button>
+          </form>
+        </div>
+        <form class="order-form" id="orderForm" novalidate>
+          <p id="orderDialogDesc" style="margin:0;color:var(--text-muted);font-size:0.9rem;">Share your requirements — we will prepare scope, timeline, and budget options.</p>
+          <div class="order-direct-contacts" aria-label="Direct contact:">
+            <span class="order-direct-label">Direct contact:</span>
+            <div class="order-direct-chips">
+              <a href="https://t.me/mrsky1001" target="_blank" rel="noopener noreferrer" class="order-direct-chip">
+                <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+                <span>@mrsky1001</span>
+              </a>
+              <a href="mailto:foma.creative.studio@gmail.com" class="order-direct-chip">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                <span>foma.creative.studio@gmail.com</span>
+              </a>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="orderScopeInput" id="orderScopeLabel">Topic</label>
+            <input type="text" id="orderScopeInput" name="scope" />
+          </div>
+          <div class="form-field">
+            <label for="orderEmailInput">Reply Email or Telegram</label>
+            <input type="text" id="orderEmailInput" name="replyTo" required placeholder="name@company.com or @telegram" />
+          </div>
+          <div class="form-field">
+            <label for="orderBriefInput">Project brief</label>
+            <textarea id="orderBriefInput" name="brief" rows="4" required placeholder="Describe scope, timeline, and required features..."></textarea>
+          </div>
+          <div id="orderAlert" class="order-alert" hidden></div>
+          <button type="submit" class="order-submit-btn">
+            <span id="orderSubmitText">Send request</span>
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+          </button>
+        </form>
+      </div>
+    </dialog>
+  </div> <script type="module" src="/_astro/Header.astro_astro_type_script_index_0_lang.CMfjZ7uq.js"></script> <main id="baseContainer" class="parallax-container"> <div id="parallaxFront" class="parallax-front"> <div class="landing-background landing-background--post" data-variant="post" data-astro-cid-zbax62ys>    <div class="hero__glow hero__glow--post-1" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-2" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-3" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-4" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v1" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v2" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v3" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v4" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v5" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v6" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v7" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v8" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v9" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v10" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v11" data-astro-cid-zbax62ys></div> <div class="hero__glow hero__glow--post-v12" data-astro-cid-zbax62ys></div>  </div> <script type="module">let d=new Map,y=new Set;function $(){y.forEach(h=>window.clearTimeout(h)),y.clear(),d.clear()}function T(){const h=document.querySelectorAll(".landing-background");if(h.length===0)return;$();const u=["var(--color-accent-primary-light, var(--color-accent-primary))","var(--color-accent-primary)"];function g(o,e=30,s){let l=0,a=0,r=0;for(;l<20;){const n=s!==void 0?s:Math.floor(Math.random()*4),t=25;n===0?(r=-t+Math.random()*15,a=-t+Math.random()*(100+2*t)):n===1?(r=90+Math.random()*(t+5),a=-t+Math.random()*(100+2*t)):n===2?(a=-t+Math.random()*15,r=-t+Math.random()*(100+2*t)):(a=90+Math.random()*(t+5),r=-t+Math.random()*(100+2*t));let i=!1;for(const[c,f]of d.entries()){if(c===o)continue;if(Math.hypot(a-f.x,r-f.y)<e){i=!0;break}}if(!i)break;l++}return{x:a,y:r}}function w(o,e,s){o.style.transition="transform 3s ease-in-out, opacity 2s ease-in-out",o.style.transform="scale(0.1) translate(0,0)",o.style.opacity="0";const l=window.setTimeout(()=>{const a=g(o,35,s);d.set(o,a),o.style.transition="none",o.style.left=`${a.x}%`,o.style.top=`${a.y}%`;const r=window.setTimeout(()=>{const n=u[Math.floor(Math.random()*u.length)];o.style.background=n,v(o,e)},100);y.add(r)},3100);y.add(l)}h.forEach(o=>{const e=o,s=e.dataset.variant||"hero",l=e.querySelectorAll(".hero__glow"),a={baseOpacity:s==="post"?.22:s==="list"?.45:.4,moveRange:s==="hero"?400:300,isHero:s==="hero"};l.forEach((r,n)=>{const t=r;let i=0,c=0;if(n===0)i=90,c=-15;else if(n===1)i=-15,c=40;else if(n===2)i=95,c=105;else if(n===3)i=-20,c=105;else{const m=g(t,25);i=m.x,c=s==="hero"?m.y:m.y+(n-3)*10}t.style.top=`${c}%`,t.style.left=`${i}%`,t.style.right="auto",t.style.bottom="auto",d.set(t,{x:i,y:c}),t.style.opacity=a.baseOpacity.toString(),t.style.transform="translate(0,0) scale(1)",t.onclick=m=>{m.stopPropagation();const p=d.get(t)||{x:50,y:50};let M;Math.abs(p.x-50)>Math.abs(p.y-50)?M=p.x<50?3:2:M=p.y<50?1:0,w(t,a,M)};const f=window.setTimeout(()=>{b(t,a)},5e3+n*3e3);y.add(f)})});function b(o,e){Math.random()>.82?w(o,e):v(o,e)}function v(o,e){const s=(e.isHero?12e3:18e3)+Math.random()*15e3,l=(Math.random()-.5)*e.moveRange,a=(Math.random()-.5)*e.moveRange,r=.9+Math.random()*.5,n=u[Math.floor(Math.random()*u.length)];o.style.transition=`transform ${s}ms ease-in-out, background ${s}ms ease-in-out, opacity 6s ease-in-out`,o.style.transform=`translate(${l}px, ${a}px) scale(${r})`;const t=(Math.random()-.5)*.1;o.style.opacity=Math.max(.05,e.baseOpacity+t).toString(),o.style.background=n;const i=window.setTimeout(()=>{b(o,e)},s);y.add(i)}}T();document.addEventListener("astro:after-swap",T);</script>    <section id="postSection" class="section"> <div class="main-block main-block--reader"> <div class="section__wrapper"> <div class="section__container"> <article class="post"> <header class="post-header"> <nav class="post-breadcrumbs" aria-label="Blog"> <a href="/en/blog/">Blog</a>  <span aria-hidden="true">/</span> <a href="/en/blog/cooking/">Cooking</a>   <span aria-hidden="true">/</span> <a href="/en/blog/cooking/recipes/"> Recipes </a>  </nav> <h1 class="post-header__title">Homemade Syrniki That Hold Their Shape Tvorog Choice and Flour Ratios</h1> <p class="post-header__annotation">Why cottage cheese pancakes spread in the skillet, how to squeeze excess whey, why egg yolks beat whole eggs, and exact flour ratios for tender golden syrniki.</p> <div class="post-meta"> <time datetime="2026-12-15T00:00:00.000Z">Dec 15, 2026</time>  <span class="post-meta__item">~2 min read</span> </div> <astro-img data-iscanfullscreen="false"> <figure class="img-post--global"> <img src="/_astro/heroImg.C359VXy0_ZqSJRW.webp" loading="lazy" alt="Homemade Syrniki That Hold Their Shape Tvorog Choice and Flour Ratios" decoding="async" fetchpriority="auto" width="1280" height="720" class="img-post--global"> <figcaption class="post-figure__caption"> <i>Homemade Syrniki That Hold Their Shape Tvorog Choice and Flour Ratios</i> </figcaption> </figure> </astro-img> <script type="module">class n extends HTMLElement{connectedCallback(){if(this.dataset.iscanfullscreen==="true"){const s=this.querySelector("figure");s&&s.addEventListener("click",()=>{const e=document.createElement("div");document.body.appendChild(e),e.style.position="fixed",e.style.width="100%",e.style.height="95vh",e.style.display="flex",e.style.background="#000000ab",e.style.top="0",e.style.zIndex="9999";const t=s.cloneNode(!0);if(t){t.style.width="100%",t.style.margin="auto";const i=t.querySelector("img");i&&(i.style.width="100%",i.style.objectFit="contain"),e.addEventListener("click",()=>{e.remove()}),e.appendChild(t)}})}}}customElements.define("astro-img",n);</script> <details class="post-toc"> <summary class="post-toc__summary">Contents</summary> <ul class="post-toc__list"> <li class="post-toc__item post-toc__item--d2"> <a href="#choosing-and-draining-the-cottage-cheese">Choosing and Draining the Cottage Cheese</a> </li><li class="post-toc__item post-toc__item--d2"> <a href="#exact-ratios-for-400-g-drained-cheese">Exact Ratios for 400 g Drained Cheese</a> </li><li class="post-toc__item post-toc__item--d2"> <a href="#shaping-and-low-medium-frying">Shaping and Low-Medium Frying</a> </li> </ul> </details> </header> <p>Syrniki usually collapse into flat puddles on the skillet for one simple reason: excess free moisture. Dumping extra flour into the bowl fixes the spreading, yet turns tender cottage cheese patties into chewy, flour-heavy fritters. Keeping their tall shape comes down to starting with dry farmer’s cheese and using egg yolks rather than watery whites.</p><h2 id="choosing-and-draining-the-cottage-cheese">Choosing and Draining the Cottage Cheese</h2><p>Look for firm, dry 5% to 9% fat farmer’s cheese (tvorog), never whipped soft curd or creamed cottage cheese. Squeeze a small pinch between your fingers before mixing. If milky whey drips out, wrap the batch in two layers of cheesecloth or a clean kitchen towel and press it under a weighted plate for 20–30 minutes. Mash it firmly with a fork instead of using an immersion blender, which shears the curds into runny paste.</p><h2 id="exact-ratios-for-400-g-drained-cheese">Exact Ratios for 400 g Drained Cheese</h2><p>Egg whites are nearly 90% water, whereas yolks bind smoothly without thinning the dough. For 7–8 thick patties, measure:</p><ul><li><strong>400 g dry or pressed 5–9% farmer’s cheese</strong></li><li><strong>2 large egg yolks</strong> (about 35–40 g)</li><li><strong>30 g granulated sugar</strong> (too much sugar pulls water out of curds rapidly)</li><li><strong>40 g wheat or fine rice flour</strong> mixed in, plus <strong>20–30 g</strong> for dusting</li><li><strong>Pinch of salt</strong> (1–2 g) and a touch of vanilla sugar</li></ul><h2 id="shaping-and-low-medium-frying">Shaping and Low-Medium Frying</h2><p>Mix briefly, wait five minutes for the flour to hydrate, then shape into 2–2.5 cm thick pucks using a dusted glass swirled gently around each patty for smooth sides. Shake off excess dusting flour so it does not scorch in the pan.</p><p>Sear in 2 tablespoons of neutral oil or clarified butter over medium-low heat for 3–4 minutes uncovered until golden. Flip, cover with a lid, and cook 4 more minutes on low heat so the center warms through cleanly. Very tall patties can be browned two minutes per side and finished for 7–8 minutes in a 180°C oven.</p><p>Let cooked syrniki rest five minutes on paper towels so the interior firms slightly before serving. For more dependable skillet or oven treats, check our <a href="/en/blog/cooking/recipes/thin-pancakes-bliny-without-tearing-proportions/">thin milk bliny proportions without tearing</a> or <a href="/en/blog/cooking/recipes/homemade-oatmeal-cookies-recipe-with-butter/">soft homemade oatmeal cookies with real butter</a>.</p> <div id="postTableFilterI18n" hidden data-placeholder="Filter by code or keyword..." data-reset="Clear" data-empty="No matching rows" data-locale="en"></div> <div id="postTopAdSlot" class="adv-block-slot"> <ad-block data-id="14421004" data-numbers="[8]" data-mobile-limit="2" data-desktop-only="false" data-defer-move="true" data-lazy="true"> <div id="adv8" class="adv-block--in-article" data-ad-unit="8"> <div id="yandex_rtb_R-A-14421004-8"></div> </div> </ad-block> <script type="module">const f="__foma_cookie_consent";function c(o){let s=o;for(;s&&s!==document.documentElement;){if(window.getComputedStyle(s).display==="none")return!0;s=s.parentElement}return!1}if(!customElements.get("ad-block")){class o extends HTMLElement{initialized=!1;rendered=new Set;observers=[];connectedCallback(){const t=()=>{this.dataset.deferMove==="true"&&this.dataset.moveDone!=="true"||this.initAds()};t(),window.addEventListener("foma:ad-slot-ready",e=>{const n=e;n.detail?.target&&!this.closest(`#${n.detail.target.id}`)||(this.dataset.moveDone="true",this.initAds())}),window.addEventListener("foma:cookie-consent",e=>{e.detail?.accepted&&t()})}disconnectedCallback(){this.observers.forEach(t=>t.disconnect()),this.observers=[]}hasConsent(){try{return localStorage.getItem(f)!=="declined"}catch{return!0}}renderUnit(t,e,n){this.rendered.has(e)||c(n)||(this.rendered.add(e),n.classList.remove("d-none"),window.yaContextCb=window.yaContextCb||[],window.yaContextCb.push(()=>{window.Ya?.Context?.AdvManager?.render({blockId:`R-A-${t}-${e}`,renderTo:`yandex_rtb_R-A-${t}-${e}`})}))}initAds(){if(this.initialized||!this.hasConsent()||this.dataset.desktopOnly==="true"&&window.innerWidth<=1180||c(this))return;const t=this.dataset.id||"14421004",e=JSON.parse(this.dataset.numbers||"[]"),n=parseInt(this.dataset.mobileLimit||"2",10),l=this.dataset.lazy!=="false";let d=e;window.innerWidth<=1400&&e.length>n&&(d=e.slice(0,n)),d.length!==0&&(this.initialized=!0,d.forEach(r=>{const i=this.querySelector(`#adv${r}`)||document.getElementById(`adv${r}`);if(!i)return;if(i.classList.remove("d-none"),!l||typeof IntersectionObserver>"u"){this.renderUnit(t,r,i);return}i.getBoundingClientRect().height===0&&(i.style.minHeight="1px");const a=new IntersectionObserver(h=>{for(const u of h)if(u.isIntersecting){a.disconnect(),this.renderUnit(t,r,i);break}},{rootMargin:"150px 0px"});a.observe(i),this.observers.push(a)}))}}customElements.define("ad-block",o)}</script> </div> <p class="post-print-source"> Source: https://foma-creative.com/en/blog/cooking/recipes/homemade-syrmiki-cottage-cheese-that-hold-shape/ </p> <div class="post-actions post-actions--bottom" data-share-url="https://foma-creative.com/en/blog/cooking/recipes/homemade-syrmiki-cottage-cheese-that-hold-shape/" data-share-title="Homemade Syrniki That Hold Their Shape Tvorog Choice and Flour Ratios" data-copied-label="Copied" data-copy-label="Copy link" data-astro-cid-c3jkdpyb> <span class="post-actions__label" data-astro-cid-c3jkdpyb>Share:</span> <div class="post-actions__group" data-astro-cid-c3jkdpyb> <a href="https://t.me/share/url?url=https%3A%2F%2Ffoma-creative.com%2Fen%2Fblog%2Fcooking%2Frecipes%2Fhomemade-syrmiki-cottage-cheese-that-hold-shape%2F&text=Homemade%20Syrniki%20That%20Hold%20Their%20Shape%20Tvorog%20Choice%20and%20Flour%20Ratios" target="_blank" rel="noopener noreferrer" class="post-actions__btn" aria-label="Share Telegram" data-astro-cid-c3jkdpyb> <i class="fa-brands fa-telegram" aria-hidden="true" data-astro-cid-c3jkdpyb></i> <span data-astro-cid-c3jkdpyb>Telegram</span> </a> <a href="https://wa.me/?text=Homemade%20Syrniki%20That%20Hold%20Their%20Shape%20Tvorog%20Choice%20and%20Flour%20Ratios%0Ahttps%3A%2F%2Ffoma-creative.com%2Fen%2Fblog%2Fcooking%2Frecipes%2Fhomemade-syrmiki-cottage-cheese-that-hold-shape%2F" target="_blank" rel="noopener noreferrer" class="post-actions__btn" aria-label="Share WhatsApp" data-astro-cid-c3jkdpyb> <i class="fa-brands fa-whatsapp" aria-hidden="true" data-astro-cid-c3jkdpyb></i> <span data-astro-cid-c3jkdpyb>WhatsApp</span> </a> <button type="button" class="post-actions__btn js-copy-link" aria-label="Copy link" data-astro-cid-c3jkdpyb> <i class="fa-regular fa-copy" aria-hidden="true" data-astro-cid-c3jkdpyb></i> <span class="js-copy-link-text" data-astro-cid-c3jkdpyb>Copy link</span> </button> <button type="button" class="post-actions__btn post-actions__btn--native js-native-share" aria-label="Share" hidden data-astro-cid-c3jkdpyb> <i class="fa-solid fa-share-nodes" aria-hidden="true" data-astro-cid-c3jkdpyb></i> <span data-astro-cid-c3jkdpyb>Share</span> </button> <button type="button" class="post-actions__btn post-actions__btn--print js-print-memo" data-astro-cid-c3jkdpyb> <i class="fa-solid fa-print" aria-hidden="true" data-astro-cid-c3jkdpyb></i> <span data-astro-cid-c3jkdpyb>Print / PDF</span> </button> </div> </div> <script type="module">function y(){const s=document.querySelectorAll(".post-actions"),d=typeof navigator.share=="function";s.forEach(t=>{if(t.dataset.bound==="1")return;t.dataset.bound="1";const a=t.dataset.shareUrl||window.location.href,r=t.dataset.shareTitle||document.title,l=t.dataset.copyLabel||"Copy link",p=t.dataset.copiedLabel||"Copied",n=t.querySelector(".js-copy-link"),o=t.querySelector(".js-copy-link-text");n&&o&&n.addEventListener("click",async()=>{try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(a);else{const e=document.createElement("textarea");e.value=a,e.setAttribute("readonly","true"),e.style.position="fixed",e.style.opacity="0",document.body.appendChild(e),e.select(),document.execCommand("copy"),document.body.removeChild(e)}n.classList.add("is-copied"),o.textContent=p,window.setTimeout(()=>{n.classList.remove("is-copied"),o.textContent=l},2200)}catch{}});const i=t.querySelector(".js-native-share");i&&d&&(i.hidden=!1,i.addEventListener("click",async()=>{try{await navigator.share({title:r,url:a})}catch{}}));const c=t.querySelector(".js-print-memo");c&&c.addEventListener("click",()=>{window.print()})})}document.addEventListener("DOMContentLoaded",y);</script>  <div class="post-navigation post-navigation--default" data-astro-cid-quz5qmob><div class="post-navigation__container" data-astro-cid-quz5qmob><a href="/en/blog/cooking/recipes/thin-pancakes-bliny-without-tearing-proportions/" class="post-nav post-nav--prev post-nav--default link--silent" data-astro-cid-quz5qmob><div class="post-nav__icon-wrapper" data-astro-cid-quz5qmob><i class="fa-solid fa-chevron-left post-nav__icon" data-astro-cid-quz5qmob></i></div><span class="post-nav__title" data-astro-cid-quz5qmob>Thin Milk Pancakes Without Lumps or Tearing Exact Ratios</span></a><a href="/en/blog/cooking/recipes/yeast-dough-for-pies-not-rising-fixes/" class="post-nav post-nav--next post-nav--default link--silent" data-astro-cid-quz5qmob><div class="post-nav__icon-wrapper" data-astro-cid-quz5qmob><i class="fa-solid fa-chevron-right post-nav__icon" data-astro-cid-quz5qmob></i></div><span class="post-nav__title" data-astro-cid-quz5qmob>Why Yeast Dough for Pies Refuses to Rise and How to Rescue It</span></a></div></div> <div class="blog-cta" data-astro-cid-wzbm6jj5> <div class="blog-cta__content" data-astro-cid-wzbm6jj5> <h3 class="blog-cta__title" data-astro-cid-wzbm6jj5>Have an idea?</h3> <p class="blog-cta__description" data-astro-cid-wzbm6jj5> We take care of the entire process: from concept to realization.
+Video, design, development. </p> <div class="blog-cta__extra-links" data-astro-cid-wzbm6jj5> <a href="https://t.me/mrsky1001" target="_blank" rel="noopener noreferrer" class="blog-cta__extra-link" data-astro-cid-wzbm6jj5> <i class="fa-brands fa-telegram" aria-hidden="true" data-astro-cid-wzbm6jj5></i> <span data-astro-cid-wzbm6jj5>Telegram · @mrsky1001</span> </a> <a href="mailto:foma.creative.studio@gmail.com" class="blog-cta__extra-link" data-astro-cid-wzbm6jj5> <i class="fa-solid fa-envelope" aria-hidden="true" data-astro-cid-wzbm6jj5></i> <span data-astro-cid-wzbm6jj5>foma.creative.studio@gmail.com</span> </a> </div> <div class="blog-cta__actions" data-astro-cid-wzbm6jj5> <a href="/en#contacts" class="blog-cta__btn" data-astro-cid-wzbm6jj5> <span data-astro-cid-wzbm6jj5>Contact Us</span> <i class="fa-solid fa-arrow-right" data-astro-cid-wzbm6jj5></i> </a> </div> </div> </div>  </article> <div class="adv-block-slot adv-block-slot--after-article"> <ad-block data-id="14421004" data-numbers="[9]" data-mobile-limit="2" data-desktop-only="false" data-defer-move="false" data-lazy="true"> <div id="adv9" class="adv-block--in-article" data-ad-unit="9"> <div id="yandex_rtb_R-A-14421004-9"></div> </div> </ad-block>  </div> </div> </div> </div> </section> <ad-block data-id="14421004" data-numbers="[6]" data-mobile-limit="2" data-desktop-only="false" data-defer-move="false" data-lazy="false"> <div id="adv6" class="adv-block--bottom" data-ad-unit="6"> <div id="yandex_rtb_R-A-14421004-6"></div> </div> </ad-block>   <footer id="footer"> <div class="logo"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="13.25 13.25 96 96" height="33" fill="none" aria-label="FOMA Creative Studio" role="img" class="logo-svg"> <defs> <linearGradient id="fomaRimGrad-3b95a2da" x1="20" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse"> <stop offset="0%" style="stop-color: var(--gradient-stop-1, #38BDF8)"></stop> <stop offset="100%" style="stop-color: var(--gradient-stop-2, #0078D4)"></stop> </linearGradient> <linearGradient id="fomaHoverGrad-3b95a2da" x1="20" y1="19" x2="91" y2="94" gradientUnits="userSpaceOnUse"> <stop offset="0%" style="stop-color: var(--logo-hover-stop-1, var(--gradient-stop-1, #38BDF8))"></stop> <stop offset="50%" style="stop-color: var(--logo-hover-stop-2, var(--gradient-stop-1, #0EA5E9))"></stop> <stop offset="100%" style="stop-color: var(--logo-hover-stop-3, var(--gradient-stop-2, #0078D4))"></stop> </linearGradient> <mask id="fomaMask-3b95a2da" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"> <rect x="0" y="0" width="120" height="120" fill="#fff"></rect> <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="#000" stroke="#000" stroke-width="7.5" stroke-linejoin="round"></path> <path d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(5.5, 4.5)" fill="#000"></path> </mask> </defs> <g class="foma-logo-rim" mask="url(#fomaMask-3b95a2da)"> <path class="foma-logo-rim-ink" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="var(--logo-rim-ink, #18181B)"></path> <path class="foma-logo-rim-fill" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" transform="translate(11.5, 9.5)" fill="url(#fomaRimGrad-3b95a2da)"></path> </g> <g class="logo-part logo-part--f"> <path class="logo-part-accent" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="url(#fomaRimGrad-3b95a2da)"></path> <path class="logo-part-front" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="var(--logo-fill, #FFFFFF)"></path> <path class="logo-part-front-hover" d="M 20.00 25.50 Q 20.00 19.00 26.50 19.00 L 83.52 19.00 Q 91.00 19.00 89.60 26.35 L 88.01 34.72 Q 87.00 40.00 81.62 40.00 L 51.50 40.00 Q 48.00 40.00 48.00 43.50 L 48.00 46.50 Q 48.00 50.00 51.50 50.00 L 72.78 50.00 Q 80.00 50.00 78.25 57.00 L 76.23 65.08 Q 75.00 70.00 69.92 70.00 L 54.50 70.00 Q 48.00 70.00 48.00 76.50 L 48.00 87.50 Q 48.00 94.00 41.50 94.00 L 26.50 94.00 Q 20.00 94.00 20.00 87.50 Z" fill="url(#fomaHoverGrad-3b95a2da)"></path> </g> </svg> </div> <nav class="nav"> <div class="nav-item"> <a href="/en" class="link">Home</a> </div> <div class="nav-item"> <a href="/en/store" class="link">Store</a> </div> <div class="nav-item"> <a href="/en/blog" class="link">Blog</a> </div> <div class="nav-item"> <a href="https://tools.foma-creative.com/" class="link">Tools</a> </div> <div class="nav-item"> <a href="/en/#contacts" class="link">About</a> </div> <div class="nav-item"> <a href="/en/privacy" class="link">Privacy Policy</a> </div> </nav> <div class="footer__contacts"> <a href="https://t.me/mrsky1001" target="_blank" rel="noopener noreferrer" class="link footer__contact-link"> <i class="fa-brands fa-telegram" aria-hidden="true"></i> <span>@mrsky1001</span> </a> <a href="mailto:foma.creative.studio@gmail.com" class="link footer__contact-link"> <i class="fa-solid fa-envelope" aria-hidden="true"></i> <span>foma.creative.studio@gmail.com</span> </a> </div> <div class="rights"> 2026 — © All rights reserved. Copying any materials from this resource is prohibited. This can only be done with the written permission of the copyright holder or with a link to the source site. </div> </footer> </div> </main> <aside id="fomaCookieBanner" class="cookie-banner" role="region" aria-label="Privacy Policy" style="display: none;" data-astro-cid-q5ftkblm> <div class="cookie-banner__content" data-astro-cid-q5ftkblm> <p class="cookie-banner__text" data-astro-cid-q5ftkblm> We use cookies to ensure the proper functioning of our website. <a href="/en/privacy" class="cookie-banner__link" data-astro-cid-q5ftkblm>Privacy Policy</a> </p> <div class="cookie-banner__actions" data-astro-cid-q5ftkblm> <button type="button" id="cookieAcceptBtn" class="cookie-banner__btn cookie-banner__btn--primary" data-astro-cid-q5ftkblm> OK </button> </div> </div> </aside>  <script>
+  (function () {
+    var CONSENT_KEY = "__foma_cookie_consent";
+    var banner = document.getElementById("fomaCookieBanner");
+    var acceptBtn = document.getElementById("cookieAcceptBtn");
+
+    if (!banner) return;
+
+    try {
+      var saved = localStorage.getItem(CONSENT_KEY);
+      if (saved !== "accepted") {
+        banner.style.display = "flex";
+      }
+    } catch {
+      banner.style.display = "flex";
+    }
+
+    if (acceptBtn) {
+      acceptBtn.addEventListener("click", function () {
+        try {
+          localStorage.setItem(CONSENT_KEY, "accepted");
+        } catch {}
+        banner.style.display = "none";
+        window.dispatchEvent(new CustomEvent("foma:cookie-consent", { detail: { accepted: true } }));
+      });
+    }
+  })();
+</script> <script defer src="/scripts/lib/anime.min.js"></script> <!-- New physics-based particle engine --> <script defer src="/scripts/animations/particles-engine.js"></script> <script defer src="/scripts/events.js"></script> <script defer src="/scripts/animations/badges.js"></script> <script defer src="/scripts/animations/hero-text.js"></script> </body> </html> <script type="module">document.addEventListener("DOMContentLoaded",()=>{const p=document.querySelector(".post");if(!p)return;const r=Array.from(p.children).filter(e=>e.tagName.toLowerCase()==="p"),c=document.getElementById("postTopAdSlot");if(c){if(r.length>=3){const e=r[2];e.parentNode?.insertBefore(c,e)}c.querySelector("ad-block")?.setAttribute("data-move-done","true"),window.dispatchEvent(new CustomEvent("foma:ad-slot-ready",{detail:{target:c}}))}if(r.length>=6){const e=Math.floor(r.length/2),t=r[e];if(t&&t!==r[2]){const n=document.createElement("div");n.className="adv-block-wrapper-mid",n.innerHTML=`
+          <ad-block data-id="14421004" data-numbers="[11]" data-mobile-limit="2" data-lazy="true">
+            <div id="adv11" class="adv-block--in-article" data-ad-unit="11">
+              <div id="yandex_rtb_R-A-14421004-11"></div>
+            </div>
+          </ad-block>
+        `,t.parentNode?.insertBefore(n,t)}}const s=document.getElementById("postTableFilterI18n"),b=s?.dataset.placeholder||"Filter table...",N=s?.dataset.reset||"Clear",_=s?.dataset.empty||"No matching rows",y=s?.dataset.locale||"ru",C=(e,t)=>y==="ru"?`Показано ${e} из ${t}`:y==="es"?`Mostrando ${e} de ${t}`:`Showing ${e} of ${t}`;Array.from(p.querySelectorAll("table")).forEach(e=>{const t=e.querySelector("tbody");if(!t)return;const n=Array.from(t.querySelectorAll("tr"));if(n.length<5)return;const m=document.createElement("div");m.className="post-table-filter";const d=document.createElement("div");d.className="post-table-filter__bar";const a=document.createElement("input");a.type="search",a.className="post-table-filter__input",a.placeholder=b,a.setAttribute("aria-label",b);const o=document.createElement("button");o.type="button",o.className="post-table-filter__clear",o.textContent=N,o.hidden=!0;const i=document.createElement("span");i.className="post-table-filter__count",i.textContent=C(n.length,n.length),d.appendChild(a),d.appendChild(o),d.appendChild(i);const l=document.createElement("tr");l.className="post-table-filter__empty",l.hidden=!0;const u=document.createElement("td");u.colSpan=e.querySelectorAll("thead th").length||n[0]?.children.length||1,u.textContent=_,l.appendChild(u),t.appendChild(l),e.parentNode?.insertBefore(m,e),m.appendChild(d);const E=()=>{const h=a.value.trim().toLowerCase();let f=0;n.forEach(g=>{const A=(g.textContent||"").toLowerCase(),v=!h||A.includes(h);g.hidden=!v,v&&(f+=1)}),l.hidden=f>0,o.hidden=!h,i.textContent=C(f,n.length)};a.addEventListener("input",E),o.addEventListener("click",()=>{a.value="",E(),a.focus()})})});</script><script type="module">document.addEventListener("DOMContentLoaded",()=>{const u=document.getElementById("blogSearchInput"),b=document.querySelectorAll(".btn--draft-toggle"),_=document.querySelectorAll("[data-filter-group]");if(!u)return;let s=!0;const p=document.getElementById("blogBody");let f=p?.dataset.currentGroup||"",y=p?.dataset.currentSection||"";function c(){const t=u.value.toLowerCase();document.querySelectorAll(".list-groups__item").forEach(o=>{const n=o.getAttribute("data-group");let l=!1;if(f&&f!==n){o.style.display="none";return}o.querySelectorAll(".list-sections__item").forEach(i=>{const B=i.getAttribute("data-section");let L=!1;if(y&&y!==B){i.style.display="none";return}i.querySelectorAll(".list-posts__item").forEach(a=>{const D=a.getAttribute("data-draft")==="true";if(s&&D){a.style.display="none";return}const v=a.querySelector("h2"),w=a.querySelector("p"),x=v?v.textContent?.toLowerCase():"",T=w?w.textContent?.toLowerCase():"";x&&x.includes(t)||T&&T.includes(t)||!t?(a.style.display="",L=!0):a.style.display="none"}),L?(i.style.display="",l=!0):i.style.display="none"}),l?o.style.display="":o.style.display="none"});const e=window.particleEngine;e&&typeof e.updateHeight=="function"&&e.updateHeight()}function E(){document.querySelectorAll(".taxonomy-nav__count, .taxonomy-nav__subcount").forEach(e=>{const o=e.getAttribute("data-count-total"),n=e.getAttribute("data-count-published");o!==null&&n!==null&&(e.textContent=s?n:o)}),document.querySelectorAll(".taxonomy-nav__item, .taxonomy-nav__subitem").forEach(e=>{const o=e.getAttribute("data-has-published")==="true";s&&!o?e.style.display="none":e.style.display=""}),b.forEach(e=>{const o=e.querySelector("i");o&&(o.className=s?"fa-solid fa-eye":"fa-solid fa-eye-slash");const n=Array.from(e.childNodes).find(l=>l.nodeType===Node.TEXT_NODE);if(n){const l=" "+document.querySelector(".btn--draft-toggle")?.getAttribute("data-hide-label")||" Hide Drafts",q=" "+document.querySelector(".btn--draft-toggle")?.getAttribute("data-show-label")||" Show Drafts";n.textContent=s?q:l}})}u.addEventListener("input",c),b.forEach(t=>{t.addEventListener("click",()=>{s=!s,E(),c()})});const S=document.querySelector(".js-header-title"),A=document.querySelector(".js-header-subtitle"),r=document.getElementById("stickyHeaderExpandable"),C=r?.dataset.defaultTitle||"";_.forEach(t=>{t.addEventListener("click",m=>{m.preventDefault(),f=t.getAttribute("data-filter-group")||"",y=t.getAttribute("data-filter-section")||"";const e=t.getAttribute("data-group-title")||"",o=t.getAttribute("data-section-title")||"";S&&(S.textContent=o?e:e||C),A&&(A.textContent=o||""),c(),window.history.pushState({},"",t.href)})}),E(),c();const g=document.querySelector(".blog-sticky-header");let d=0;const I=10,H=150;g&&window.innerWidth<=1400&&window.addEventListener("scroll",()=>{const t=window.pageYOffset||document.documentElement.scrollTop;Math.abs(d-t)<=I||(t>d&&t>H?g.classList.add("blog-sticky-header--hidden"):t<d&&g.classList.remove("blog-sticky-header--hidden"),d=t<=0?0:t)},{passive:!0});const h=document.getElementById("mobileFilterToggle");h&&r&&h.addEventListener("click",()=>{r.classList.toggle("is-open");const t=h.querySelector("i");t&&(t.className=r.classList.contains("is-open")?"fa-solid fa-xmark":"fa-solid fa-bars")})});</script>

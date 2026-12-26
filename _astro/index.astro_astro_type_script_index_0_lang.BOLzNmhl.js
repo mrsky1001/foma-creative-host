@@ -1,0 +1,1 @@
+import{g as i}from"./detectLocale.-L9zab28.js";const o=/bot|crawl|spider|slurp|bingpreview|lighthouse|headless/i.test(navigator.userAgent||"");if(!o){const e=i(window.location.pathname);e!==window.location.pathname&&window.location.replace(e)}
